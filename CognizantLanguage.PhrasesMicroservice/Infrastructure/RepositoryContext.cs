@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Infrastructure.ModelConfigs;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure;
@@ -23,5 +24,7 @@ public class RepositoryContext : DbContext
 			.HasOne(e => e.MemorisationStatus)
 			.WithMany(e => e.Phrases)
 			.HasForeignKey(e => e.MemorisationStatusId);
+
+		builder.ApplyConfiguration(new PhraseTypeModelConfig());
 	}
 }

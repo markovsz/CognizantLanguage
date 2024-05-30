@@ -79,6 +79,53 @@ namespace Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("PhraseType");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a1214e9a-6e14-489c-8ad1-880cfd89e012"),
+                            Name = "Noun"
+                        },
+                        new
+                        {
+                            Id = new Guid("47ee10e3-d8d1-410f-987b-d51f9a97bdf7"),
+                            Name = "Verb"
+                        },
+                        new
+                        {
+                            Id = new Guid("4cff1b4f-bdc9-49b7-88a0-4cb519692318"),
+                            Name = "Determiner"
+                        },
+                        new
+                        {
+                            Id = new Guid("8fb4ca15-6daf-4252-aae9-e957be31e6d4"),
+                            Name = "Preposition"
+                        },
+                        new
+                        {
+                            Id = new Guid("8af87a83-5bc5-4106-a282-5f0ebb41f200"),
+                            Name = "Adverb"
+                        },
+                        new
+                        {
+                            Id = new Guid("4b3b5904-342c-40ce-bae7-dbed933b85ac"),
+                            Name = "Adjective"
+                        },
+                        new
+                        {
+                            Id = new Guid("3d694252-0c6a-4b58-82f7-428228315f2c"),
+                            Name = "Pronoun"
+                        },
+                        new
+                        {
+                            Id = new Guid("d3dc7f03-ead4-4e77-9baa-e6331b9189d9"),
+                            Name = "Conjunction"
+                        },
+                        new
+                        {
+                            Id = new Guid("3e8b206c-e9d3-4863-9715-38d418886c5c"),
+                            Name = "Interjections"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Entities.Phrase", b =>
