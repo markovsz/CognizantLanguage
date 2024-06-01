@@ -1,0 +1,9 @@
+﻿namespace Application.DTOs.Incoming;
+
+public class PhraseUpdateDto
+{
+    public string Text { get; set; }
+    public string Translation { get; set; }
+    public Guid PhraseTypeId { get; set; }
+    public Guid MemorisationStatusId { get; set; }
+}
