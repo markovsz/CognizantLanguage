@@ -1,3 +1,4 @@
+using Application;
 using PhrasesApi.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.ConfigureDb(builder.Configuration);
 builder.Services.ConfigureRepositories();
+builder.Services.AddAutoMapper(typeof(MappingProfile));
 
 builder.Services.AddControllers();
 
