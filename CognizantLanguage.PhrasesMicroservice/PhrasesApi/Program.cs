@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.ConfigureDb(builder.Configuration);
 builder.Services.ConfigureRepositories();
 builder.Services.AddAutoMapper(typeof(MappingProfile));
-
+builder.Services.ConfigureServices();
 builder.Services.AddControllers();
 
 var app = builder.Build();

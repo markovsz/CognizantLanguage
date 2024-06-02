@@ -1,4 +1,6 @@
-﻿using Domain.Abstractions;
+﻿using Application.Abstractions;
+using Application.Services;
+using Domain.Abstractions;
 using Infrastructure;
 using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -18,5 +20,12 @@ public static class ServiceExtentions
         services.AddScoped<IPhrasesRepository, PhrasesRepository>();
         services.AddScoped<IPhraseTypesRepository, PhraseTypesRepository>();
         services.AddScoped<IMemorisationStatusesRepository, MemorisationStatusesRepository>();
+    }
+
+    public static void ConfigureServices(this IServiceCollection services)
+    {
+        services.AddScoped<IPhrasesService, PhrasesService>();
+        services.AddScoped<IPhraseTypesService, PhraseTypesService>();
+        services.AddScoped<IMemorisationStatusesService, MemorisationStatusesService>();
     }
 }
