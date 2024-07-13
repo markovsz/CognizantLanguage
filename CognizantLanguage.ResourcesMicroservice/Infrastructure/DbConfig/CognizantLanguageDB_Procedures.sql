@@ -95,6 +95,18 @@ go
 
 
 go
+create procedure GetResourceByName
+	@Name nvarchar(50)
+as
+begin
+	select *
+	from dbo.Resources
+	where Name = @Name;
+end;
+go
+
+
+go
 create procedure GetResources
 as
 begin

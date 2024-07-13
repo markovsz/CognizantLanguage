@@ -9,6 +9,7 @@ public class ResourcesRepository : IResourcesRepository
 {
     private const string CreateResourceProcCall = "EXEC [dbo].[CreateResource] @Id, @Name;";
     private const string GetResourceByIdProcCall = "EXEC [dbo].[GetResourceById] @Id;";
+    private const string GetResourceByNameProcCall = "EXEC [dbo].[GetResourceByName] @Name;";
     private const string GetResourcesProcCall = "EXEC [dbo].[GetResources];";
     private const string UpdateResourceProcCall = "EXEC [dbo].[UpdateResource] @Id, @Name;";
     private const string DeleteResourceByIdProcCall = "EXEC [dbo].[DeleteResourceById] @Id;";
@@ -73,12 +74,11 @@ public class ResourcesRepository : IResourcesRepository
             new SqlParameter() { ParameterName = "@Name", Value = name },
         };
 
-        var result = _repositoryContext.Resources
-            .FromSqlRaw(GetResourceByNameProcCall, parameters).AsEnumerable();
-            
-        var res = result.FirstOrDefault();
+        var result = await _repositoryContext.Resources
+            .FromSqlRaw(GetResourceByNameProcCall, parameters)
+            .FirstOrDefaultAsync();
 
-        return res;
+        return result;
     }
 
     public async Task UpdateAsync(Resource entity)
