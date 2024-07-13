@@ -1,3 +1,5 @@
+﻿using Application.Abstractions;
+using Application.Services;
 using Domain.Abstractions;
 ﻿using Infrastructure;
 using Infrastructure.Repositories;
@@ -18,5 +20,13 @@ public static class ServiceExtensions
         services.AddScoped<IPhrasePostMatchesRepository, PhrasePostMatchesRepository>();
         services.AddScoped<IPostsRepository, PostsRepository>();
         services.AddScoped<IResourcesRepository, ResourcesRepository>();
+    }
+
+    public static void ConfigureServices(this IServiceCollection services)
+    {
+        services.AddScoped<IPhrasePostMatchesService, PhrasePostMatchesService>();
+        services.AddScoped<IPostsService, PostsService>();
+        services.AddScoped<IResourcesService, ResourcesService>();
+        services.AddScoped<IUrlManipulationService, UrlManipulationService>();
     }
 }
