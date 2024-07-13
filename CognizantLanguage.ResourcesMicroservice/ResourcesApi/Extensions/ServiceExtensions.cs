@@ -1,4 +1,6 @@
+using Domain.Abstractions;
 ﻿using Infrastructure;
+using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace ResourcesApi.Extensions;
@@ -9,5 +11,12 @@ public static class ServiceExtensions
     {
         services.AddDbContext<RepositoryContext>(opts => opts.UseSqlServer(configuration.GetConnectionString("dbConnection"),
             m => m.MigrationsAssembly("Infrastructure")));
+    }
+
+    public static void ConfigureRepositories(this IServiceCollection services)
+    {
+        services.AddScoped<IPhrasePostMatchesRepository, PhrasePostMatchesRepository>();
+        services.AddScoped<IPostsRepository, PostsRepository>();
+        services.AddScoped<IResourcesRepository, ResourcesRepository>();
     }
 }

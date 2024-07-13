@@ -5,6 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.ConfigureDbContext(builder.Configuration);
+builder.Services.ConfigureRepositories();
 builder.Services.AddControllers();
 
 var app = builder.Build();
