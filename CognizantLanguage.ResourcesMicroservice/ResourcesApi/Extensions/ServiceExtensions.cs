@@ -3,6 +3,7 @@ using Application.Services;
 using Domain.Abstractions;
 ﻿using Infrastructure;
 using Infrastructure.Repositories;
+using Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace ResourcesApi.Extensions;
@@ -28,5 +29,11 @@ public static class ServiceExtensions
         services.AddScoped<IPostsService, PostsService>();
         services.AddScoped<IResourcesService, ResourcesService>();
         services.AddScoped<IUrlManipulationService, UrlManipulationService>();
+    }
+
+    public static void ConfigureApisManager(this IServiceCollection services)
+    {
+        services.AddScoped<IRedditApiService, RedditApiService>();
+        services.AddScoped<IResourceApisManager, ResourceApisManager>();
     }
 }
