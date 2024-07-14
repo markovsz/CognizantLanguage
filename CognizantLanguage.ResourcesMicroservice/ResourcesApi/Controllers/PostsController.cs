@@ -1,0 +1,32 @@
+﻿using Application.Abstractions;
+using Application.DTOs.Incoming;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ResourcesApi.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class PostsController : ControllerBase
+    {
+        private readonly IPostsService _postsService;
+
+        public PostsController(IPostsService postsService)
+        {
+            _postsService = postsService;
+        }
+
+        [HttpPost("")]
+        public async Task<IActionResult> CreateAsync([FromBody] PostIncomingDto incomingDto)
+        {
+            var postId = await _postsService.CreatePostAsync(incomingDto);
+            return Created(postId.ToString(), "");
+        }
+
+        [HttpGet("")]
+        public async Task<IActionResult> GetAsync()
+        {
+            var posts = await _postsService.GetPostsAsync();
+            return Ok(posts);
+        }
+    }
+}
