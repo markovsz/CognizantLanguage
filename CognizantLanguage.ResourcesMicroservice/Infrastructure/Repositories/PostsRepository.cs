@@ -62,9 +62,9 @@ public class PostsRepository : IPostsRepository
 
         var result = await _repositoryContext.Posts
             .FromSqlRaw(GetPostByIdProcCall, parameters)
-            .FirstOrDefaultAsync();
+            .ToListAsync();
 
-        return result;
+        return result.FirstOrDefault();
     }
 
     public async Task UpdateAsync(Post entity)

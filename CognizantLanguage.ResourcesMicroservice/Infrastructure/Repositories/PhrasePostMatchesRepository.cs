@@ -53,16 +53,16 @@ public class PhrasePostMatchesRepository : IPhrasePostMatchesRepository
 
         var result = await _repositoryContext.PhrasePostMatches
             .FromSqlRaw(GetMatchByIdProcCall, parameters)
-            .FirstOrDefaultAsync();
+            .ToListAsync();
 
-        return result;
+        return result.FirstOrDefault();
     }
 
     public async Task<IEnumerable<PhrasePostMatch>> GetMatchesByPhraseIdAsync(Guid phraseId)
     {
         var parameters = new SqlParameter[]
         {
-            new SqlParameter() { ParameterName = "@PhraseId", Value = phraseId },
+            new SqlParameter() { ParameterName = "@PhraseId", Value = phraseId,  },
         };
 
         var result = await _repositoryContext.PhrasePostMatches

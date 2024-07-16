@@ -62,9 +62,9 @@ public class ResourcesRepository : IResourcesRepository
 
         var result = await _repositoryContext.Resources
             .FromSqlRaw(GetResourceByIdProcCall, parameters)
-            .FirstOrDefaultAsync();
+            .ToListAsync();
 
-        return result;
+        return result.FirstOrDefault();
     }
 
     public async Task<Resource> GetByNameAsync(string name)
@@ -76,9 +76,9 @@ public class ResourcesRepository : IResourcesRepository
 
         var result = await _repositoryContext.Resources
             .FromSqlRaw(GetResourceByNameProcCall, parameters)
-            .FirstOrDefaultAsync();
+            .ToListAsync();
 
-        return result;
+        return result.FirstOrDefault();
     }
 
     public async Task UpdateAsync(Resource entity)
