@@ -6,6 +6,6 @@ namespace Application.Abstractions;
 public interface IPhrasePostMatchesService
 {
     Task<Guid> CreateMatchAsync(PhrasePostMatchIncomingDto incomingDto);
-    Task<IEnumerable<PhrasePostMatchOutgoingDto>> GetMatchesByPostId(Guid postId);
-    Task<IEnumerable<PhrasePostMatchOutgoingDto>> GetMatchesByPhraseId(Guid phraseId);
+    Task<IEnumerable<PhrasePostMatchOutgoingDto>> GetMatchesByPostIdAsync(Guid postId);
+    Task<IEnumerable<PhrasePostMatchOutgoingDto>> GetMatchesByPhraseIdAsync(Guid phraseId);
 }

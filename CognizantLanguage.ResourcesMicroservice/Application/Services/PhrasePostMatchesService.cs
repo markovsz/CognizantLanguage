@@ -28,14 +28,14 @@ public class PhrasePostMatchesService : IPhrasePostMatchesService
         return mappedMatch.Id;
     }
 
-    public async Task<IEnumerable<PhrasePostMatchOutgoingDto>> GetMatchesByPostId(Guid postId)
+    public async Task<IEnumerable<PhrasePostMatchOutgoingDto>> GetMatchesByPostIdAsync(Guid postId)
     {
         var matches = _phrasePostMatchesRepository.GetMatchesByPostIdAsync(postId);
         var mappedMatches = _mapper.Map<IEnumerable<PhrasePostMatchOutgoingDto>>(matches);
         return mappedMatches;
     }
 
-    public async Task<IEnumerable<PhrasePostMatchOutgoingDto>> GetMatchesByPhraseId(Guid phraseId)
+    public async Task<IEnumerable<PhrasePostMatchOutgoingDto>> GetMatchesByPhraseIdAsync(Guid phraseId)
     {
         var matches = _phrasePostMatchesRepository.GetMatchesByPostIdAsync(phraseId);
         var mappedMatches = _mapper.Map<IEnumerable<PhrasePostMatchOutgoingDto>>(matches);
