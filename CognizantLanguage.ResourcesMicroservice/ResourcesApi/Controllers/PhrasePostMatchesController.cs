@@ -21,5 +21,12 @@ namespace ResourcesApi.Controllers
             var postId = await _phrasePostMatchesService.CreateMatchAsync(incomingDto);
             return Created(postId.ToString(), "");
         }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetByPostIdAsync(Guid id)
+        {
+            var post = await _phrasePostMatchesService.GetMatchesByPostIdAsync(id);
+            return Ok(post);
+        }
     }
 }

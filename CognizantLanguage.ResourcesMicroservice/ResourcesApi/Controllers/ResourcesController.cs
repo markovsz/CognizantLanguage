@@ -18,8 +18,15 @@ namespace ResourcesApi.Controllers
         [HttpGet("")]
         public async Task<IActionResult> GetAsync()
         {
-            var posts = await _resourcesService.GetResourcesAsync();
-            return Ok(posts);
+            var resources = await _resourcesService.GetResourcesAsync();
+            return Ok(resources);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetByIdAsync(Guid id)
+        {
+            var resource = await _resourcesService.GetResourceByIdAsync(id);
+            return Ok(resource);
         }
     }
 }
