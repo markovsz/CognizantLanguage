@@ -19,7 +19,7 @@ namespace ResourcesApi.Controllers
         public async Task<IActionResult> CreateAsync([FromBody] PostIncomingDto incomingDto)
         {
             var postId = await _postsService.CreatePostAsync(incomingDto);
-            return Created(postId.ToString(), "");
+            return Created("", postId);
         }
 
         [HttpGet("")]
