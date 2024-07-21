@@ -169,25 +169,24 @@ go
 
 
 go
-create procedure GetPhrasePostMatchesByPhraseId
-	@PhraseId uniqueidentifier
+create procedure GetPhrasePostMatches
+	@PostId uniqueidentifier,
+	@PhraseId uniqueidentifier,
+	@PhraseText nvarchar(100),
+	@Page int,
+	@Size int
 as
 begin
-	select *
-	from dbo.PhrasePostMatches
-	where PhraseId = @PhraseId;
-end;
-go
-
-
-go
-create procedure GetPhrasePostMatchesByPostId
-	@PostId uniqueidentifier
-as
-begin
-	select *
-	from dbo.PhrasePostMatches
-	where PostId = @PostId;
+	select ppm.Id, ppm.PostId, ppm.PhraseId
+	from dbo.PhrasePostMatches as ppm
+	join dbo.Posts as p 
+		on ppm.PostId = p.Id
+	where (@PostId is not null and PostId = @PostId) or
+		(@PhraseId is not null and PhraseId = @PhraseId) or
+		(@PhraseText is not null and p.Content like @PhraseText)
+	order by ppm.Id
+		offset ((@Page - 1)*@Size) rows
+		fetch next @Size rows only;
 end;
 go
 

@@ -4,6 +4,7 @@ using Application.DTOs.Outgoing;
 using AutoMapper;
 using Domain.Abstractions;
 using Domain.Models;
+using Domain.RequestParameters;
 
 namespace Application.Services;
 
@@ -28,16 +29,16 @@ public class PhrasePostMatchesService : IPhrasePostMatchesService
         return mappedMatch.Id;
     }
 
-    public async Task<IEnumerable<PhrasePostMatchOutgoingDto>> GetMatchesByPostIdAsync(Guid postId)
+    public async Task<PhrasePostMatchOutgoingDto> GetMatchByIdAsync(Guid id)
     {
-        var matches = _phrasePostMatchesRepository.GetMatchesByPostIdAsync(postId);
-        var mappedMatches = _mapper.Map<IEnumerable<PhrasePostMatchOutgoingDto>>(matches);
-        return mappedMatches;
+        var match = await _phrasePostMatchesRepository.GetByIdAsync(id);
+        var mappedMatch = _mapper.Map<PhrasePostMatchOutgoingDto>(match);
+        return mappedMatch;
     }
 
-    public async Task<IEnumerable<PhrasePostMatchOutgoingDto>> GetMatchesByPhraseIdAsync(Guid phraseId)
+    public async Task<IEnumerable<PhrasePostMatchOutgoingDto>> GetMatchesAsync(PhrasePostMatchParameters requestParams)
     {
-        var matches = _phrasePostMatchesRepository.GetMatchesByPostIdAsync(phraseId);
+        var matches = await _phrasePostMatchesRepository.GetMatchesAsync(requestParams);
         var mappedMatches = _mapper.Map<IEnumerable<PhrasePostMatchOutgoingDto>>(matches);
         return mappedMatches;
     }

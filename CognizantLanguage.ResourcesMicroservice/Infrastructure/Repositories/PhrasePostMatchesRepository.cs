@@ -1,5 +1,6 @@
 ﻿using Domain.Abstractions;
 using Domain.Models;
+using Domain.RequestParameters;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,8 +10,7 @@ public class PhrasePostMatchesRepository : IPhrasePostMatchesRepository
 {
     private const string CreateMatchProcCall = "EXEC [dbo].[CreatePhrasePostMatch] @Id, @PhraseId, @PostId;";
     private const string GetMatchByIdProcCall = "EXEC [dbo].[GetPhrasePostMatchById] @Id;";
-    private const string GetMatchesByPhraseIdProcCall = "EXEC [dbo].[GetPhrasePostMatchesByPhraseId] @PhraseId;";
-    private const string GetMatchesByPostIdProcCall = "EXEC [dbo].[GetPhrasePostMatchesByPostId] @PostId;";
+    private const string GetMatchesProcCall = "EXEC [dbo].[GetPhrasePostMatches] @PostId, @PhraseId, @PhraseText, @Page, @Size;";
     private const string DeleteMatchByIdProcCall = "EXEC [dbo].[DeletePhrasePostMatchById] @Id;";
 
     private RepositoryContext _repositoryContext;
@@ -58,29 +58,19 @@ public class PhrasePostMatchesRepository : IPhrasePostMatchesRepository
         return result.FirstOrDefault();
     }
 
-    public async Task<IEnumerable<PhrasePostMatch>> GetMatchesByPhraseIdAsync(Guid phraseId)
+    public async Task<IEnumerable<PhrasePostMatch>> GetMatchesAsync(PhrasePostMatchParameters requestParams)
     {
         var parameters = new SqlParameter[]
         {
-            new SqlParameter() { ParameterName = "@PhraseId", Value = phraseId,  },
+            new SqlParameter() { ParameterName = "@PostId", Value = requestParams.PostId.HasValue ? requestParams.PostId : DBNull.Value },
+            new SqlParameter() { ParameterName = "@PhraseId", Value = requestParams.PhraseId.HasValue ? requestParams.PhraseText : DBNull.Value  },
+            new SqlParameter() { ParameterName = "@PhraseText", Value = requestParams.PhraseText is not null ? requestParams.PhraseText : DBNull.Value },
+            new SqlParameter() { ParameterName = "@Page", Value = requestParams.Page },
+            new SqlParameter() { ParameterName = "@Size", Value = requestParams.Size }
         };
 
         var result = await _repositoryContext.PhrasePostMatches
-            .FromSqlRaw(GetMatchesByPhraseIdProcCall, parameters)
-            .ToListAsync();
-
-        return result;
-    }
-
-    public async Task<IEnumerable<PhrasePostMatch>> GetMatchesByPostIdAsync(Guid postId)
-    {
-        var parameters = new SqlParameter[]
-        {
-            new SqlParameter() { ParameterName = "@PostId", Value = postId },
-        };
-
-        var result = await _repositoryContext.PhrasePostMatches
-            .FromSqlRaw(GetMatchesByPostIdProcCall, parameters)
+            .FromSqlRaw(GetMatchesProcCall, parameters)
             .ToListAsync();
 
         return result;

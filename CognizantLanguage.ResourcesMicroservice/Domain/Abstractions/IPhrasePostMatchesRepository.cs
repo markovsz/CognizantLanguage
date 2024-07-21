@@ -1,4 +1,5 @@
 ﻿using Domain.Models;
+using Domain.RequestParameters;
 
 namespace Domain.Abstractions;
 
@@ -6,7 +7,6 @@ public interface IPhrasePostMatchesRepository
 {
     Task CreateAsync(PhrasePostMatch entity);
     Task<PhrasePostMatch> GetByIdAsync(Guid id);
-    Task<IEnumerable<PhrasePostMatch>> GetMatchesByPhraseIdAsync(Guid phraseId);
-    Task<IEnumerable<PhrasePostMatch>> GetMatchesByPostIdAsync(Guid postId);
+    Task<IEnumerable<PhrasePostMatch>> GetMatchesAsync(PhrasePostMatchParameters requestParams);
     Task DeleteByIdAsync(Guid id);
 }

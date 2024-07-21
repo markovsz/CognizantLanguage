@@ -1,5 +1,6 @@
 ﻿using Application.Abstractions;
 using Application.DTOs.Incoming;
+using Domain.RequestParameters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ResourcesApi.Controllers
@@ -23,10 +24,17 @@ namespace ResourcesApi.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetByPostIdAsync(Guid id)
+        public async Task<IActionResult> GetByIdAsync(Guid id)
         {
-            var post = await _phrasePostMatchesService.GetMatchesByPostIdAsync(id);
+            var post = await _phrasePostMatchesService.GetMatchByIdAsync(id);
             return Ok(post);
+        }
+
+        [HttpGet("")]
+        public async Task<IActionResult> GetAsync([FromQuery] PhrasePostMatchParameters requestParams)
+        {
+            var posts = await _phrasePostMatchesService.GetMatchesAsync(requestParams);
+            return Ok(posts);
         }
     }
 }
