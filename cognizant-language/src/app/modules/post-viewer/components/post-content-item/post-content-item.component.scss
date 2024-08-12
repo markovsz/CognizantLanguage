@@ -1,0 +1,12 @@
+.content-item{
+    font-size: 40px;
+    background-color: rgb(255, 191, 191);
+    padding: 2px;
+    margin: 2px;
+    user-select: none;
+    border-radius: 7%;
+}
+
+.content-item__selected{
+    background-color: rgb(255, 159, 159);
+}

@@ -1,0 +1,16 @@
+<div #postContentPanel class="content-panel">
+    <app-post-content-item #postContentItem [value]="word" [ngClass]="selectionPos.start <= id && id <= selectionPos.end ? 'content-item__selected' : ''" [itemId]="id + 1" *ngFor="let word of filteredWords(); let id = index" 
+        (mousedown)="mousedown(id + 1)"
+        (mouseup)="mouseup()"
+        [selectionObserver]="selectionObserver" 
+        [selectedItemObserver]="selectedItemObserver">
+    </app-post-content-item>
+    <div class="invisible-overlay" (mousedown)="hideOverlay($event)" [class.disabled]="!isFrameActive">
+        <div class="items-selection-frame" #itemsSelectionFrame>
+            <div class="items-selection-rect" (mousedown)="preventMousedown($event)" #itemsSelectionRect></div>
+            <button mat-button class="items-selection-button" (mousedown)="preventMousedown($event)" (click)="confirmSelection($event)">
+                <mat-icon class="material-symbols-outlined">add</mat-icon>
+            </button>
+        </div>
+    </div>
+</div>

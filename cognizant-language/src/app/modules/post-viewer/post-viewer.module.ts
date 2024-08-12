@@ -1,0 +1,34 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatInputModule } from '@angular/material/input';
+import { ReactiveFormsModule } from '@angular/forms';
+
+import { PostViewerRoutingModule } from './post-viewer-routing.module';
+import { PostContentPanelComponent } from './components/post-content-panel/post-content-panel.component';
+import { PostContentItemComponent } from './components/post-content-item/post-content-item.component';
+
+
+@NgModule({
+  declarations: [
+    PostContentPanelComponent,
+    PostContentItemComponent,
+  ],
+  imports: [
+    CommonModule,
+    PostViewerRoutingModule,
+    MatButtonModule,
+    MatIconModule,
+    MatInputModule,
+    MatDialogModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+  ],
+  exports: [
+    PostContentPanelComponent,
+  ]
+})
+export class PostViewerModule { }
