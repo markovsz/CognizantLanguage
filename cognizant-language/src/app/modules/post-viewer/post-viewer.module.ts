@@ -10,6 +10,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { PostViewerRoutingModule } from './post-viewer-routing.module';
 import { PostContentPanelComponent } from './components/post-content-panel/post-content-panel.component';
 import { PostContentItemComponent } from './components/post-content-item/post-content-item.component';
+import { PostViewerWidgetComponent } from './components/post-viewer-widget/post-viewer-widget.component';
 
 
 @NgModule({
@@ -29,6 +30,7 @@ import { PostContentItemComponent } from './components/post-content-item/post-co
   ],
   exports: [
     PostContentPanelComponent,
+    PostViewerWidgetComponent,
   ]
 })
 export class PostViewerModule { }
