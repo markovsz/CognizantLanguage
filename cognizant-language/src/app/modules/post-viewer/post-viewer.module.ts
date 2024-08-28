@@ -17,6 +17,7 @@ import { PostViewerWidgetComponent } from './components/post-viewer-widget/post-
   declarations: [
     PostContentPanelComponent,
     PostContentItemComponent,
+    PostViewerWidgetComponent
   ],
   imports: [
     CommonModule,
