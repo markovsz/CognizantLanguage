@@ -1,6 +1,7 @@
 import { AfterContentInit, Component, ElementRef, QueryList, Renderer2, ViewChild, ViewChildren } from '@angular/core';
 import { Subject } from 'rxjs';
 import { SelectionPair } from '../../../../shared/models/post-viewer/selection-pair';
+import { ContentItem } from 'src/app/shared/models/post-viewer/content-item';
 
 @Component({
   selector: 'app-post-content-panel',
@@ -35,8 +36,13 @@ export class PostContentPanelComponent implements AfterContentInit{
     });
   }
 
-  public filteredWords() : string[] {
-    return this.words.filter(e => e != ' ');
+  public filteredWords() : ContentItem[] {
+    return this.words
+      .map((val, pos): ContentItem => 
+        { 
+          return {value: val, position: pos + 1}
+        })
+      .filter(e => e.value != ' ');
   }
 
   public mousedown(itemId: number){

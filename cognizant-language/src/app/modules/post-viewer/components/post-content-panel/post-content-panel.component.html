@@ -1,6 +1,6 @@
 <div #postContentPanel class="content-panel">
-    <app-post-content-item #postContentItem [value]="word" [ngClass]="selectionPos.start <= id && id <= selectionPos.end ? 'content-item__selected' : ''" [itemId]="id + 1" *ngFor="let word of filteredWords(); let id = index" 
-        (mousedown)="mousedown(id + 1)"
+    <app-post-content-item #postContentItem [value]="word.value" [ngClass]="selectionPos.start <= word.position && word.position <= selectionPos.end ? 'content-item__selected' : ''" [itemId]="word.position" *ngFor="let word of filteredWords();" 
+        (mousedown)="mousedown(word.position)"
         (mouseup)="mouseup()"
         [selectionObserver]="selectionObserver" 
         [selectedItemObserver]="selectedItemObserver">
