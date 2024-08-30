@@ -1,5 +1,5 @@
 import { AfterContentInit, Component, ElementRef, QueryList, Renderer2, ViewChild, ViewChildren } from '@angular/core';
-import { Subject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { SelectionPair } from '../../../../shared/models/post-viewer/selection-pair';
 import { ContentItem } from 'src/app/shared/models/post-viewer/content-item';
 
@@ -17,6 +17,12 @@ export class PostContentPanelComponent implements AfterContentInit{
   selectedItemObserver: Subject<number> = new Subject<number>(); //for items, that are hovered now
   isPhraseConfActive: boolean = false;
   isFrameActive = false;
+
+  filteredContentItems$ = new Observable<ContentItem[]>(e => {
+    let items = this.filterContentItems();
+    e.next(items);
+    e.complete();
+  });
 
   @ViewChild('postContentPanel', {read: ElementRef}) contentPanel: ElementRef;
   @ViewChildren('postContentItem', {read: ElementRef}) contentItems: QueryList<ElementRef>;
@@ -36,7 +42,7 @@ export class PostContentPanelComponent implements AfterContentInit{
     });
   }
 
-  public filteredWords() : ContentItem[] {
+  public filterContentItems() : ContentItem[] {
     return this.words
       .map((val, pos): ContentItem => 
         { 
@@ -59,7 +65,7 @@ export class PostContentPanelComponent implements AfterContentInit{
     if(this.selectionPos.start < 0 && this.selectionPos.end < 0 || this.selectionPos.start > this.selectionPos.end) return;
     this.contentItems.forEach(e => {
       const elem = e.nativeElement;
-      let curItemId = elem.attributes['4']['nodeValue'];
+      let curItemId = elem.attributes['ng-reflect-item-id']['nodeValue'];
       if(this.selectionPos.start <= curItemId && curItemId <= this.selectionPos.end){
         const rect = elem.getBoundingClientRect();
 
