@@ -24,10 +24,10 @@ export class PostContentPanelComponent implements AfterContentInit{
     e.complete();
   });
 
-  @ViewChild('postContentPanel', {read: ElementRef}) contentPanel: ElementRef;
-  @ViewChildren('postContentItem', {read: ElementRef}) contentItems: QueryList<ElementRef>;
-  @ViewChild('itemsSelectionRect', {read: ElementRef}) itemsSelectionRect: ElementRef;
-  @ViewChild('itemsSelectionFrame', {read: ElementRef}) itemsSelectionFrame: ElementRef;
+  @ViewChild('postContentPanel', {read: ElementRef}) contentPanelView: ElementRef;
+  @ViewChildren('postContentItem', {read: ElementRef}) contentItemsView: QueryList<ElementRef>;
+  @ViewChild('itemsSelectionRect', {read: ElementRef}) itemsSelectionRectView: ElementRef;
+  @ViewChild('itemsSelectionFrame', {read: ElementRef}) itemsSelectionFrameView: ElementRef;
 
   constructor(private renderer: Renderer2){
   }
@@ -63,7 +63,7 @@ export class PostContentPanelComponent implements AfterContentInit{
     let selectedRect = {top: 10000, left: 10000, bottom: -10000, right: -10000};
 
     if(this.selectionPos.start < 0 && this.selectionPos.end < 0 || this.selectionPos.start > this.selectionPos.end) return;
-    this.contentItems.forEach(e => {
+    this.contentItemsView.forEach(e => {
       const elem = e.nativeElement;
       let curItemId = elem.attributes['ng-reflect-item-id']['nodeValue'];
       if(this.selectionPos.start <= curItemId && curItemId <= this.selectionPos.end){
@@ -76,10 +76,10 @@ export class PostContentPanelComponent implements AfterContentInit{
       }
     })
 
-    let selectionRectElem = this.itemsSelectionRect.nativeElement;
-    let selectionFrameElem = this.itemsSelectionFrame.nativeElement;
+    let selectionRectElem = this.itemsSelectionRectView.nativeElement;
+    let selectionFrameElem = this.itemsSelectionFrameView.nativeElement;
 
-    let contentPanelElemRect = this.contentPanel.nativeElement.getBoundingClientRect();
+    let contentPanelElemRect = this.contentPanelView.nativeElement.getBoundingClientRect();
     let selectedRectWidth = selectedRect.right - selectedRect.left;
     let selectedRectHeight = selectedRect.bottom - selectedRect.top;
     selectedRect.top -= contentPanelElemRect.top;
