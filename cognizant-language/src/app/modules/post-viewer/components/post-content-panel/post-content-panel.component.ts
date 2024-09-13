@@ -1,7 +1,8 @@
-import { AfterContentInit, Component, ElementRef, QueryList, Renderer2, ViewChild, ViewChildren } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
+import { AfterContentInit, Component, ElementRef, Input, QueryList, Renderer2, ViewChild, ViewChildren } from '@angular/core';
+import { map, Observable, Subject } from 'rxjs';
 import { SelectionPair } from '../../../../shared/models/post-viewer/selection-pair';
 import { ContentItem } from 'src/app/shared/models/post-viewer/content-item';
+import { PostsService } from 'src/app/shared/services/posts.service';
 
 @Component({
   selector: 'app-post-content-panel',
@@ -9,30 +10,46 @@ import { ContentItem } from 'src/app/shared/models/post-viewer/content-item';
   styleUrls: ['./post-content-panel.component.scss']
 })
 export class PostContentPanelComponent implements AfterContentInit{
-  origText: string = ''
-  words: string[] = ['Lorem', ' ', 'ipsum', ' ', 'dolor', ' ', 'sit', ' ', 'amet', ',', ' ', 'consectetuer', ' ','adipiscing', ' ', 'elit'];
+  private contentItems: ContentItem[] = [];
+
   selectionPos: SelectionPair = {start: 0, end: 0};
   isSelecting = false;
   selectionObserver: Subject<SelectionPair> = new Subject<SelectionPair>(); //sends range of items to select
   selectedItemObserver: Subject<number> = new Subject<number>(); //for items, that are hovered now
   isPhraseConfActive: boolean = false;
   isFrameActive = false;
+  sourceUrl: string = '';
+  @Input() sourceUrl$: Subject<string>;
 
-  filteredContentItems$ = new Observable<ContentItem[]>(e => {
-    let items = this.filterContentItems();
-    e.next(items);
-    e.complete();
-  });
+  filteredContentItems$: Observable<ContentItem[]>;
+  contentItems$: Observable<ContentItem[]>;
 
   @ViewChild('postContentPanel', {read: ElementRef}) contentPanelView: ElementRef;
   @ViewChildren('postContentItem', {read: ElementRef}) contentItemsView: QueryList<ElementRef>;
   @ViewChild('itemsSelectionRect', {read: ElementRef}) itemsSelectionRectView: ElementRef;
   @ViewChild('itemsSelectionFrame', {read: ElementRef}) itemsSelectionFrameView: ElementRef;
 
-  constructor(private renderer: Renderer2){
+  constructor(private renderer: Renderer2,
+    private postsService: PostsService){
   }
 
   ngAfterContentInit(): void {
+    this.sourceUrl$.subscribe(e => {
+      this.sourceUrl = e;
+      this.postsService
+      .getContentItems({url: this.sourceUrl, resource: 'reddit'})
+      .subscribe(e => {
+        this.contentItems = e;
+        this.filteredContentItems$ = new Observable<ContentItem[]>(e => {
+          e.next(this.contentItems)
+          e.complete();
+        })
+        .pipe(
+          map(e => e.filter(e => this.filterContentItem(e)))
+        )
+      });
+    });
+    
     this.selectedItemObserver.subscribe(e => {
       if(e > 0 && this.isSelecting){
         console.log(`selected range [${this.selectionPos.start} - ${this.selectionPos.end}]`);
@@ -42,13 +59,8 @@ export class PostContentPanelComponent implements AfterContentInit{
     });
   }
 
-  public filterContentItems() : ContentItem[] {
-    return this.words
-      .map((val, pos): ContentItem => 
-        { 
-          return {value: val, position: pos + 1}
-        })
-      .filter(e => e.value != ' ');
+  private filterContentItem(item: ContentItem) : boolean {
+    return item.value != ' ';
   }
 
   public mousedown(itemId: number){
