@@ -13,6 +13,7 @@ import { DialogService, DynamicDialogModule } from 'primeng/dynamicdialog';
 import { PostViewerRoutingModule } from './post-viewer-routing.module';
 import { PostContentPanelComponent } from './components/post-content-panel/post-content-panel.component';
 import { PostContentItemComponent } from './components/post-content-item/post-content-item.component';
+import { CreatePhraseDialogComponent } from './components/create-phrase-dialog/create-phrase-dialog.component';
 import { PostViewerWidgetComponent } from './components/post-viewer-widget/post-viewer-widget.component';
 import { ChoosePostSourceDialogComponent } from './components/choose-post-source-dialog/choose-post-source-dialog.component';
 
@@ -21,6 +22,7 @@ import { ChoosePostSourceDialogComponent } from './components/choose-post-source
   declarations: [
     PostContentPanelComponent,
     PostContentItemComponent,
+    CreatePhraseDialogComponent,
     ChoosePostSourceDialogComponent,
     PostViewerWidgetComponent
   ],

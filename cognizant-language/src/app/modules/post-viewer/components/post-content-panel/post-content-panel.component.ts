@@ -1,6 +1,8 @@
 import { AfterContentInit, Component, ElementRef, Input, QueryList, Renderer2, ViewChild, ViewChildren } from '@angular/core';
 import { map, Observable, Subject } from 'rxjs';
 import { SelectionPair } from '../../../../shared/models/post-viewer/selection-pair';
+import { CreatePhraseDialogComponent } from '../create-phrase-dialog/create-phrase-dialog.component';
+import { DialogService } from 'primeng/dynamicdialog';
 import { ContentItem } from 'src/app/shared/models/post-viewer/content-item';
 import { PostsService } from 'src/app/shared/services/posts.service';
 
@@ -18,6 +20,8 @@ export class PostContentPanelComponent implements AfterContentInit{
   selectedItemObserver: Subject<number> = new Subject<number>(); //for items, that are hovered now
   isPhraseConfActive: boolean = false;
   isFrameActive = false;
+  isCreatePhraseDialogOpened = false;
+
   sourceUrl: string = '';
   @Input() sourceUrl$: Subject<string>;
 
@@ -30,7 +34,8 @@ export class PostContentPanelComponent implements AfterContentInit{
   @ViewChild('itemsSelectionFrame', {read: ElementRef}) itemsSelectionFrameView: ElementRef;
 
   constructor(private renderer: Renderer2,
-    private postsService: PostsService){
+    private postsService: PostsService,
+    public dialogService: DialogService){
   }
 
   ngAfterContentInit(): void {
@@ -52,7 +57,6 @@ export class PostContentPanelComponent implements AfterContentInit{
     
     this.selectedItemObserver.subscribe(e => {
       if(e > 0 && this.isSelecting){
-        console.log(`selected range [${this.selectionPos.start} - ${this.selectionPos.end}]`);
         this.selectionPos.end = e;
         this.selectionObserver.next({start: this.selectionPos.start, end: this.selectionPos.end});
       } 
@@ -116,7 +120,23 @@ export class PostContentPanelComponent implements AfterContentInit{
     this.isFrameActive = true;
   }
 
+  private combineSelectedItems(): string{
+    let selectedItems = this.contentItems.filter(e => this.selectionPos.start <= e.position && e.position <= this.selectionPos.end);
+    let res = selectedItems.reduce<string>((acc, cur) => acc + cur.value, '');
+    return res;
+  }
+
   public confirmSelection(e: Event){
+    const dialogRef = this.dialogService.open(CreatePhraseDialogComponent, {
+      header: "Add New Phrase", 
+      modal: true,
+      draggable: false,
+      resizable: false,
+      style: { width: '25rem' },
+      data: {
+        phraseText: this.combineSelectedItems()
+      }
+    });
   }
 
   public preventMousedown(e: Event){
