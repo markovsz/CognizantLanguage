@@ -6,17 +6,22 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatInputModule } from '@angular/material/input';
 import { ReactiveFormsModule } from '@angular/forms';
+import { DialogModule } from 'primeng/dialog';
+import { ButtonModule } from 'primeng/button';
+import { DialogService, DynamicDialogModule } from 'primeng/dynamicdialog';
 
 import { PostViewerRoutingModule } from './post-viewer-routing.module';
 import { PostContentPanelComponent } from './components/post-content-panel/post-content-panel.component';
 import { PostContentItemComponent } from './components/post-content-item/post-content-item.component';
 import { PostViewerWidgetComponent } from './components/post-viewer-widget/post-viewer-widget.component';
+import { ChoosePostSourceDialogComponent } from './components/choose-post-source-dialog/choose-post-source-dialog.component';
 
 
 @NgModule({
   declarations: [
     PostContentPanelComponent,
     PostContentItemComponent,
+    ChoosePostSourceDialogComponent,
     PostViewerWidgetComponent
   ],
   imports: [
@@ -28,10 +33,16 @@ import { PostViewerWidgetComponent } from './components/post-viewer-widget/post-
     MatDialogModule,
     ReactiveFormsModule,
     MatFormFieldModule,
+    DialogModule,
+    ButtonModule,
+    DynamicDialogModule
   ],
   exports: [
     PostContentPanelComponent,
     PostViewerWidgetComponent,
+  ],
+  providers:[
+    DialogService
   ]
 })
 export class PostViewerModule { }
