@@ -20,10 +20,6 @@ public class RepositoryContext : DbContext
 			.WithMany(e => e.Phrases)
 			.HasForeignKey(e => e.PhraseTypeId);
 
-		builder.Entity<Phrase>()
-			.HasOne(e => e.MemorisationStatus)
-			.WithMany(e => e.Phrases)
-			.HasForeignKey(e => e.MemorisationStatusId);
 
 		builder.ApplyConfiguration(new PhraseTypeModelConfig());
 	}

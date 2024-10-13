@@ -22,28 +22,10 @@ namespace Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
 
-            modelBuilder.Entity("Domain.Entities.MemorisationStatus", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("MemorisationStatus");
-                });
-
             modelBuilder.Entity("Domain.Entities.Phrase", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("MemorisationStatusId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("PhraseTypeId")
@@ -58,8 +40,6 @@ namespace Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("MemorisationStatusId");
 
                     b.HasIndex("PhraseTypeId");
 
@@ -83,73 +63,60 @@ namespace Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("a1214e9a-6e14-489c-8ad1-880cfd89e012"),
+                            Id = new Guid("bfb08ff7-ea55-4265-820e-c3e05beaea8f"),
                             Name = "Noun"
                         },
                         new
                         {
-                            Id = new Guid("47ee10e3-d8d1-410f-987b-d51f9a97bdf7"),
+                            Id = new Guid("a3aa32b5-5dcc-4a7a-ac9e-0442b7dbb263"),
                             Name = "Verb"
                         },
                         new
                         {
-                            Id = new Guid("4cff1b4f-bdc9-49b7-88a0-4cb519692318"),
+                            Id = new Guid("a00b3ca3-e014-4b3a-b423-b6cfe0f6173c"),
                             Name = "Determiner"
                         },
                         new
                         {
-                            Id = new Guid("8fb4ca15-6daf-4252-aae9-e957be31e6d4"),
+                            Id = new Guid("8f28dcc5-c0a3-41aa-974f-7fc70faa2985"),
                             Name = "Preposition"
                         },
                         new
                         {
-                            Id = new Guid("8af87a83-5bc5-4106-a282-5f0ebb41f200"),
+                            Id = new Guid("79b14a19-a8da-404f-bdcb-ad89c3535076"),
                             Name = "Adverb"
                         },
                         new
                         {
-                            Id = new Guid("4b3b5904-342c-40ce-bae7-dbed933b85ac"),
+                            Id = new Guid("93c6a3cb-c75f-4ed5-b9e7-c8e5628cdc37"),
                             Name = "Adjective"
                         },
                         new
                         {
-                            Id = new Guid("3d694252-0c6a-4b58-82f7-428228315f2c"),
+                            Id = new Guid("c96bedd6-112b-4dac-a4fb-5f8f60e60a49"),
                             Name = "Pronoun"
                         },
                         new
                         {
-                            Id = new Guid("d3dc7f03-ead4-4e77-9baa-e6331b9189d9"),
+                            Id = new Guid("047b0335-701d-483a-be09-8246c04ff6dc"),
                             Name = "Conjunction"
                         },
                         new
                         {
-                            Id = new Guid("3e8b206c-e9d3-4863-9715-38d418886c5c"),
+                            Id = new Guid("6deb6ffc-9ee9-4531-9b6f-cf7c4c436d34"),
                             Name = "Interjections"
                         });
                 });
 
             modelBuilder.Entity("Domain.Entities.Phrase", b =>
                 {
-                    b.HasOne("Domain.Entities.MemorisationStatus", "MemorisationStatus")
-                        .WithMany("Phrases")
-                        .HasForeignKey("MemorisationStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("Domain.Entities.PhraseType", "PhraseType")
                         .WithMany("Phrases")
                         .HasForeignKey("PhraseTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("MemorisationStatus");
-
                     b.Navigation("PhraseType");
-                });
-
-            modelBuilder.Entity("Domain.Entities.MemorisationStatus", b =>
-                {
-                    b.Navigation("Phrases");
                 });
 
             modelBuilder.Entity("Domain.Entities.PhraseType", b =>

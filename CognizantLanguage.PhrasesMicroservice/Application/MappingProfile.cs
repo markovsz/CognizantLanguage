@@ -10,10 +10,8 @@ public class MappingProfile : Profile
 	public MappingProfile()
 	{
 		CreateMap<PhraseType, PhraseTypeOutgoingDto>();
-		CreateMap<MemorisationStatus, MemorisationStatusOutgoingDto>();
 		CreateMap<Phrase, PhraseOutgoingDto>()
-			.ForMember(e => e.PhraseType, x => x.MapFrom(r => r.PhraseType))
-			.ForMember(e => e.MemorisationStatus, x => x.MapFrom(r => r.MemorisationStatus));
+			.ForMember(e => e.PhraseType, x => x.MapFrom(r => r.PhraseType));
 
 		CreateMap<PhraseIncomingDto, Phrase>();
 		CreateMap<PhraseUpdateDto, Phrase>();
