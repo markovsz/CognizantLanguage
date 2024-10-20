@@ -1,5 +1,4 @@
 ﻿using Domain.Entities;
-using Infrastructure.ModelConfigs;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure;
@@ -15,12 +14,6 @@ public class RepositoryContext : DbContext
 	{
 		base.OnModelCreating(builder);
 
-		builder.Entity<Phrase>()
-			.HasOne(e => e.PhraseType)
-			.WithMany(e => e.Phrases)
-			.HasForeignKey(e => e.PhraseTypeId);
-
-
-		builder.ApplyConfiguration(new PhraseTypeModelConfig());
+		builder.Entity<Phrase>();
 	}
 }

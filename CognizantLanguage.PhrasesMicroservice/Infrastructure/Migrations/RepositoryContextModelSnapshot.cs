@@ -28,9 +28,6 @@ namespace Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("PhraseTypeId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("Text")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -41,87 +38,7 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PhraseTypeId");
-
                     b.ToTable("Phrase");
-                });
-
-            modelBuilder.Entity("Domain.Entities.PhraseType", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("PhraseType");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("bfb08ff7-ea55-4265-820e-c3e05beaea8f"),
-                            Name = "Noun"
-                        },
-                        new
-                        {
-                            Id = new Guid("a3aa32b5-5dcc-4a7a-ac9e-0442b7dbb263"),
-                            Name = "Verb"
-                        },
-                        new
-                        {
-                            Id = new Guid("a00b3ca3-e014-4b3a-b423-b6cfe0f6173c"),
-                            Name = "Determiner"
-                        },
-                        new
-                        {
-                            Id = new Guid("8f28dcc5-c0a3-41aa-974f-7fc70faa2985"),
-                            Name = "Preposition"
-                        },
-                        new
-                        {
-                            Id = new Guid("79b14a19-a8da-404f-bdcb-ad89c3535076"),
-                            Name = "Adverb"
-                        },
-                        new
-                        {
-                            Id = new Guid("93c6a3cb-c75f-4ed5-b9e7-c8e5628cdc37"),
-                            Name = "Adjective"
-                        },
-                        new
-                        {
-                            Id = new Guid("c96bedd6-112b-4dac-a4fb-5f8f60e60a49"),
-                            Name = "Pronoun"
-                        },
-                        new
-                        {
-                            Id = new Guid("047b0335-701d-483a-be09-8246c04ff6dc"),
-                            Name = "Conjunction"
-                        },
-                        new
-                        {
-                            Id = new Guid("6deb6ffc-9ee9-4531-9b6f-cf7c4c436d34"),
-                            Name = "Interjections"
-                        });
-                });
-
-            modelBuilder.Entity("Domain.Entities.Phrase", b =>
-                {
-                    b.HasOne("Domain.Entities.PhraseType", "PhraseType")
-                        .WithMany("Phrases")
-                        .HasForeignKey("PhraseTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("PhraseType");
-                });
-
-            modelBuilder.Entity("Domain.Entities.PhraseType", b =>
-                {
-                    b.Navigation("Phrases");
                 });
 #pragma warning restore 612, 618
         }

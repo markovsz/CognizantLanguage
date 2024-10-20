@@ -4,6 +4,4 @@ public class Phrase : BaseEntity
 {
     public string Text { get; set; }
     public string Translation { get; set; }
-    public Guid PhraseTypeId { get; set; }
-    public PhraseType PhraseType { get; set; }
 }

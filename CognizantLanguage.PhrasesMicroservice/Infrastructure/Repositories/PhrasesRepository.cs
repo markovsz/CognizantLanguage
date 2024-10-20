@@ -13,11 +13,9 @@ public class PhrasesRepository : BaseRepository<Phrase>, IPhrasesRepository
 
     public async override Task<Phrase> GetByIdAsync(Guid id, bool trackChanges) =>
         await GetByCondition(e => true, false)
-        .Include(e => e.PhraseType)
         .FirstOrDefaultAsync();
 
     public async override Task<IEnumerable<Phrase>> GetAsync() =>
         await GetByCondition(e => true, false)
-        .Include(e => e.PhraseType)
         .ToListAsync();
 }
