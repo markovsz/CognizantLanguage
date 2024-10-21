@@ -22,9 +22,8 @@ public class BaseRepository<T> : IBaseRepository<T> where T : BaseEntity
 
 	public async virtual Task<T> GetByIdAsync(Guid id, bool trackChanges)
 	{
-		var entities = GetByCondition(e => e.Id.Equals(id), trackChanges);
-		var entity = await entities.FirstOrDefaultAsync();
-		return entity;
+		return await GetByCondition(e => e.Id.Equals(id), trackChanges)
+			.FirstOrDefaultAsync();
 	}
 
 	protected IQueryable<T> GetByCondition(Expression<Func<T, bool>> expr, bool trackChanges)
