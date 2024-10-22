@@ -14,6 +14,21 @@ public class RepositoryContext : DbContext
 	{
 		base.OnModelCreating(builder);
 
-		builder.Entity<Phrase>();
+		builder.Entity<TranslatedPhrase>()
+			.HasOne(e => e.Phrase)
+			.WithMany(e => e.TranslatedPhrases)
+			.HasForeignKey(e => e.PhraseId);
+
+        builder.Entity<TranslatedPhrase>()
+            .HasOne(e => e.SourceLanguage)
+            .WithMany(e => e.SourceTranslatedPhrases)
+            .HasForeignKey(e => e.SourceLanguageId)
+			.OnDelete(DeleteBehavior.NoAction);
+
+        builder.Entity<TranslatedPhrase>()
+            .HasOne(e => e.TargetLanguage)
+            .WithMany(e => e.TargetTranslatedPhrases)
+            .HasForeignKey(e => e.TargetLanguageId)
+			.OnDelete(DeleteBehavior.NoAction);
 	}
 }

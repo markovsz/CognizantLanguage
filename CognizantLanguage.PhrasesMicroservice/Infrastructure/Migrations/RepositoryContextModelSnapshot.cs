@@ -22,6 +22,25 @@ namespace Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
 
+            modelBuilder.Entity("Domain.Entities.Language", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ShortName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Language");
+                });
+
             modelBuilder.Entity("Domain.Entities.Phrase", b =>
                 {
                     b.Property<Guid>("Id")
@@ -39,6 +58,78 @@ namespace Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Phrase");
+                });
+
+            modelBuilder.Entity("Domain.Entities.TranslatedPhrase", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("PhraseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SourceLanguageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TargetLanguageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Translation")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TranslationSource")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PhraseId");
+
+                    b.HasIndex("SourceLanguageId");
+
+                    b.HasIndex("TargetLanguageId");
+
+                    b.ToTable("TranslatedPhrase");
+                });
+
+            modelBuilder.Entity("Domain.Entities.TranslatedPhrase", b =>
+                {
+                    b.HasOne("Domain.Entities.Phrase", "Phrase")
+                        .WithMany("TranslatedPhrases")
+                        .HasForeignKey("PhraseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.Language", "SourceLanguage")
+                        .WithMany("SourceTranslatedPhrases")
+                        .HasForeignKey("SourceLanguageId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.Language", "TargetLanguage")
+                        .WithMany("TargetTranslatedPhrases")
+                        .HasForeignKey("TargetLanguageId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Phrase");
+
+                    b.Navigation("SourceLanguage");
+
+                    b.Navigation("TargetLanguage");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Language", b =>
+                {
+                    b.Navigation("SourceTranslatedPhrases");
+
+                    b.Navigation("TargetTranslatedPhrases");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Phrase", b =>
+                {
+                    b.Navigation("TranslatedPhrases");
                 });
 #pragma warning restore 612, 618
         }
