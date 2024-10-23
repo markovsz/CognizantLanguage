@@ -1,6 +1,5 @@
 ﻿using Domain.Abstractions;
 using Domain.Entities;
-using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
@@ -10,12 +9,4 @@ public class PhrasesRepository : BaseRepository<Phrase>, IPhrasesRepository
         : base(context)
     {
     }
-
-    public async override Task<Phrase> GetByIdAsync(Guid id, bool trackChanges) =>
-        await GetByCondition(e => true, false)
-        .FirstOrDefaultAsync();
-
-    public async override Task<IEnumerable<Phrase>> GetAsync() =>
-        await GetByCondition(e => true, false)
-        .ToListAsync();
 }
