@@ -11,6 +11,8 @@ public class MappingProfile : Profile
 	{
 		CreateMap<Phrase, PhraseOutgoingDto>();
 		CreateMap<PhraseIncomingDto, Phrase>();
-
+        CreateMap<Language, LanguageOutgoingDto>();
+		CreateMap<TranslatedPhrase, TranslatedPhraseOutgoingDto>();
+		CreateMap<TranslatedPhraseIncomingDto, TranslatedPhrase>();
 	}
 }
