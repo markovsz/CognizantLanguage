@@ -41,6 +41,45 @@ namespace Infrastructure.Migrations
                     b.ToTable("Language");
                 });
 
+            modelBuilder.Entity("Domain.Entities.MemorizedPhrase", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Commentary")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("PhraseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Stage")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StageTimestamp")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("TranslatedContextPhraseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TranslatedPhraseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PhraseId");
+
+                    b.HasIndex("TranslatedContextPhraseId");
+
+                    b.HasIndex("TranslatedPhraseId");
+
+                    b.ToTable("MemorizedPhrase");
+                });
+
             modelBuilder.Entity("Domain.Entities.Phrase", b =>
                 {
                     b.Property<Guid>("Id")
@@ -89,6 +128,33 @@ namespace Infrastructure.Migrations
                     b.ToTable("TranslatedPhrase");
                 });
 
+            modelBuilder.Entity("Domain.Entities.MemorizedPhrase", b =>
+                {
+                    b.HasOne("Domain.Entities.Phrase", "Phrase")
+                        .WithMany("MemorizedPhrases")
+                        .HasForeignKey("PhraseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.TranslatedPhrase", "TranslatedContextPhrase")
+                        .WithMany("MemorizedContextPhrases")
+                        .HasForeignKey("TranslatedContextPhraseId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.TranslatedPhrase", "TranslatedPhrase")
+                        .WithMany("MemorizedPhrases")
+                        .HasForeignKey("TranslatedPhraseId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Phrase");
+
+                    b.Navigation("TranslatedContextPhrase");
+
+                    b.Navigation("TranslatedPhrase");
+                });
+
             modelBuilder.Entity("Domain.Entities.TranslatedPhrase", b =>
                 {
                     b.HasOne("Domain.Entities.Phrase", "Phrase")
@@ -125,7 +191,16 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Phrase", b =>
                 {
+                    b.Navigation("MemorizedPhrases");
+
                     b.Navigation("TranslatedPhrases");
+                });
+
+            modelBuilder.Entity("Domain.Entities.TranslatedPhrase", b =>
+                {
+                    b.Navigation("MemorizedContextPhrases");
+
+                    b.Navigation("MemorizedPhrases");
                 });
 #pragma warning restore 612, 618
         }

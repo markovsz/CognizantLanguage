@@ -30,5 +30,22 @@ public class RepositoryContext : DbContext
             .WithMany(e => e.TargetTranslatedPhrases)
             .HasForeignKey(e => e.TargetLanguageId)
 			.OnDelete(DeleteBehavior.NoAction);
-	}
+
+        builder.Entity<MemorizedPhrase>()
+            .HasOne(e => e.Phrase)
+            .WithMany(e => e.MemorizedPhrases)
+            .HasForeignKey(e => e.PhraseId);
+
+        builder.Entity<MemorizedPhrase>()
+            .HasOne(e => e.TranslatedPhrase)
+            .WithMany(e => e.MemorizedPhrases)
+            .HasForeignKey(e => e.TranslatedPhraseId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        builder.Entity<MemorizedPhrase>()
+            .HasOne(e => e.TranslatedContextPhrase)
+            .WithMany(e => e.MemorizedContextPhrases)
+            .HasForeignKey(e => e.TranslatedContextPhraseId)
+            .OnDelete(DeleteBehavior.NoAction);
+    }
 }
