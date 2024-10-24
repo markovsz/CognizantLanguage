@@ -11,6 +11,6 @@ public class MappingProfile : Profile
 	{
 		CreateMap<Phrase, PhraseOutgoingDto>();
 		CreateMap<PhraseIncomingDto, Phrase>();
-		CreateMap<PhraseUpdateDto, Phrase>();
+
 	}
 }
