@@ -18,10 +18,14 @@ public static class ServiceExtentions
     public static void ConfigureRepositories(this IServiceCollection services)
     {
         services.AddScoped<IPhrasesRepository, PhrasesRepository>();
+        services.AddScoped<ILanguagesRepository, LanguagesRepository>();
+        services.AddScoped<ITranslatedPhrasesRepository, TranslatedPhrasesRepository>();
     }
 
     public static void ConfigureServices(this IServiceCollection services)
     {
         services.AddScoped<IPhrasesService, PhrasesService>();
+        services.AddScoped<ILanguagesService, LanguagesService>();
+        services.AddScoped<ITranslatedPhrasesService, TranslatedPhrasesService>();
     }
 }
