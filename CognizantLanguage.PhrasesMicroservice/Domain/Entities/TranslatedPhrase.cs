@@ -22,6 +22,9 @@ public class TranslatedPhrase : BaseEntity
 
     //properties for custom translations, that cannot be publically visible
 
+    public IEnumerable<MemorizedPhrase> MemorizedPhrases { get; set; }
+    public IEnumerable<MemorizedPhrase> MemorizedContextPhrases { get; set; }
+
 
     public bool IsCustom()
     {
