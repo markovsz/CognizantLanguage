@@ -20,11 +20,13 @@ public static class ServiceExtentions
         services.AddScoped<IPhrasesRepository, PhrasesRepository>();
         services.AddScoped<ILanguagesRepository, LanguagesRepository>();
         services.AddScoped<ITranslatedPhrasesRepository, TranslatedPhrasesRepository>();
+        services.AddScoped<IMemorizedPhrasesRepository, MemorizedPhrasesRepository>();
     }
 
     public static void ConfigureServices(this IServiceCollection services)
     {
         services.AddScoped<ILanguagesService, LanguagesService>();
         services.AddScoped<ITranslatedPhrasesService, TranslatedPhrasesService>();
+        services.AddScoped<IMemorizedPhrasesService, MemorizedPhrasesService>();
     }
 }
