@@ -9,10 +9,12 @@ public class MappingProfile : Profile
 {
 	public MappingProfile()
 	{
-		CreateMap<Phrase, PhraseOutgoingDto>();
-		CreateMap<PhraseIncomingDto, Phrase>();
+        CreateMap<Phrase, PhraseOutgoingDto>();
+        CreateMap<PhraseIncomingDto, Phrase>();
         CreateMap<Language, LanguageOutgoingDto>();
 		CreateMap<TranslatedPhrase, TranslatedPhraseOutgoingDto>();
 		CreateMap<TranslatedPhraseIncomingDto, TranslatedPhrase>();
+		CreateMap<MemorizedPhraseIncomingDto, MemorizedPhrase>();
+		CreateMap<MemorizedPhrase, MemorizedPhraseOutgoingDto>();
 	}
 }
