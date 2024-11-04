@@ -14,6 +14,22 @@ public class RepositoryContext : DbContext
 	{
 		base.OnModelCreating(builder);
 
+        builder.Entity<Language>()
+            .Property(p => p.Id)
+            .HasDefaultValueSql("NEWID()");
+
+        builder.Entity<Phrase>()
+            .Property(p => p.Id)
+            .HasDefaultValueSql("NEWID()");
+
+        builder.Entity<TranslatedPhrase>()
+            .Property(p => p.Id)
+            .HasDefaultValueSql("NEWID()");
+
+        builder.Entity<MemorizedPhrase>()
+            .Property(p => p.Id)
+            .HasDefaultValueSql("NEWID()");
+
 		builder.Entity<TranslatedPhrase>()
 			.HasOne(e => e.Phrase)
 			.WithMany(e => e.TranslatedPhrases)
