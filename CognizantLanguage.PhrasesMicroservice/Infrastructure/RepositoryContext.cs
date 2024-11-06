@@ -18,6 +18,10 @@ public class RepositoryContext : DbContext
             .Property(p => p.Id)
             .HasDefaultValueSql("NEWID()");
 
+        builder.Entity<TranslationSource>()
+            .Property(p => p.Id)
+            .HasDefaultValueSql("NEWID()");
+
         builder.Entity<Phrase>()
             .Property(p => p.Id)
             .HasDefaultValueSql("NEWID()");
@@ -45,6 +49,12 @@ public class RepositoryContext : DbContext
             .HasOne(e => e.TargetLanguage)
             .WithMany(e => e.TargetTranslatedPhrases)
             .HasForeignKey(e => e.TargetLanguageId)
+			.OnDelete(DeleteBehavior.NoAction);
+
+        builder.Entity<TranslatedPhrase>()
+            .HasOne(e => e.TranslationSource)
+            .WithMany(e => e.TranslatedPhrases)
+            .HasForeignKey(e => e.TranslationSourceId)
 			.OnDelete(DeleteBehavior.NoAction);
 
         builder.Entity<MemorizedPhrase>()

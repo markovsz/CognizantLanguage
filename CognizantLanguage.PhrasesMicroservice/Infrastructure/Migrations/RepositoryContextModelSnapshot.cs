@@ -118,8 +118,8 @@ namespace Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("TranslationSource")
-                        .HasColumnType("int");
+                    b.Property<Guid>("TranslationSourceId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -128,6 +128,8 @@ namespace Infrastructure.Migrations
                     b.HasIndex("SourceLanguageId");
 
                     b.HasIndex("TargetLanguageId");
+
+                    b.HasIndex("TranslationSourceId");
 
                     b.ToTable("TranslatedPhrase");
                 });
@@ -179,11 +181,19 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
+                    b.HasOne("Domain.Entities.TranslationSource", "TranslationSource")
+                        .WithMany("TranslatedPhrases")
+                        .HasForeignKey("TranslationSourceId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
                     b.Navigation("Phrase");
 
                     b.Navigation("SourceLanguage");
 
                     b.Navigation("TargetLanguage");
+
+                    b.Navigation("TranslationSource");
                 });
 
             modelBuilder.Entity("Domain.Entities.Language", b =>
@@ -205,6 +215,11 @@ namespace Infrastructure.Migrations
                     b.Navigation("MemorizedContextPhrases");
 
                     b.Navigation("MemorizedPhrases");
+                });
+
+            modelBuilder.Entity("Domain.Entities.TranslationSource", b =>
+                {
+                    b.Navigation("TranslatedPhrases");
                 });
 #pragma warning restore 612, 618
         }
