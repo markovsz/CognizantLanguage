@@ -1,4 +1,5 @@
-﻿using Domain.Enums;
+﻿using Domain.Abstractions;
+using Domain.Enums;
 
 namespace Domain.Entities;
 
@@ -18,6 +19,7 @@ public class TranslatedPhrase : BaseEntity
     public Language TargetLanguage { get; set; }
 
     public string Translation { get; set; }
+    public Guid TranslationSourceId { get; set; }
     public TranslationSource TranslationSource { get; set; }
 
     //properties for custom translations, that cannot be publically visible
@@ -28,7 +30,7 @@ public class TranslatedPhrase : BaseEntity
 
     public bool IsCustom()
     {
-        return TranslationSource == TranslationSource.Custom;
+        return TranslationSource.Name == Enum.GetName(Enums.TranslationSource.Custom);
     }
 
     public bool Equals(TranslatedPhrase translatedPhrase)
