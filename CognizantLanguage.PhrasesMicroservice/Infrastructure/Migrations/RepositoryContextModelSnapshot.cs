@@ -134,6 +134,34 @@ namespace Infrastructure.Migrations
                     b.ToTable("TranslatedPhrase");
                 });
 
+            modelBuilder.Entity("Domain.Entities.TranslationSource", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValueSql("NEWID()");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TranslationSource");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a0e33eae-e2ac-4a60-9583-41ab75182f95"),
+                            Name = "Custom"
+                        },
+                        new
+                        {
+                            Id = new Guid("ebe8be51-d4f5-42a7-a1e4-c837fff6a420"),
+                            Name = "LibreTranslate"
+                        });
+                });
+
             modelBuilder.Entity("Domain.Entities.MemorizedPhrase", b =>
                 {
                     b.HasOne("Domain.Entities.Phrase", "Phrase")

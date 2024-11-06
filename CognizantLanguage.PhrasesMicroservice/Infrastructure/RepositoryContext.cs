@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Infrastructure.ModelConfigs;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure;
@@ -34,7 +35,7 @@ public class RepositoryContext : DbContext
             .Property(p => p.Id)
             .HasDefaultValueSql("NEWID()");
 
-		builder.Entity<TranslatedPhrase>()
+        builder.Entity<TranslatedPhrase>()
 			.HasOne(e => e.Phrase)
 			.WithMany(e => e.TranslatedPhrases)
 			.HasForeignKey(e => e.PhraseId);
@@ -73,5 +74,7 @@ public class RepositoryContext : DbContext
             .WithMany(e => e.MemorizedContextPhrases)
             .HasForeignKey(e => e.TranslatedContextPhraseId)
             .OnDelete(DeleteBehavior.NoAction);
+
+        builder.ApplyConfiguration(new TranslationSourceModelConfig());
     }
 }
