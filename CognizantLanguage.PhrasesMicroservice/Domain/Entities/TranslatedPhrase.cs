@@ -33,8 +33,9 @@ public class TranslatedPhrase : BaseEntity
         return TranslationSource.Name == Enum.GetName(Enums.TranslationSource.Custom);
     }
 
-    public bool Equals(TranslatedPhrase translatedPhrase)
+    public override bool Equals(object obj)
     {
+        var translatedPhrase = obj as TranslatedPhrase;
         return (PhraseId == translatedPhrase.PhraseId
                 && SourceLanguageId == translatedPhrase.SourceLanguageId
                 && TargetLanguageId == translatedPhrase.TargetLanguageId

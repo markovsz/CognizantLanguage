@@ -31,10 +31,10 @@ public class MemorizedPhrase : BaseEntity
         return PhraseId == TranslatedPhrase?.PhraseId;
     }
 
-    public bool Equals(MemorizedPhrase memorizedPhrase)
+    public override bool Equals(object obj)
     {
-        return (PhraseId == memorizedPhrase.PhraseId
-                && TranslatedPhraseId == memorizedPhrase.TranslatedPhraseId
+        var memorizedPhrase = obj as MemorizedPhrase;
+        return (TranslatedPhraseId == memorizedPhrase.TranslatedPhraseId
                 && UserId == memorizedPhrase.UserId);
     }
 
