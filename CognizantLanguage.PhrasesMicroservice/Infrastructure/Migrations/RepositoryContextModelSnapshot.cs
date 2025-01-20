@@ -53,8 +53,6 @@ namespace Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("PhraseId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Stage")
                         .HasColumnType("int");
@@ -72,8 +70,6 @@ namespace Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("PhraseId");
 
                     b.HasIndex("TranslatedContextPhraseId");
 
@@ -164,12 +160,6 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.MemorizedPhrase", b =>
                 {
-                    b.HasOne("Domain.Entities.Phrase", "Phrase")
-                        .WithMany("MemorizedPhrases")
-                        .HasForeignKey("PhraseId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("Domain.Entities.TranslatedPhrase", "TranslatedContextPhrase")
                         .WithMany("MemorizedContextPhrases")
                         .HasForeignKey("TranslatedContextPhraseId")
@@ -181,8 +171,6 @@ namespace Infrastructure.Migrations
                         .HasForeignKey("TranslatedPhraseId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
-
-                    b.Navigation("Phrase");
 
                     b.Navigation("TranslatedContextPhrase");
 
@@ -233,7 +221,6 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Phrase", b =>
                 {
-                    b.Navigation("MemorizedPhrases");
 
                     b.Navigation("TranslatedPhrases");
                 });

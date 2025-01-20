@@ -9,9 +9,6 @@ namespace Domain.Entities;
 
 public class MemorizedPhrase : BaseEntity
 {
-    public Guid PhraseId { get; set; }
-    public Phrase Phrase { get; set; }
-
     public Guid TranslatedPhraseId { get; set; }
     public TranslatedPhrase TranslatedPhrase { get; set; }
 
