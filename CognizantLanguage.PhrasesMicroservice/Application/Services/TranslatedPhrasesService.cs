@@ -95,5 +95,6 @@ public class TranslatedPhrasesService : ITranslatedPhrasesService
 		if (phrase != null)
 			throw new NotFoundException();
 		_translatedPhrasesRepository.Delete(phrase);
+		await _translatedPhrasesRepository.SaveChangesAsync();
     }
 }
