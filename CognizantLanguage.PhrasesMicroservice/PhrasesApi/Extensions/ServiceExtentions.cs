@@ -3,6 +3,7 @@ using Application.Services;
 using Domain.Abstractions;
 using Infrastructure;
 using Infrastructure.Repositories;
+using Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace PhrasesApi.Extensions;
@@ -21,6 +22,23 @@ public static class ServiceExtentions
         services.AddScoped<ILanguagesRepository, LanguagesRepository>();
         services.AddScoped<ITranslatedPhrasesRepository, TranslatedPhrasesRepository>();
         services.AddScoped<IMemorizedPhrasesRepository, MemorizedPhrasesRepository>();
+    }
+
+    public static void ConfigureHttpClientFactory(this IServiceCollection services, IConfiguration config)
+    {
+        var baseAddress = config
+            .GetSection("TranslatorApis")
+            .GetSection("Libretranslate")
+            .GetSection("BaseAddress")
+            .Value;
+        services.AddHttpClient("libretranslate-api", 
+            c => c.BaseAddress = new Uri(baseAddress));
+    }
+
+    public static void ConfigureTranslationApiManager(this IServiceCollection services)
+    {
+        services.AddScoped<ILibreTranslateApiService, LibreTranslateApiService>();
+        services.AddScoped<ITranslationApiManager, TranslationApiManager>();
     }
 
     public static void ConfigureServices(this IServiceCollection services)

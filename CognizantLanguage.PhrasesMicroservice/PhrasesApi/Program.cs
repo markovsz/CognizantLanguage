@@ -8,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.ConfigureDb(builder.Configuration);
 builder.Services.ConfigureRepositories();
 builder.Services.AddAutoMapper(typeof(MappingProfile));
+builder.Services.ConfigureHttpClientFactory(builder.Configuration);
+builder.Services.ConfigureTranslationApiManager();
 builder.Services.ConfigureServices();
 builder.Services.AddControllers();
 
