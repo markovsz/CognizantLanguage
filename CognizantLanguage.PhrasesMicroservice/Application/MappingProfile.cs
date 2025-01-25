@@ -12,8 +12,10 @@ public class MappingProfile : Profile
         CreateMap<Phrase, PhraseOutgoingDto>();
         CreateMap<PhraseIncomingDto, Phrase>();
         CreateMap<Language, LanguageOutgoingDto>();
+		CreateMap<TranslationSource, TranslationSourceOutgoingDto>();
 		CreateMap<TranslatedPhrase, TranslatedPhraseOutgoingDto>();
-		CreateMap<TranslatedPhraseIncomingDto, TranslatedPhrase>();
+		CreateMap<TranslatedPhraseIncomingDto, TranslatedPhrase>()
+			.ForMember(e => e.TranslationSource, opt => opt.Ignore());
 		CreateMap<MemorizedPhraseIncomingDto, MemorizedPhrase>();
 		CreateMap<MemorizedPhrase, MemorizedPhraseOutgoingDto>();
 	}
