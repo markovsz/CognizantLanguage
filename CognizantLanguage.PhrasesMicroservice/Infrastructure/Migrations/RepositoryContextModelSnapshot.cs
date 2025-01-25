@@ -53,6 +53,8 @@ namespace Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<long>("PhraseOffset")
+                        .HasColumnType("bigint");
 
                     b.Property<int>("Stage")
                         .HasColumnType("int");

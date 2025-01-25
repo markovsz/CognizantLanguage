@@ -15,6 +15,8 @@ public class MemorizedPhrase : BaseEntity
     public Guid TranslatedContextPhraseId { get; set; }
     public TranslatedPhrase TranslatedContextPhrase { get; set; }
 
+    public uint PhraseOffset { get; set; }
+
     public MemorisationStage Stage { get; set; }
     public DateTime StageTimestamp { get; set; }
 
