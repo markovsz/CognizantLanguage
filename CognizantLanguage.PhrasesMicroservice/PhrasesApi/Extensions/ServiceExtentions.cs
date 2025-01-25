@@ -44,6 +44,7 @@ public static class ServiceExtentions
     public static void ConfigureServices(this IServiceCollection services)
     {
         services.AddScoped<ILanguagesService, LanguagesService>();
+        services.AddScoped<IPhrasesService, PhrasesService>();
         services.AddScoped<ITranslatedPhrasesService, TranslatedPhrasesService>();
         services.AddScoped<IMemorizedPhrasesService, MemorizedPhrasesService>();
     }
