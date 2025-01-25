@@ -18,5 +18,9 @@ public class MappingProfile : Profile
 			.ForMember(e => e.TranslationSource, opt => opt.Ignore());
 		CreateMap<MemorizedPhraseIncomingDto, MemorizedPhrase>();
 		CreateMap<MemorizedPhrase, MemorizedPhraseOutgoingDto>();
+		CreateMap<TranslatedPhraseIncomingDto, TextTranslationIncomingDto>()
+            .ForMember(e => e.Text, options => options.MapFrom(t => t.Phrase.Text))
+            .ForMember(e => e.SourceLanguage, options => options.MapFrom(t => t.SourceLanguageShort))
+			.ForMember(e => e.TargetLanguage, options => options.MapFrom(t => t.TargetLanguageShort));
 	}
 }
