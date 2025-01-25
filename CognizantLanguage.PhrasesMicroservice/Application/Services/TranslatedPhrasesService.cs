@@ -11,23 +11,66 @@ namespace Application.Services;
 
 public class TranslatedPhrasesService : ITranslatedPhrasesService
 {
-	private ITranslatedPhrasesRepository _translatedPhrasesRepository;
-	private IMapper _mapper;
+	private readonly IPhrasesService _phrasesService;
+    private readonly ITranslatedPhrasesRepository _translatedPhrasesRepository;
+	private readonly ITranslationApiManager _translationManager;
+	private readonly ITranslationSourceRepository _translationSourceRepository;
+    private readonly ILanguagesRepository _languagesRepository;
+    private readonly IMapper _mapper;
+
 	public TranslatedPhrasesService(
+        IPhrasesService phrasesService,
 		ITranslatedPhrasesRepository translatedPhrasesRepository,
+		ITranslationApiManager translationManager,
+		ITranslationSourceRepository translationSourceRepository,
+        ILanguagesRepository languagesRepository,
 		IMapper mapper)
 	{
+        _phrasesService = phrasesService;
 		_translatedPhrasesRepository = translatedPhrasesRepository;
+		_translationManager = translationManager;
+		_translationSourceRepository = translationSourceRepository;
+		_languagesRepository = languagesRepository;
 		_mapper = mapper;
 	}
 
 	public async Task<Guid> CreateAsync(TranslatedPhraseIncomingDto incomingDto)
 	{
-		_translatedPhrasesRepository.GetAsync();
+		Domain.Enums.TranslationSource translationSourceEnum;
+		if (!Enum.TryParse(incomingDto.TranslationSource, out translationSourceEnum))
+			throw new BadRequestException();
 
-		var mappedDto = _mapper.Map<TranslatedPhrase>(incomingDto);
-		var res = await _translatedPhrasesRepository.CreateAsync(mappedDto);
-		return res.Id;
+		var mappedTranslatedPhrase = _mapper.Map<TranslatedPhrase>(incomingDto);
+
+		var createdPhraseId = await _phrasesService.CreateAsync(incomingDto.Phrase);
+		mappedTranslatedPhrase.PhraseId = createdPhraseId;
+
+		var targetLanguage = await _languagesRepository.GetByShortNameAsync(incomingDto.TargetLanguageShort, false);
+		mappedTranslatedPhrase.TargetLanguageId = targetLanguage.Id;
+		
+		//to be sure that letters' case is valid
+		var translationSource = await _translationSourceRepository.GetByNameAsync(Enum.GetName(translationSourceEnum)); 
+        var createdTranslationSource = translationSource;
+        mappedTranslatedPhrase.TranslationSourceId = createdTranslationSource.Id;
+
+        if (translationSourceEnum != Domain.Enums.TranslationSource.Custom)
+		{
+			var translateDto = _mapper.Map<TextTranslationIncomingDto>(incomingDto);
+			var translated = await _translationManager.TranslateAsync(translateDto);
+			mappedTranslatedPhrase.Translation = translated.TranslatedText;
+			
+			var sourceLanguage = await _languagesRepository.GetByShortNameAsync(translated.SourceLanguage.ShortName, false);
+            mappedTranslatedPhrase.SourceLanguageId = sourceLanguage.Id;
+        }
+		else
+		{
+            var sourceLanguage = await _languagesRepository.GetByShortNameAsync(incomingDto.SourceLanguageShort, false);
+            mappedTranslatedPhrase.SourceLanguageId = sourceLanguage.Id;
+        }
+
+		await _translatedPhrasesRepository.CreateAsync(mappedTranslatedPhrase);
+        await _translatedPhrasesRepository.SaveChangesAsync();
+        return mappedTranslatedPhrase.Id;
 	}
 
 	public async Task<IEnumerable<TranslatedPhraseOutgoingDto>> GetAsync(TranslatedPhraseParams parameters)
