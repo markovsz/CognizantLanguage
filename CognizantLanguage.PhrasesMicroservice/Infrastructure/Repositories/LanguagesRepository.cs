@@ -14,4 +14,8 @@ public class LanguagesRepository : BaseRepository<Language>, ILanguagesRepositor
     public async Task<Language> GetByNameAsync(string name, bool trackChanges) =>
         await GetByCondition(e => e.Name.Equals(name), trackChanges)
         .FirstOrDefaultAsync();
+
+    public async Task<Language> GetByShortNameAsync(string shortName, bool trackChanges) =>
+        await GetByCondition(e => e.ShortName.Equals(shortName), trackChanges)
+        .FirstOrDefaultAsync();
 }
