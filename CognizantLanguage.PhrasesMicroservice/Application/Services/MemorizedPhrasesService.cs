@@ -12,39 +12,55 @@ namespace Application.Services;
 public class MemorizedPhrasesService : IMemorizedPhrasesService
 {
     private readonly IMemorizedPhrasesRepository _memorizedPhrasesRepository;
-    private readonly ITranslatedPhrasesRepository _translatedPhrasesRepository;
+    private readonly ITranslatedPhrasesService _translatedPhrasesService;
     private readonly IMapper _mapper;
 
     public MemorizedPhrasesService(
         IMemorizedPhrasesRepository memorizedPhrasesRepository,
-        ITranslatedPhrasesRepository translatedPhrasesRepository,
+        ITranslatedPhrasesService translatedPhrasesService,
         IMapper mapper)
     {
         _memorizedPhrasesRepository = memorizedPhrasesRepository;
-        _translatedPhrasesRepository = translatedPhrasesRepository;
+        _translatedPhrasesService = translatedPhrasesService;
         _mapper = mapper;
     }
 
     public async Task<Guid> CreateAsync(MemorizedPhraseIncomingDto incomingDto)
     {
-        var mappedMemDto = _mapper.Map<MemorizedPhrase>(incomingDto);
-        if (incomingDto.Phrase is not null)
-        {
-            var mappedTranslatedDto = _mapper.Map<TranslatedPhrase>(incomingDto.Phrase);
-            var createdTranslatedPhrase = await _translatedPhrasesRepository.CreateAsync(mappedTranslatedDto);
-            if (createdTranslatedPhrase is null)
-                throw new BadRequestException();
-
-            mappedMemDto.TranslatedPhraseId = createdTranslatedPhrase.Id;
-        }
-
-        mappedMemDto.UpdateStage();
-        var createdMemPhrase = await _memorizedPhrasesRepository.CreateAsync(mappedMemDto);
-
-        if(incomingDto.Phrase is null)    
+        if (incomingDto.TranslatedPhrase is null ||
+            incomingDto.TranslatedContextPhrase is null)
             throw new BadRequestException();
 
-        return createdMemPhrase.Id;
+        var mappedMemPhrase = _mapper.Map<MemorizedPhrase>(incomingDto);
+
+        if (incomingDto.TranslatedPhraseId is null)
+        {
+            var createdTranslatedPhraseId = await _translatedPhrasesService.CreateAsync(incomingDto.TranslatedPhrase);
+            mappedMemPhrase.TranslatedPhraseId = createdTranslatedPhraseId;
+        }
+        else
+        {
+            mappedMemPhrase.TranslatedPhraseId = incomingDto.TranslatedPhraseId.Value;
+        }
+        mappedMemPhrase.TranslatedPhrase = null;
+
+        if (incomingDto.TranslatedContextPhraseId is null)
+        {
+            var createdTranslatedContextId = await _translatedPhrasesService.CreateAsync(incomingDto.TranslatedContextPhrase);
+            mappedMemPhrase.TranslatedContextPhraseId = createdTranslatedContextId;
+        }
+        else
+        {
+            mappedMemPhrase.TranslatedContextPhraseId = incomingDto.TranslatedContextPhraseId.Value;
+        }
+        mappedMemPhrase.TranslatedContextPhrase = null;
+
+        mappedMemPhrase.UpdateStage();
+
+        await _memorizedPhrasesRepository.CreateAsync(mappedMemPhrase);
+        await _memorizedPhrasesRepository.SaveChangesAsync();
+
+        return mappedMemPhrase.Id;
     }
 
     public async Task<IEnumerable<MemorizedPhraseOutgoingDto>> GetAsync()
