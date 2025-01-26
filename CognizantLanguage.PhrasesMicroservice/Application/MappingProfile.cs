@@ -17,7 +17,11 @@ public class MappingProfile : Profile
 		CreateMap<TranslatedPhraseIncomingDto, TranslatedPhrase>()
 			.ForMember(e => e.TranslationSource, opt => opt.Ignore());
 		CreateMap<MemorizedPhraseIncomingDto, MemorizedPhrase>();
-		CreateMap<MemorizedPhrase, MemorizedPhraseOutgoingDto>();
+		CreateMap<MemorizedPhrase, MemorizedPhraseOutgoingDto>()
+			.AfterMap((e, t) => {
+				t.HoursUntilExpired = e.HoursUntilExpired();
+				t.State = e.GetPhraseState().ToString();
+			});
 		CreateMap<TranslatedPhraseIncomingDto, TextTranslationIncomingDto>()
             .ForMember(e => e.Text, options => options.MapFrom(t => t.Phrase.Text))
             .ForMember(e => e.SourceLanguage, options => options.MapFrom(t => t.SourceLanguageShort))

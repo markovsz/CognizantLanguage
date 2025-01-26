@@ -9,5 +9,7 @@ public class MemorizedPhraseOutgoingDto
     public DateTime StageTimestamp { get; set; }
     public Guid UserId { get; set; }
     public string Commentary { get; set; }
+    public string State { get; set; }
+    public int HoursUntilExpired { get; set; }
     public uint PhraseOffset { get; set; }
 }
