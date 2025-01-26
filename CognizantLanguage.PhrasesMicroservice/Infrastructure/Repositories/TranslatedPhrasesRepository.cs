@@ -16,6 +16,10 @@ public class TranslatedPhrasesRepository : BaseRepository<TranslatedPhrase>, ITr
     public async Task<IEnumerable<TranslatedPhrase>> GetAsync(TranslatedPhraseParams parameters)
     {
         return await GetByCondition(e => true, false)
+            .Include(e => e.Phrase)
+            .Include(e => e.SourceLanguage)
+            .Include(e => e.TargetLanguage)
+            .Include(e => e.TranslationSource)
             .FilterByParams(parameters)
             .ToListAsync();
     }
