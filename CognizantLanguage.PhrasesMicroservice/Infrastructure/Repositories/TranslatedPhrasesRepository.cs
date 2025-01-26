@@ -18,10 +18,9 @@ public class TranslatedPhrasesRepository : BaseRepository<TranslatedPhrase>, ITr
             .ToListAsync();
     }
 
-    public async Task<IEnumerable<TranslatedPhrase>> GetSameAsync(TranslatedPhrase translatedPhrase)
+    public async Task<IEnumerable<TranslatedPhrase>> GetSameAsync(TranslatedPhrase translatedPhrase) //??? what's for
     {
-        return await GetByCondition(e => true, false)
-            .Where(e => e.Equals(translatedPhrase))
+        return await GetByCondition(e => e.Equals(translatedPhrase), false)
             .ToListAsync();
     }
 }
