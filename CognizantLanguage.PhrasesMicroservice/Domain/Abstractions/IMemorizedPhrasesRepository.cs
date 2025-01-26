@@ -5,5 +5,5 @@ namespace Domain.Abstractions;
 
 public interface IMemorizedPhrasesRepository : IBaseRepository<MemorizedPhrase>
 {
-    Task<IEnumerable<MemorizedPhrase>> GetAsync();
+    Task<IEnumerable<MemorizedPhrase>> GetAsync(MemorizedPhraseParams parameters);
 }

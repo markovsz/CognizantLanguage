@@ -1,6 +1,7 @@
 ﻿using Domain.Abstractions;
 using Domain.Entities;
 using Domain.RequestParameters;
+using Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
@@ -15,6 +16,7 @@ public class TranslatedPhrasesRepository : BaseRepository<TranslatedPhrase>, ITr
     public async Task<IEnumerable<TranslatedPhrase>> GetAsync(TranslatedPhraseParams parameters)
     {
         return await GetByCondition(e => true, false)
+            .FilterByParams(parameters)
             .ToListAsync();
     }
 
