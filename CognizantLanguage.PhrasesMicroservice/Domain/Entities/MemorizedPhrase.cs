@@ -103,4 +103,26 @@ public class MemorizedPhrase : BaseEntity
             StageTimestamp = DateTime.Now;
         }
     }
+
+    public int HoursUntilExpired()
+    {
+        var range = GetUpdatableRange(Stage);
+        var state = GetPhraseState();
+
+        var hoursDelta = (DateTime.Now - StageTimestamp).Hours;
+
+        switch (state)
+        {
+            case MemorizedPhraseState.NotUpdatable:
+                return range.min - hoursDelta;
+
+            case MemorizedPhraseState.Updatable:
+                return range.max - hoursDelta;
+
+            case MemorizedPhraseState.Expired:
+                return 0;
+}
+
+        return 0;
+    }
 }
