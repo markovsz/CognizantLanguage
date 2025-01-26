@@ -40,14 +40,14 @@ public class MemorizedPhrase : BaseEntity
                 && UserId == memorizedPhrase.UserId);
     }
 
-    public MemorizedPhraseState GetPhraseState()
+    private (int min, int max) GetUpdatableRange(MemorisationStage stage)
     {
         var timeDelta = (DateTime.Now - StageTimestamp);
 
         switch (Stage)
         {
             case MemorisationStage.None:
-                return MemorizedPhraseState.Updatable;
+                return (0, Int32.MaxValue);
 
             case MemorisationStage.FirstDay:
             case MemorisationStage.SecondDay:
@@ -56,45 +56,37 @@ public class MemorizedPhrase : BaseEntity
             case MemorisationStage.FifthDay:
             case MemorisationStage.SixthDay:
                 //between 1 and 2 days
-                if (1 <= timeDelta.TotalDays)
-                    return MemorizedPhraseState.NotUpdatable;
-                else if (timeDelta.TotalDays <= 2)
-                    return MemorizedPhraseState.Updatable;
-                else
-                    return MemorizedPhraseState.Expired;
+                return (1, 2);
 
             case MemorisationStage.SeventhDay:
             case MemorisationStage.FirstWeek:
                 //between 7 and 9 days
-                if (7 <= timeDelta.TotalDays)
-                    return MemorizedPhraseState.NotUpdatable;
-                else if (timeDelta.TotalDays <= 9)
-                    return MemorizedPhraseState.Updatable;
-                else
-                    return MemorizedPhraseState.Expired;
+                return (7, 9);
 
             case MemorisationStage.SecondWeek:
             case MemorisationStage.FirstMonth:
             case MemorisationStage.SecondMonth:
                 //between 30 and 35 days
-                if (30 <= timeDelta.TotalDays)
-                    return MemorizedPhraseState.NotUpdatable;
-                else if (timeDelta.TotalDays <= 35)
-                    return MemorizedPhraseState.Updatable;
-                else
-                    return MemorizedPhraseState.Expired;
+                return (30, 35);
 
             case MemorisationStage.ThirdMonth:
                 //between 183 and 190 days
-                if (183 <= timeDelta.TotalDays)
-                    return MemorizedPhraseState.NotUpdatable;
-                else if (timeDelta.TotalDays <= 190)
-                    return MemorizedPhraseState.Updatable;
-                else
-                    return MemorizedPhraseState.Expired;
+                return (183, 190);
         }
+        return (-1, -1);
+    }
 
-        return MemorizedPhraseState.NotUpdatable;
+    public MemorizedPhraseState GetPhraseState()
+    {
+        var timeDelta = (DateTime.Now - StageTimestamp);
+
+        var range = GetUpdatableRange(Stage);
+        if (timeDelta.TotalDays < range.min)
+            return MemorizedPhraseState.NotUpdatable;
+        else if (timeDelta.TotalDays <= range.max)
+            return MemorizedPhraseState.Updatable;
+        else
+            return MemorizedPhraseState.Expired;
     }
 
     public void UpdateStage()
