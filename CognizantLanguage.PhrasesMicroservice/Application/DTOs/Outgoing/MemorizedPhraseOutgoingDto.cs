@@ -3,9 +3,11 @@
 public class MemorizedPhraseOutgoingDto
 {
     public Guid Id { get; set; }
-    public PhraseOutgoingDto Phrase { get; set; }
-    public TranslatedPhraseOutgoingDto TranslatedPhrase;
+    public TranslatedPhraseOutgoingDto TranslatedPhrase { get; set; }
+    public TranslatedPhraseOutgoingDto TranslatedContextPhrase { get; set; }
     public string Stage { get; set; }
     public DateTime StageTimestamp { get; set; }
+    public Guid UserId { get; set; }
     public string Commentary { get; set; }
+    public uint PhraseOffset { get; set; }
 }
