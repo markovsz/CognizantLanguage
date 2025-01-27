@@ -8,5 +8,6 @@ public interface IPostsService
     Task<Guid> CreatePostAsync(PostIncomingDto incomingDto);
     Task<IEnumerable<PostOutgoingDto>> GetPostsAsync();
     Task<PostOutgoingDto> GetPostByIdAsync(Guid id);
+    Task<PostContentItemsOutgoingDto> GetPostContentItemsByUrlAsync(string url);
     Task DeletePostByIdAsync(Guid id);
 }

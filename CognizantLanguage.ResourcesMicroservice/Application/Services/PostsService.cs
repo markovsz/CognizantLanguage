@@ -63,4 +63,36 @@ public class PostsService : IPostsService
         var mappedPost = _mapper.Map<PostOutgoingDto>(post);
         return mappedPost;
     }
+
+    public async Task<PostContentItemsOutgoingDto> GetPostContentItemsByUrlAsync(string url)
+    {
+        var resourceSite = _urlManipulationService.GetResourceSiteByUrl(url);
+
+        var content = await _resourceApisManager.GetPostContentAsync(url, resourceSite);
+
+        var contentItemsList = new List<PostContentItemOutgoingDto>();
+
+        string word = "";
+        int pos = 1;
+        foreach(var symb in content)
+        {
+            if(symb == ' ' || symb == ',' || symb == '.' || symb == '(' || symb == ')' || symb == '/')
+            {
+                if(word.Length > 0) contentItemsList.Add(new (){ Position = pos++, Value = word });
+                contentItemsList.Add(new (){ Position = pos++, Value = symb.ToString() });
+                word = "";
+            }
+            else
+            {
+                word += symb;
+            }
+        }
+        contentItemsList.Add(new() { Position = pos, Value = word });
+
+        var contentItemsDto = new PostContentItemsOutgoingDto();
+        contentItemsDto.Items = contentItemsList;
+        contentItemsDto.ResourceName = Enum.GetName(resourceSite);
+
+        return contentItemsDto;
+    }
 }
