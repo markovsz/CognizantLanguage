@@ -1,5 +1,6 @@
 ﻿using Application.Abstractions;
 using Application.DTOs.Incoming;
+using Domain.RequestParameters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ResourcesApi.Controllers
@@ -23,9 +24,9 @@ namespace ResourcesApi.Controllers
         }
 
         [HttpGet("")]
-        public async Task<IActionResult> GetAsync()
+        public async Task<IActionResult> GetAsync([FromQuery] PostParameters parameters)
         {
-            var posts = await _postsService.GetPostsAsync();
+            var posts = await _postsService.GetPostsAsync(parameters);
             return Ok(posts);
         }
 

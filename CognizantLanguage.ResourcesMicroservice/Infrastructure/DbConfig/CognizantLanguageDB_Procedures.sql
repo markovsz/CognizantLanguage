@@ -31,10 +31,20 @@ go
 
 go
 create procedure GetPosts
+	@PhraseText nvarchar(max),
+	@ResourceName nvarchar(50),
+	@PhraseId uniqueidentifier
 as
 begin
-	select * 
-	from dbo.Posts;
+	select p.Id, p.Content, p.SourceUrl, p.ResourceId, r.Id, r.ResourceId
+	from dbo.Posts as p
+	join dbo.Resources as r 
+		on r.Id = p.ResourceId
+	join dbo.PhrasePostMatches as ppm 
+		on ppm.PostId = p.Id
+	where contains(p.Content, @PhraseText) and 
+		  r.Name = @ResourceName and
+		  ppm.PhraseId = @PhraseId;
 end;
 go
 

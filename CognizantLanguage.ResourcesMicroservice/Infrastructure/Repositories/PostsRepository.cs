@@ -1,5 +1,6 @@
 ﻿using Domain.Abstractions;
 using Domain.Models;
+using Domain.RequestParameters;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
@@ -45,10 +46,17 @@ public class PostsRepository : IPostsRepository
             .ExecuteSqlRawAsync(DeletePostByIdProcCall, parameters);
     }
 
-    public async Task<IEnumerable<Post>> GetAsync()
+    public async Task<IEnumerable<Post>> GetAsync(PostParameters parameters)
     {
+        var sqlParameters = new SqlParameter[]
+        {
+            new SqlParameter() { ParameterName = "@PhraseText", Value = parameters.PhraseText },
+            new SqlParameter() { ParameterName = "@ResourceName", Value = parameters.ResourceName },
+            new SqlParameter() { ParameterName = "@PhraseId", Value = parameters.PhraseId },
+        };
+
         var result = await _repositoryContext.Posts
-            .FromSqlRaw(GetPostsProcCall)
+            .FromSqlRaw(GetPostsProcCall, sqlParameters)
             .ToListAsync();
         return result;
     }

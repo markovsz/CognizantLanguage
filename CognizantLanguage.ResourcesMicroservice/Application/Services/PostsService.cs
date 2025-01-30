@@ -4,6 +4,7 @@ using Application.DTOs.Outgoing;
 using AutoMapper;
 using Domain.Abstractions;
 using Domain.Models;
+using Domain.RequestParameters;
 
 namespace Application.Services;
 
@@ -50,9 +51,9 @@ public class PostsService : IPostsService
         await _postsRepository.DeleteByIdAsync(id);
     }
 
-    public async Task<IEnumerable<PostOutgoingDto>> GetPostsAsync()
+    public async Task<IEnumerable<PostOutgoingDto>> GetPostsAsync(PostParameters parameters)
     {
-        var posts = await _postsRepository.GetAsync();
+        var posts = await _postsRepository.GetAsync(parameters);
         var mappedPosts = _mapper.Map<IEnumerable<PostOutgoingDto>>(posts);
         return mappedPosts;
     }
