@@ -23,7 +23,7 @@ namespace ResourcesApi.Controllers
             return Created("", postId);
         }
 
-        [HttpGet("")]
+        [HttpGet("search")]
         public async Task<IActionResult> GetAsync([FromQuery] PostParameters parameters)
         {
             var posts = await _postsService.GetPostsAsync(parameters);
