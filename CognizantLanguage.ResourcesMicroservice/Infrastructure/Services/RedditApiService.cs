@@ -24,7 +24,7 @@ public class RedditApiService : IRedditApiService
 
     public async Task<string> GetPostContentAsync(string url)
     {
-        var redditUrlRegex = @"^http(?:s)?://(?:www\.)?(?:[\w-]+?\.)?reddit.com/r/(?(1)([\w:\.]{2,21}))
+        var redditUrlRegex = @"^http(?:s)?://(?:www\.)?(?:[\w-]+?\.)?reddit.com(/r/|/user/)?(?(1)([\w:\.]{2,21}))
             (/comments/)?(?(3)(\w{5,9})(?:/[\w%\\\\-]+)?)?(?(4)/(\w{3,9}))?/?(\?)?(?(6)(\S+))?(\#)?(?(8)(\S+))?$";
 
         if (!Regex.IsMatch(url, redditUrlRegex))
