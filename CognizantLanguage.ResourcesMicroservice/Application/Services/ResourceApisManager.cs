@@ -20,6 +20,13 @@ public class ResourceApisManager : IResourceApisManager
             case ResourceSite.Reddit:
                 response = await _redditApiService.GetPostContentAsync(url);
                 break;
+            case ResourceSite.Twitter:
+                throw new NotSupportedException("not yet supported");
+            case ResourceSite.None:
+                throw new NotSupportedException("not yet supported");
+
+            default:
+                throw new ArgumentException("unknown resource site");
         }
 
         return response;
