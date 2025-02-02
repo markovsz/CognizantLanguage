@@ -28,7 +28,7 @@ public class RedditApiService : IRedditApiService
             (/comments/)?(?(3)(\w{5,9})(?:/[\w%\\\\-]+)?)?(?(4)/(\w{3,9}))?/?(\?)?(?(6)(\S+))?(\#)?(?(8)(\S+))?$";
 
         if (!Regex.IsMatch(url, redditUrlRegex))
-            throw new Exception();
+            throw new ArgumentException("doesn't seem to be a reddit url");
 
         var splittedUrl = url.Split('/');
 
