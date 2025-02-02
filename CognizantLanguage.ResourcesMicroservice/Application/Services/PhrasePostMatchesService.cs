@@ -3,6 +3,7 @@ using Application.DTOs.Incoming;
 using Application.DTOs.Outgoing;
 using AutoMapper;
 using Domain.Abstractions;
+using Domain.Exceptions;
 using Domain.Models;
 using Domain.RequestParameters;
 
@@ -32,6 +33,9 @@ public class PhrasePostMatchesService : IPhrasePostMatchesService
     public async Task<PhrasePostMatchOutgoingDto> GetMatchByIdAsync(Guid id)
     {
         var match = await _phrasePostMatchesRepository.GetByIdAsync(id);
+        if (match is null)
+            throw new NotFoundException("entity with such an id is not found");
+
         var mappedMatch = _mapper.Map<PhrasePostMatchOutgoingDto>(match);
         return mappedMatch;
     }
@@ -45,6 +49,10 @@ public class PhrasePostMatchesService : IPhrasePostMatchesService
 
     public async Task DeleteMatchAsync(Guid id)
     {
+        var match = await _phrasePostMatchesRepository.GetByIdAsync(id);
+        if (match is null)
+            throw new NotFoundException("entity with such an id is not found");
+
         await _phrasePostMatchesRepository.DeleteByIdAsync(id);
     }
 }

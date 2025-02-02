@@ -3,6 +3,7 @@ using Application.DTOs.Incoming;
 using Application.DTOs.Outgoing;
 using AutoMapper;
 using Domain.Abstractions;
+using Domain.Exceptions;
 using Domain.Models;
 
 namespace Application.Services;
@@ -30,6 +31,9 @@ public class ResourcesService : IResourcesService
     public async Task<ResourceOutgoingDto> GetResourceByIdAsync(Guid id)
     {
         var resource = await _resourcesRepository.GetByIdAsync(id);
+        if (resource is null)
+            throw new NotFoundException("entity with such an id is not found");
+
         var mappedResource = _mapper.Map<ResourceOutgoingDto>(resource);
         return mappedResource;
     }

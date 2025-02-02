@@ -3,6 +3,7 @@ using Application.DTOs.Incoming;
 using Application.DTOs.Outgoing;
 using AutoMapper;
 using Domain.Abstractions;
+using Domain.Exceptions;
 using Domain.Models;
 using Domain.RequestParameters;
 
@@ -48,6 +49,10 @@ public class PostsService : IPostsService
 
     public async Task DeletePostByIdAsync(Guid id)
     {
+        var post = await _postsRepository.GetByIdAsync(id);
+        if (post is null)
+            throw new NotFoundException("entity with such an id is not found");
+
         await _postsRepository.DeleteByIdAsync(id);
     }
 
@@ -61,6 +66,9 @@ public class PostsService : IPostsService
     public async Task<PostOutgoingDto> GetPostByIdAsync(Guid id)
     {
         var post = await _postsRepository.GetByIdAsync(id);
+        if (post is null)
+            throw new NotFoundException("entity with such an id is not found");
+
         var mappedPost = _mapper.Map<PostOutgoingDto>(post);
         return mappedPost;
     }
