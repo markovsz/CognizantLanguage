@@ -1,5 +1,6 @@
 using Application;
 using ResourcesApi.Extensions;
+using ResourcesApi.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,8 @@ builder.Services.AddControllers();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+
+app.UseMiddleware<ExceptionsHandler>();
 
 app.UseHttpsRedirection();
 
