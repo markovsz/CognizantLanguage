@@ -1,5 +1,5 @@
 ﻿using Domain.Abstractions;
-using Domain.Models;
+using Domain.Entities;
 using Domain.RequestParameters;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;

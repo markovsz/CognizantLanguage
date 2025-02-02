@@ -3,8 +3,8 @@ using Application.DTOs.Incoming;
 using Application.DTOs.Outgoing;
 using AutoMapper;
 using Domain.Abstractions;
+using Domain.Entities;
 using Domain.Exceptions;
-using Domain.Models;
 using Domain.RequestParameters;
 
 namespace Application.Services;

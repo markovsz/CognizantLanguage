@@ -1,7 +1,7 @@
 ﻿using Application.DTOs.Incoming;
 using Application.DTOs.Outgoing;
 using AutoMapper;
-using Domain.Models;
+using Domain.Entities;
 
 namespace Application;
 
