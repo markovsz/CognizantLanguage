@@ -1,0 +1,39 @@
+﻿using Domain.Entities;
+using Infrastructure.Db;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+
+namespace AuthApi.Extensions;
+
+public static class ServiceExtensions
+{
+    public static void ConfigureDb(this IServiceCollection services, IConfiguration configuration)
+    {
+        var connectionString = configuration
+            .GetSection("ConnectionStrings")
+            .GetValue<string>("sqlConnection");
+
+        services.AddDbContext<DatabaseContext>(opt =>
+        {
+            opt.UseSqlServer(connectionString, m => m.MigrationsAssembly("Infrastructure"));
+            opt.UseOpenIddict<Guid>();
+        });
+    }
+
+    public static void ConfigureIdentity(this IServiceCollection services)
+    {
+        services.AddIdentity<User, Role>()
+                .AddEntityFrameworkStores<DatabaseContext>()
+                .AddDefaultTokenProviders();
+    }
+
+    public static void ConfigureOpenIddict(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOpenIddict()
+            .ConfigureOpenIddictCore()
+            .ConfigureOpenIddictClient(configuration)
+            .ConfigureOpenIddictServer()
+            .ConfigureOpenIddictValidation();
+    }
+
+}
