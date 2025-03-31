@@ -1,5 +1,6 @@
 ﻿using Domain.Entities;
 using Infrastructure.Db;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -18,6 +19,12 @@ public static class ServiceExtensions
             opt.UseSqlServer(connectionString, m => m.MigrationsAssembly("Infrastructure"));
             opt.UseOpenIddict<Guid>();
         });
+    }
+
+    public static void ConfigureAuthentication(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddAuthentication(e => e.DefaultSignInScheme = CookieAuthenticationDefaults.AuthenticationScheme)
+            .AddCookie();
     }
 
     public static void ConfigureIdentity(this IServiceCollection services)

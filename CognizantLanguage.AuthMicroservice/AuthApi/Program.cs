@@ -1,4 +1,5 @@
 using AuthApi.Extensions;
+using Infrastructure.Db.DataSeeds;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,11 +9,21 @@ builder.Services.ConfigureDb(builder.Configuration);
 
 builder.Services.ConfigureIdentity();
 
-builder.Services.ConfigureOpenIddict(builder.Configuration);
+builder.Services.ConfigureAuthentication(builder.Configuration);
 
 builder.Services.AddControllers();
 
+builder.Services.ConfigureOpenIddict(builder.Configuration);
+
+
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+
+    OpenIdAppClientDataSeed.Configure(services).Wait();
+}
 
 // Configure the HTTP request pipeline.
 
