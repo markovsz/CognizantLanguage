@@ -1,5 +1,6 @@
 ﻿using Domain.Abstractions;
 using Domain.Entities;
+using Domain.Models;
 using Domain.RequestParameters;
 using Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
@@ -13,9 +14,10 @@ public class MemorizedPhrasesRepository : BaseRepository<MemorizedPhrase>, IMemo
 	{
 	}
 
-	public async Task<IEnumerable<MemorizedPhrase>> GetAsync(MemorizedPhraseParams parameters)
+	public async Task<PaginatedListModel<MemorizedPhrase>> GetAsync(MemorizedPhraseParams parameters)
 	{
-		return await GetByCondition(e => true, false)
+
+		var query = GetByCondition(e => true, false)
 			.Include(e => e.TranslatedPhrase)
 			.Include(e => e.TranslatedPhrase)
 				.ThenInclude(e => e.Phrase)
@@ -28,13 +30,27 @@ public class MemorizedPhrasesRepository : BaseRepository<MemorizedPhrase>, IMemo
 			.Include(e => e.TranslatedContextPhrase)
 			.Include(e => e.TranslatedContextPhrase)
 				.ThenInclude(e => e.Phrase)
-            .Include(e => e.TranslatedContextPhrase)
-                .ThenInclude(e => e.SourceLanguage)
-            .Include(e => e.TranslatedContextPhrase)
-                .ThenInclude(e => e.TargetLanguage)
-            .Include(e => e.TranslatedContextPhrase)
-                .ThenInclude(e => e.TranslationSource)
-            .FilterByParams(parameters)
-			.ToListAsync();
+			.Include(e => e.TranslatedContextPhrase)
+				.ThenInclude(e => e.SourceLanguage)
+			.Include(e => e.TranslatedContextPhrase)
+				.ThenInclude(e => e.TargetLanguage)
+			.Include(e => e.TranslatedContextPhrase)
+				.ThenInclude(e => e.TranslationSource)
+			.FilterByParams(parameters);
+
+		var entities = await query
+            .Pagination(parameters)
+            .ToListAsync();
+
+
+		var paginatedList = new PaginatedListModel<MemorizedPhrase>()
+		{
+			List = entities,
+			Count = query.Count(),
+			Page = parameters.Page.Value,
+			PageSize = parameters.Size.Value
+		};
+
+		return paginatedList;
 	}
 }

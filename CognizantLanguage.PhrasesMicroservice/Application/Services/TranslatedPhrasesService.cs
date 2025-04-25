@@ -73,10 +73,10 @@ public class TranslatedPhrasesService : ITranslatedPhrasesService
         return mappedTranslatedPhrase.Id;
 	}
 
-	public async Task<IEnumerable<TranslatedPhraseOutgoingDto>> GetAsync(TranslatedPhraseParams parameters)
+	public async Task<TranslatedPhrasesListOutgoingDto> GetAsync(TranslatedPhraseParams parameters)
 	{
 		var phrases = await _translatedPhrasesRepository.GetAsync(parameters);
-		var mappedPhrases = _mapper.Map<IEnumerable<TranslatedPhraseOutgoingDto>>(phrases);
+		var mappedPhrases = _mapper.Map<TranslatedPhrasesListOutgoingDto>(phrases);
 		return mappedPhrases;
 	}
 

@@ -63,10 +63,10 @@ public class MemorizedPhrasesService : IMemorizedPhrasesService
         return mappedMemPhrase.Id;
     }
 
-    public async Task<IEnumerable<MemorizedPhraseOutgoingDto>> GetAsync(MemorizedPhraseParams parameters)
+    public async Task<MemorizedPhrasesListOutgoingDto> GetAsync(MemorizedPhraseParams parameters)
     {
         var phrases = await _memorizedPhrasesRepository.GetAsync(parameters);
-        var mappedPhrases = _mapper.Map<IEnumerable<MemorizedPhraseOutgoingDto>>(phrases);
+        var mappedPhrases = _mapper.Map<MemorizedPhrasesListOutgoingDto>(phrases);
         return mappedPhrases;
     }
 

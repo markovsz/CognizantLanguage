@@ -7,7 +7,7 @@ namespace Application.Abstractions;
 public interface ITranslatedPhrasesService
 {
     Task<Guid> CreateAsync(TranslatedPhraseIncomingDto incomingDto);
-    Task<IEnumerable<TranslatedPhraseOutgoingDto>> GetAsync(TranslatedPhraseParams parameters);
+    Task<TranslatedPhrasesListOutgoingDto> GetAsync(TranslatedPhraseParams parameters);
     Task<TranslatedPhraseOutgoingDto> GetByIdAsync(Guid id);
     Task DeleteByIdAsync(Guid id);
 }

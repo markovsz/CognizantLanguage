@@ -1,9 +1,10 @@
 ﻿using Domain.Entities;
+using Domain.Models;
 using Domain.RequestParameters;
 
 namespace Domain.Abstractions;
 
 public interface IMemorizedPhrasesRepository : IBaseRepository<MemorizedPhrase>
 {
-    Task<IEnumerable<MemorizedPhrase>> GetAsync(MemorizedPhraseParams parameters);
+    Task<PaginatedListModel<MemorizedPhrase>> GetAsync(MemorizedPhraseParams parameters);
 }

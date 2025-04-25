@@ -2,6 +2,7 @@
 using Application.DTOs.Outgoing;
 using AutoMapper;
 using Domain.Entities;
+using Domain.Models;
 
 namespace Application;
 
@@ -26,5 +27,7 @@ public class MappingProfile : Profile
             .ForMember(e => e.Text, options => options.MapFrom(t => t.Phrase.Text))
             .ForMember(e => e.SourceLanguage, options => options.MapFrom(t => t.SourceLanguageShort))
 			.ForMember(e => e.TargetLanguage, options => options.MapFrom(t => t.TargetLanguageShort));
+		CreateMap<PaginatedListModel<TranslatedPhrase>, TranslatedPhrasesListOutgoingDto>();
+		CreateMap<PaginatedListModel<MemorizedPhrase>, MemorizedPhrasesListOutgoingDto>();
 	}
 }

@@ -1,5 +1,6 @@
 ﻿using Domain.Abstractions;
 using Domain.Entities;
+using Domain.Models;
 using Domain.RequestParameters;
 using Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
@@ -13,15 +14,29 @@ public class TranslatedPhrasesRepository : BaseRepository<TranslatedPhrase>, ITr
 	{
 	}
 
-    public async Task<IEnumerable<TranslatedPhrase>> GetAsync(TranslatedPhraseParams parameters)
+    public async Task<PaginatedListModel<TranslatedPhrase>> GetAsync(TranslatedPhraseParams parameters)
     {
-        return await GetByCondition(e => true, false)
+        var query = GetByCondition(e => true, false)
             .Include(e => e.Phrase)
             .Include(e => e.SourceLanguage)
             .Include(e => e.TargetLanguage)
             .Include(e => e.TranslationSource)
-            .FilterByParams(parameters)
+            .FilterByParams(parameters);
+
+        var entities = await query
+            .Pagination(parameters)
             .ToListAsync();
+
+
+        var paginatedList = new PaginatedListModel<TranslatedPhrase>()
+        {
+            List = entities,
+            Count = query.Count(),
+            Page = parameters.Page.Value,
+            PageSize = parameters.Size.Value
+        };
+
+        return paginatedList;
     }
 
     public async Task<IEnumerable<TranslatedPhrase>> GetSameAsync(TranslatedPhrase translatedPhrase) //??? what's for

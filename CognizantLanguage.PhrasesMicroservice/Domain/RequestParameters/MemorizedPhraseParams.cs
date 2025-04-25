@@ -2,7 +2,7 @@
 
 namespace Domain.RequestParameters;
 
-public class MemorizedPhraseParams
+public class MemorizedPhraseParams : PaginationParams
 {
     public string? State { get; set; }
     public string? SourceLanguage { get; set; }
