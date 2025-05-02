@@ -9,6 +9,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { DialogService, DynamicDialogModule } from 'primeng/dynamicdialog';
+import { DropdownModule } from 'primeng/dropdown';
 
 import { PostViewerRoutingModule } from './post-viewer-routing.module';
 import { PostContentPanelComponent } from './components/post-content-panel/post-content-panel.component';
@@ -16,6 +17,11 @@ import { PostContentItemComponent } from './components/post-content-item/post-co
 import { CreatePhraseDialogComponent } from './components/create-phrase-dialog/create-phrase-dialog.component';
 import { PostViewerWidgetComponent } from './components/post-viewer-widget/post-viewer-widget.component';
 import { ChoosePostSourceDialogComponent } from './components/choose-post-source-dialog/choose-post-source-dialog.component';
+import { ExistingPhrasesChoicelistDialogComponent } from './components/existing-phrases-choicelist-dialog/existing-phrases-choicelist-dialog.component';
+import { MessageService } from 'primeng/api';
+import { PanelModule } from 'primeng/panel'
+import { DividerModule } from 'primeng/divider';
+import { InputTextModule } from 'primeng/inputtext';
 
 
 @NgModule({
@@ -37,14 +43,18 @@ import { ChoosePostSourceDialogComponent } from './components/choose-post-source
     MatFormFieldModule,
     DialogModule,
     ButtonModule,
+    DropdownModule,
     DynamicDialogModule
+    PanelModule,
+    InputTextModule
   ],
   exports: [
     PostContentPanelComponent,
     PostViewerWidgetComponent,
   ],
   providers:[
-    DialogService
+    DialogService,
+    MessageService
   ]
 })
 export class PostViewerModule { }
