@@ -44,7 +44,6 @@ import { InputTextModule } from 'primeng/inputtext';
     DialogModule,
     ButtonModule,
     DropdownModule,
-    DynamicDialogModule
     PanelModule,
     InputTextModule
   ],

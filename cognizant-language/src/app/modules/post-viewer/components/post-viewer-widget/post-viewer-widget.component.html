@@ -3,6 +3,6 @@
         <p-button class="ml-2" (onClick)="chooseSource()">choose url</p-button>
     </div>
     <div class="overflow-hidden m-1">
-        <app-post-content-panel [sourceUrl$]="sourceUrlObservable"></app-post-content-panel>
+        <app-post-content-panel class="z-2 flex-grow-1" [postParams$]="postParams$"></app-post-content-panel>
     </div>
 </div>

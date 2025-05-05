@@ -1,58 +1,77 @@
-import { AfterContentInit, Component, ElementRef, Input, QueryList, Renderer2, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, QueryList, Renderer2, ViewChild, ViewChildren } from '@angular/core';
 import { map, Observable, Subject } from 'rxjs';
 import { SelectionPair } from '../../../../shared/models/post-viewer/selection-pair';
 import { CreatePhraseDialogComponent } from '../create-phrase-dialog/create-phrase-dialog.component';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ContentItem } from 'src/app/shared/models/post-viewer/content-item';
 import { PostsService } from 'src/app/shared/services/posts.service';
+import { ChosenPostParams } from 'src/app/shared/models/post-viewer/chosen-post-params';
+import { ContentItems } from 'src/app/shared/models/post-viewer/content-items';
+import { PostSourceType } from 'src/app/shared/enums/post-source-type';
 
 @Component({
   selector: 'app-post-content-panel',
   templateUrl: './post-content-panel.component.html',
   styleUrls: ['./post-content-panel.component.scss']
 })
-export class PostContentPanelComponent implements AfterContentInit{
-  private contentItems: ContentItem[] = [];
+export class PostContentPanelComponent implements AfterViewInit{
+
+  // stores content items
+  private contentItems: ContentItems = {items: [], resourceName: ''};
 
   selectionPos: SelectionPair = {start: 0, end: 0};
   isSelecting = false;
-  selectionObserver: Subject<SelectionPair> = new Subject<SelectionPair>(); //sends range of items to select
-  selectedItemObserver: Subject<number> = new Subject<number>(); //for items, that are hovered now
-  isPhraseConfActive: boolean = false;
-  isFrameActive = false;
-  isCreatePhraseDialogOpened = false;
+  
+  // receives params of a post to be loaded
+  @Input() postParams$: Subject<ChosenPostParams>;
+  postParams: ChosenPostParams;
 
-  sourceUrl: string = '';
-  @Input() sourceUrl$: Subject<string>;
-
+  // filtered items to be rendered
   filteredContentItems$: Observable<ContentItem[]>;
-  contentItems$: Observable<ContentItem[]>;
 
   @ViewChild('postContentPanel', {read: ElementRef}) contentPanelView: ElementRef;
   @ViewChildren('postContentItem', {read: ElementRef}) contentItemsView: QueryList<ElementRef>;
   @ViewChild('itemsSelectionRect', {read: ElementRef}) itemsSelectionRectView: ElementRef;
   @ViewChild('itemsSelectionFrame', {read: ElementRef}) itemsSelectionFrameView: ElementRef;
 
-  constructor(private renderer: Renderer2,
+  constructor(
     private postsService: PostsService,
-    public dialogService: DialogService){
-  }
+    private dialogService: DialogService,
+  ){
+  } 
 
-  ngAfterContentInit(): void {
-    this.sourceUrl$.subscribe(e => {
-      this.sourceUrl = e;
-      this.postsService
-      .getContentItems({url: this.sourceUrl, resource: 'reddit'})
-      .subscribe(e => {
+  ngAfterViewInit(): void {
+    
+    this.postParams$.subscribe((e: ChosenPostParams) => {
+      // triggers after content items received
+      let callback = (e: ContentItems) => {
+        // stores all the items
         this.contentItems = e;
+
+        // stores only filtered items to be rendered
         this.filteredContentItems$ = new Observable<ContentItem[]>(e => {
-          e.next(this.contentItems)
+          e.next(this.contentItems.items)
           e.complete();
         })
         .pipe(
           map(e => e.filter(e => this.filterContentItem(e)))
         )
-      });
+      }
+      this.postParams = e;
+      if(e.postSourceType == PostSourceType.External){
+        this.postsService
+        .getContentItemsByUrl(e.sourceUrl as string)
+        .subscribe(e => {
+          callback(e);
+        });
+      }
+      else if(e.postSourceType == PostSourceType.Saved){
+        this.postsService
+        .getContentItemsByPostId(e.postId as string)
+        .subscribe(e => {
+          callback(e);
+        });
+      }
     });
     
     this.selectedItemObserver.subscribe(e => {
