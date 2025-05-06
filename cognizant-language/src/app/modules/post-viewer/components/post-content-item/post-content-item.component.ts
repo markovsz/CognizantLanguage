@@ -12,8 +12,10 @@ export class PostContentItemComponent implements AfterContentInit{
   @Input() itemId: number = 0;
   @Input() selectionObserver: Subject<SelectionPair> = new Subject<SelectionPair>();
   @Input() selectedItemObserver: Subject<number> = new Subject<number>();
+  @Input() isSelectableObserver: Subject<boolean> = new Subject<boolean>();
 
   isSelected: boolean = false;
+  isSelectable: boolean = true;
 
   ngAfterContentInit(): void {
     this.selectionObserver.subscribe(e => {
@@ -36,10 +38,12 @@ export class PostContentItemComponent implements AfterContentInit{
   }
 
   mouseenter(){
+    if(this.isSelected) return;
     this.selectedItemObserver.next(this.itemId);
   }
 
   mouseleave(){
+    if(!this.isSelected) return;
     this.selectedItemObserver.next(-this.itemId);
   }
 }

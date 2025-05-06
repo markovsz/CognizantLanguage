@@ -18,8 +18,11 @@ export class PostViewerWidgetComponent implements OnInit, AfterViewInit{
   postParams: ChosenPostParams = {postSourceType: PostSourceType.External, sourceUrl: ''};
   postParams$: Subject<ChosenPostParams> = new Subject();
 
-  sourceUrl = ''
-  sourceUrlObservable: Subject<string> = new Subject()
+  isSelectable: boolean = true;
+  isSelectable$: Subject<boolean> = new Subject();
+  isSaved: boolean = false;
+  save$: Subject<boolean> = new Subject();
+  isOpen: boolean = false;
 
   constructor(
     public dialogService: DialogService,
@@ -48,8 +51,23 @@ export class PostViewerWidgetComponent implements OnInit, AfterViewInit{
       this.postParams.sourceUrl = viewerParams.source_url;
 
       this.postParams$.next(this.postParams);
+      this.isSelectable$.next(true);
       this.isOpen = true;
     })
+  }
+
+  switchViewerMode(): void {
+    this.isSelectable$.subscribe(
+      (e: boolean) => this.isSelectable = e
+    );
+    this.isSelectable$.next(!this.isSelectable);
+  }
+
+  savePost(): void {
+    this.save$.subscribe(
+      (e: boolean) => this.isSaved = e
+    );
+    this.save$.next(true);
   }
 
   chooseSource(){

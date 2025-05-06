@@ -19,12 +19,40 @@ export class PostContentPanelComponent implements AfterViewInit{
   // stores content items
   private contentItems: ContentItems = {items: [], resourceName: ''};
 
+  
+  /* state of the process of selecting items */
+
+  // stores range of selected items (its indexes) including start and end
+  // item's index raises from 1..n
+  // zero means no item was selected
+  // exmaple: {start: 3, end: 1} would mean range of [3, 2, 1]
+  //          {start: 9, end: 13} would mean range of [9, 10, 11, 12, 13]
   selectionPos: SelectionPair = {start: 0, end: 0};
+
+  // is in the process of selecting items (if mouse is down but not still up)
   isSelecting = false;
+
+  // sends range of items to be selected to every item
+  // if item is in the range, it changes state of itself to 'selected'
+  selectionObserver: Subject<SelectionPair> = new Subject<SelectionPair>();
+
+  // receives indexes of items, that is being hovered (mouse cursor enters an item)
+  selectedItemObserver: Subject<number> = new Subject<number>();
+
+  // flag of the panel that disables any items selection and drop it if any touch occurs
+  isFrameActive: boolean = false;
   
   // receives params of a post to be loaded
   @Input() postParams$: Subject<ChosenPostParams>;
   postParams: ChosenPostParams;
+
+  // receives a command to make all post-content-items selectable/unselectable
+  @Input() isSelectable$: Subject<boolean>;
+  isSelectable: boolean = false;
+
+  // receives a command from post-viewer-widget to save currently opened post (send it to a server)
+  @Input() save$: Subject<boolean>;
+  isSaved: boolean = false;
 
   // filtered items to be rendered
   filteredContentItems$: Observable<ContentItem[]>;
@@ -75,29 +103,47 @@ export class PostContentPanelComponent implements AfterViewInit{
     });
     
     this.selectedItemObserver.subscribe(e => {
+      // triggers when item is being hovered (mouse cursor enters an item)
       if(e > 0 && this.isSelecting){
         this.selectionPos.end = e;
+        // sends every item updated range of items to be selected
         this.selectionObserver.next({start: this.selectionPos.start, end: this.selectionPos.end});
       } 
     });
+
+    this.isSelectable$.subscribe((e: boolean) => {
+      this.isSelectable = e;
+    });
+
+    this.save$.subscribe((e: boolean) => {
+      console.log(e);
+      if(e){
+        let post: CreatePost = {
+          sourceUrl: this.postParams.sourceUrl as string,
+          content: this.reduceItems(this.contentItems.items),
+        };
+        this.postsService.createPost(post)
+          .subscribe(e => {
+            console.log(e);
+          });
+      }
+      this.isSaved = e;
+    });
   }
 
+  // predicate func to filter content items
   private filterContentItem(item: ContentItem) : boolean {
     return item.value != ' ';
   }
 
-  public mousedown(itemId: number){
-    this.isSelecting = true;
-    this.selectionPos.start = itemId;
-    this.selectionPos.end = itemId;
-    this.selectionObserver.next({start: itemId, end: itemId});
-  }
+  public recalculateSelectedRect(){
+    let selectedRect = {
+      top: 10000, 
+      left: 10000, 
+      bottom: -10000, 
+      right: -10000
+    };
 
-  public mouseup(){
-    this.isSelecting = false;
-    let selectedRect = {top: 10000, left: 10000, bottom: -10000, right: -10000};
-
-    if(this.selectionPos.start < 0 && this.selectionPos.end < 0 || this.selectionPos.start > this.selectionPos.end) return;
     this.contentItemsView.forEach(e => {
       const elem = e.nativeElement;
       let curItemId = elem.attributes['ng-reflect-item-id']['nodeValue'];
@@ -124,10 +170,26 @@ export class PostContentPanelComponent implements AfterViewInit{
     this.renderer.setStyle(selectionFrameElem, 'left', `${selectedRect.left}px`);
     this.renderer.setStyle(selectionRectElem, 'width', `${selectedRectWidth}px`);
     this.renderer.setStyle(selectionRectElem, 'height', `${selectedRectHeight}px`);
-
-    this.isFrameActive = true;
   }
 
+  public mousedown(itemId: number){
+    if(!this.isSelectable) return;
+    this.isSelecting = true;
+    this.selectionPos.start = itemId;
+    this.selectionPos.end = itemId;
+    this.selectionObserver.next({start: itemId, end: itemId});
+  }
+
+  public mouseup(){
+    if(!this.isSelectable) return;
+    this.isSelecting = false;
+
+    if(this.selectionPos.start < 0 && this.selectionPos.end < 0 || this.selectionPos.start > this.selectionPos.end) return;
+    this.recalculateSelectedRect();
+    this.showOverlay();
+  }
+
+  // hides the panel that disables any items selection and drop it if any touch occurs
   public hideOverlay(e: Event){
     this.selectionPos.start = -1;
     this.selectionPos.end = -1;
@@ -135,12 +197,18 @@ export class PostContentPanelComponent implements AfterViewInit{
     this.isFrameActive = false;
   }
 
+  // shows the panel that disables any items selection and drop it if any touch occurs
   public showOverlay(){
     this.isFrameActive = true;
   }
 
-  private combineSelectedItems(): string{
-    let selectedItems = this.contentItems.filter(e => this.selectionPos.start <= e.position && e.position <= this.selectionPos.end);
+  private reduceItems(items: ContentItem[]): string{
+    let res = items.reduce<string>((acc, cur) => acc + cur.value, '');
+    return res;
+  }
+  
+  private reduceSelectedItems(): string{
+    let selectedItems = this.contentItems.items.filter(e => this.selectionPos.start <= e.position && e.position <= this.selectionPos.end);
     let res = selectedItems.reduce<string>((acc, cur) => acc + cur.value, '');
     return res;
   }

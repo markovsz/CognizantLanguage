@@ -3,7 +3,8 @@
         (mousedown)="mousedown(word.position)"
         (mouseup)="mouseup()"
         [selectionObserver]="selectionObserver" 
-        [selectedItemObserver]="selectedItemObserver">
+        [selectedItemObserver]="selectedItemObserver"
+        [isSelectableObserver]="isSelectable$">
     </app-post-content-item>
     <div class="invisible-overlay" (mousedown)="hideOverlay($event)" [class.disabled]="!isFrameActive">
         <div class="items-selection-frame" #itemsSelectionFrame>
