@@ -7,6 +7,16 @@ import { ContentItem } from 'src/app/shared/models/post-viewer/content-item';
 import { PostsService } from 'src/app/shared/services/posts.service';
 import { ChosenPostParams } from 'src/app/shared/models/post-viewer/chosen-post-params';
 import { ContentItems } from 'src/app/shared/models/post-viewer/content-items';
+import { ExistingPhrasesChoicelistDialogComponent } from '../existing-phrases-choicelist-dialog/existing-phrases-choicelist-dialog.component';
+import { PhrasesService } from 'src/app/shared/services/phrases.service';
+import { LanguagesService } from 'src/app/shared/services/languages.service';
+import { TranslatedPhrase } from 'src/app/shared/models/phrases/translated-phrase';
+import { CreatePhraseDialogData } from 'src/app/shared/models/post-viewer/create-phrase-dialog-data';
+import { PhrasesChoicelistDialogData } from 'src/app/shared/models/post-viewer/phrases-choicelist-dialog-data';
+import { Language } from 'src/app/shared/models/phrases/language';
+import { TranslationSource } from 'src/app/shared/models/phrases/translation-source';
+import { LocalStorageService } from 'src/app/shared/services/local-storage.service';
+import { TranslatedPhrasesList } from 'src/app/shared/models/phrases/translated-phrases-list';
 import { PostSourceType } from 'src/app/shared/enums/post-source-type';
 
 @Component({
@@ -64,7 +74,10 @@ export class PostContentPanelComponent implements AfterViewInit{
 
   constructor(
     private postsService: PostsService,
+    private phrasesService: PhrasesService,
+    private languagesService: LanguagesService,
     private dialogService: DialogService,
+    private localStorageService: LocalStorageService
   ){
   } 
 
@@ -214,16 +227,81 @@ export class PostContentPanelComponent implements AfterViewInit{
   }
 
   public confirmSelection(e: Event){
-    const dialogRef = this.dialogService.open(CreatePhraseDialogComponent, {
-      header: "Add New Phrase", 
-      modal: true,
-      draggable: false,
-      resizable: false,
-      style: { width: '25rem' },
-      data: {
-        phraseText: this.combineSelectedItems()
-      }
-    });
+    let phraseText = this.reduceSelectedItems();
+
+    let defaultTranslationSource: TranslationSource | null = this.localStorageService.getDefaultTranslationSource();
+    let defaultTargetLanguage: Language | null = this.localStorageService.getDefaultTargetLanguage();
+
+    if(defaultTranslationSource == null || defaultTargetLanguage == null)
+      throw new RangeError('default values are null');
+
+    this.languagesService.detectLanguage({
+      text: phraseText,
+      translationSource: defaultTranslationSource!.name as string
+    }).subscribe(t => {
+      this.phrasesService.getTranslatedPhrases({
+        phraseId: null,
+        phraseText: phraseText,
+        sourceLanguage: t.shortName,
+        targetLanguage: defaultTargetLanguage!.shortName as string,
+      }).subscribe((r: TranslatedPhrasesList) => {
+
+        
+        let callback = (data: CreatePhraseDialogData | null) => {
+          const dialogRef = this.dialogService.open(CreatePhraseDialogComponent, {
+            header: "Add New Phrase", 
+            modal: true,
+            draggable: false,
+            resizable: false,
+            style: { width: '30rem' },
+            data: data
+          }); 
+          dialogRef.onClose.subscribe(e => {
+    
+          })
+        }
+
+        if(r.count == 0){
+          let createPhraseDialogData: CreatePhraseDialogData = {
+            translatedPhrase: {
+              id: null,
+              phrase: {
+                id: null,
+                text: phraseText
+              },
+              sourceLanguage: t,
+              targetLanguage: defaultTargetLanguage,
+              translation: null,
+              translationSource: defaultTranslationSource
+            }
+          };
+          callback(createPhraseDialogData);
+        }else{
+          let phrasesChoicelistDialogData: PhrasesChoicelistDialogData = {
+            phrases: r.list
+          };
+          const dialogRef = this.dialogService.open(ExistingPhrasesChoicelistDialogComponent, {
+            header: "Maybe one of these",
+            modal: true,
+            draggable: false,
+            resizable: false,
+            style: { width: '25rem' },
+            data: phrasesChoicelistDialogData
+          });
+          dialogRef.onClose.subscribe((chosenPhrase: TranslatedPhrase) => {
+            console.log(chosenPhrase);
+            if(chosenPhrase != null){
+              let createPhraseDialogData: CreatePhraseDialogData = {
+                translatedPhrase: chosenPhrase
+              };
+              console.log('after existing list ', createPhraseDialogData);
+              callback(createPhraseDialogData);
+            }
+          })
+        }
+      })
+    })
+    
   }
 
   public preventMousedown(e: Event){
