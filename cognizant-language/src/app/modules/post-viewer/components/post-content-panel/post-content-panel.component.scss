@@ -3,7 +3,7 @@
     position: relative;
     flex-wrap: wrap;
     align-content: flex-start;
-    width: 50%;
+    width: 100%;
     height: 100%;
     background-color: rgb(250, 250, 250);
 }
@@ -17,8 +17,7 @@
 }
 
 .items-selection-button{
-    font-size: 30px;
-    opacity: 60%;
+    background-color: rgb(255, 255, 255);
 }
 
 .items-selection-rect{
@@ -34,8 +33,4 @@
     left: 0px;
     width: 100%;
     height: 100%;
-}
-
-.items-selection-button:hover{
-    opacity: 85%;
 }
