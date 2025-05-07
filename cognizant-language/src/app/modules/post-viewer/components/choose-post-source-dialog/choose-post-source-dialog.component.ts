@@ -18,6 +18,8 @@ export class ChoosePostSourceDialogComponent{
   }
 
   confirm(){
-    this.ref.close(this.form.value.url);
+    this.ref.close({
+      sourceUrl: this.form.value.url,
+    });
   }
 }

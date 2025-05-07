@@ -3,6 +3,8 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { ChoosePostSourceDialogComponent } from '../choose-post-source-dialog/choose-post-source-dialog.component';
 import { Subject } from 'rxjs';
 import { ChosenPostParams } from 'src/app/shared/models/post-viewer/chosen-post-params';
+import { Language } from 'src/app/shared/models/phrases/language';
+import { TranslationSource } from 'src/app/shared/models/phrases/translation-source';
 import { LocalStorageService } from 'src/app/shared/services/local-storage.service';
 import { PostSourceType } from 'src/app/shared/enums/post-source-type';
 import { PostViewerParams } from 'src/app/shared/models/post-viewer/post-viewer-params';
@@ -24,14 +26,34 @@ export class PostViewerWidgetComponent implements OnInit, AfterViewInit{
   save$: Subject<boolean> = new Subject();
   isOpen: boolean = false;
 
+  defaultTranslationSource: TranslationSource | null; //load from local storage
+  defaultTargetLanguage: Language | null; //load from local storage
+
   constructor(
     public dialogService: DialogService,
+    private localStorageService: LocalStorageService,
     private paramsService: ParamsService,
     private route: ActivatedRoute
   ){
   }
 
   ngOnInit(): void {
+    let defaultTargetLangauge: Language | null = localStorage.getItem('default-target-language') as Language | null;
+    if(defaultTargetLangauge == undefined){
+      this.localStorageService.setDefaultTargetLanguage({
+        id: null,
+        name: 'Russian',
+        shortName: 'ru'
+      });
+    }
+    
+    let defaultTranslationSource: TranslationSource | null = localStorage.getItem('default-translation-source') as TranslationSource | null;
+    if(defaultTranslationSource == undefined){
+      this.localStorageService.setDefaultTranslationSource({
+        id: null,
+        name: 'LibreTranslate'
+      })
+    }
   }
 
   ngAfterViewInit(): void {
