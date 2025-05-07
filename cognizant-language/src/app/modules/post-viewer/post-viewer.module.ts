@@ -30,7 +30,8 @@ import { InputTextModule } from 'primeng/inputtext';
     PostContentItemComponent,
     CreatePhraseDialogComponent,
     ChoosePostSourceDialogComponent,
-    PostViewerWidgetComponent
+    PostViewerWidgetComponent,
+    ExistingPhrasesChoicelistDialogComponent
   ],
   imports: [
     CommonModule,

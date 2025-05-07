@@ -1,0 +1,21 @@
+<p-table 
+    [value]="phrases" 
+    selectionMode="single" 
+    [(selection)]="selectedPhrase" 
+    (onRowSelect)="onRowSelect($event)" 
+    [paginator]="true" 
+    [rows]="5" 
+    responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Origin</th>
+                <th>Translation</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowData>
+            <tr [pSelectableRow]="rowData">
+                <td>{{ rowData.phrase.text }}</td>
+                <td>{{ rowData.translation }}</td>
+            </tr>
+        </ng-template>
+</p-table>
