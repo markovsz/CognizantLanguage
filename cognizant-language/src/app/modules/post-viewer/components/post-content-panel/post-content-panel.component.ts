@@ -72,6 +72,8 @@ export class PostContentPanelComponent implements AfterViewInit{
   @ViewChild('itemsSelectionRect', {read: ElementRef}) itemsSelectionRectView: ElementRef;
   @ViewChild('itemsSelectionFrame', {read: ElementRef}) itemsSelectionFrameView: ElementRef;
 
+  private contentPanelResizeObserver: ResizeObserver;
+
   constructor(
     private postsService: PostsService,
     private phrasesService: PhrasesService,
@@ -82,6 +84,14 @@ export class PostContentPanelComponent implements AfterViewInit{
   } 
 
   ngAfterViewInit(): void {
+
+    // recalculates rectangle of every post-content-item's element after window resize
+    this.contentPanelResizeObserver = new ResizeObserver(entries => {
+      for (let entry of entries) {
+        this.recalculateSelectedRect();
+      }
+    });
+    this.contentPanelResizeObserver.observe(this.contentPanelView.nativeElement);
     
     this.postParams$.subscribe((e: ChosenPostParams) => {
       // triggers after content items received
