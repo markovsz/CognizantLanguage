@@ -82,11 +82,6 @@ public class RepositoryContext : DbContext
 			.OnDelete(DeleteBehavior.NoAction);
 
         builder.Entity<MemorizedPhrase>()
-            .HasOne(e => e.Phrase)
-            .WithMany(e => e.MemorizedPhrases)
-            .HasForeignKey(e => e.PhraseId);
-
-        builder.Entity<MemorizedPhrase>()
             .HasOne(e => e.TranslatedPhrase)
             .WithMany(e => e.MemorizedPhrases)
             .HasForeignKey(e => e.TranslatedPhraseId)
