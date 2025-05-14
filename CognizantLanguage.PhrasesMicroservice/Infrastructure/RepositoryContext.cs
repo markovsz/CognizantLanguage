@@ -16,24 +16,47 @@ public class RepositoryContext : DbContext
 		base.OnModelCreating(builder);
 
         builder.Entity<Language>()
+            .HasKey(p => p.Id);
+
+        builder.Entity<TranslationSource>()
+            .HasKey(p => p.Id);
+
+        builder.Entity<Phrase>()
+            .HasKey(p => p.Id);
+
+        builder.Entity<PhrasePostMatch>()
+            .HasKey(p => p.Id);
+
+        builder.Entity<TranslatedPhrase>()
+            .HasKey(p => p.Id);
+
+        builder.Entity<MemorizedPhrase>()
+            .HasKey(p => p.Id);
+
+        builder.Entity<Language>()
             .Property(p => p.Id)
-            .HasDefaultValueSql("NEWID()");
+            .HasDefaultValueSql("NEWID()")
+            .ValueGeneratedOnAdd();
 
         builder.Entity<TranslationSource>()
             .Property(p => p.Id)
-            .HasDefaultValueSql("NEWID()");
+            .HasDefaultValueSql("NEWID()")
+            .ValueGeneratedOnAdd();
 
         builder.Entity<Phrase>()
             .Property(p => p.Id)
-            .HasDefaultValueSql("NEWID()");
+            .HasDefaultValueSql("NEWID()")
+            .ValueGeneratedOnAdd();
 
         builder.Entity<TranslatedPhrase>()
             .Property(p => p.Id)
-            .HasDefaultValueSql("NEWID()");
+            .HasDefaultValueSql("NEWID()")
+            .ValueGeneratedOnAdd();
 
         builder.Entity<MemorizedPhrase>()
             .Property(p => p.Id)
-            .HasDefaultValueSql("NEWID()");
+            .HasDefaultValueSql("NEWID()")
+            .ValueGeneratedOnAdd();
 
         builder.Entity<TranslatedPhrase>()
 			.HasOne(e => e.Phrase)
