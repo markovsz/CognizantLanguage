@@ -96,6 +96,26 @@ namespace Infrastructure.Migrations
                     b.ToTable("Phrase");
                 });
 
+            modelBuilder.Entity("Domain.Entities.PhrasePostMatch", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("PhraseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("PostId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PhraseId")
+                        .IsUnique();
+
+                    b.ToTable("PhrasePostMatch");
+                });
+
             modelBuilder.Entity("Domain.Entities.TranslatedPhrase", b =>
                 {
                     b.Property<Guid>("Id")
@@ -179,6 +199,17 @@ namespace Infrastructure.Migrations
                     b.Navigation("TranslatedPhrase");
                 });
 
+            modelBuilder.Entity("Domain.Entities.PhrasePostMatch", b =>
+                {
+                    b.HasOne("Domain.Entities.Phrase", "Phrase")
+                        .WithOne("PhrasePostMatch")
+                        .HasForeignKey("Domain.Entities.PhrasePostMatch", "PhraseId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Phrase");
+                });
+
             modelBuilder.Entity("Domain.Entities.TranslatedPhrase", b =>
                 {
                     b.HasOne("Domain.Entities.Phrase", "Phrase")
@@ -223,6 +254,8 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Phrase", b =>
                 {
+                    b.Navigation("PhrasePostMatch")
+                        .IsRequired();
 
                     b.Navigation("TranslatedPhrases");
                 });

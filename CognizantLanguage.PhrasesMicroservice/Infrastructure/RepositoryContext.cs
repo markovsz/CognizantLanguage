@@ -75,6 +75,12 @@ public class RepositoryContext : DbContext
             .HasForeignKey(e => e.TranslatedContextPhraseId)
             .OnDelete(DeleteBehavior.NoAction);
 
+        builder.Entity<PhrasePostMatch>()
+            .HasOne(e => e.Phrase)
+            .WithOne(e => e.PhrasePostMatch)
+            .HasForeignKey((PhrasePostMatch e) => e.PhraseId)
+            .OnDelete(DeleteBehavior.NoAction);
+
         builder.ApplyConfiguration(new TranslationSourceModelConfig());
     }
 }

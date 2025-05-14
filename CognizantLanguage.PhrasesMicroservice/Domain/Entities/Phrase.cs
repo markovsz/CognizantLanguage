@@ -5,6 +5,7 @@ public class Phrase : BaseEntity
     public string Text { get; set; }
 
     public IEnumerable<TranslatedPhrase> TranslatedPhrases { get; set; }
+    public PhrasePostMatch PhrasePostMatch { get; set; }
 
     public override bool Equals(object obj)
     {
