@@ -9,10 +9,14 @@ namespace Application.Services;
 public class TranslationApiManager : ITranslationApiManager
 {
     private ILibreTranslateApiService _libreTranslateApiService;
+    private IComposedGoogleAndLibreTranslateApiService _composedGoogleLibreTranslateService;
 
-    public TranslationApiManager(ILibreTranslateApiService libreTranslateApiService)
+    public TranslationApiManager(
+        ILibreTranslateApiService libreTranslateApiService,
+        IComposedGoogleAndLibreTranslateApiService composedGoogleLibreTranslateService)
     {
         _libreTranslateApiService = libreTranslateApiService;
+        _composedGoogleLibreTranslateService = composedGoogleLibreTranslateService;
     }
 
     public async Task<TextTranslationOutgoingDto> TranslateAsync(TextTranslationIncomingDto incomingDto)
@@ -26,6 +30,9 @@ public class TranslationApiManager : ITranslationApiManager
         {
             case TranslationSource.LibreTranslate:
                 outgoingDto = await _libreTranslateApiService.TranslateAsync(incomingDto);
+                break;
+            case TranslationSource.ComposedGoogleAndLibreTranslate:
+                outgoingDto = await _composedGoogleLibreTranslateService.TranslateAsync(incomingDto);
                 break;
         }
 
@@ -42,6 +49,7 @@ public class TranslationApiManager : ITranslationApiManager
         switch (translationSource)
         {
             case TranslationSource.LibreTranslate:
+            case TranslationSource.ComposedGoogleAndLibreTranslate:
                 outgoingDto = await _libreTranslateApiService.DetectLanguageAsync(incomingDto);
                 break;
         }

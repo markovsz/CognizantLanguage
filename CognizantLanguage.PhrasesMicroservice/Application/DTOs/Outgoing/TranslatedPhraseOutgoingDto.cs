@@ -7,5 +7,5 @@ public class TranslatedPhraseOutgoingDto
     public LanguageOutgoingDto SourceLanguage { get; set; }
     public LanguageOutgoingDto TargetLanguage { get; set; }
     public string Translation { get; set; }
-    public string TranslationSource { get; set; }
+    public TranslationSourceOutgoingDto TranslationSource { get; set; }
 }

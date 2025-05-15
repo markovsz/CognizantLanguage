@@ -27,17 +27,28 @@ public static class ServiceExtentions
 
     public static void ConfigureHttpClientFactory(this IServiceCollection services, IConfiguration config)
     {
-        var baseAddress = config
+        var baseLibreTranslateAddress = config
             .GetSection("TranslatorApis")
             .GetSection("Libretranslate")
             .GetSection("BaseAddress")
             .Value;
-        services.AddHttpClient("libretranslate-api", 
-            c => c.BaseAddress = new Uri(baseAddress));
+
+        services.AddHttpClient("libretranslate-api",
+            c => c.BaseAddress = new Uri(baseLibreTranslateAddress));
+
+        var baseGoogleTranslateAddress = config
+            .GetSection("TranslatorApis")
+            .GetSection("GoogleTranslator")
+            .GetSection("BaseAddress")
+            .Value;
+
+        services.AddHttpClient("google-translate-api",
+            c => c.BaseAddress = new Uri(baseGoogleTranslateAddress));
     }
 
     public static void ConfigureTranslationApiManager(this IServiceCollection services)
     {
+        services.AddScoped<IComposedGoogleAndLibreTranslateApiService, ComposedGoogleAndLibreTranslateApiService>();
         services.AddScoped<ILibreTranslateApiService, LibreTranslateApiService>();
         services.AddScoped<ITranslationApiManager, TranslationApiManager>();
     }

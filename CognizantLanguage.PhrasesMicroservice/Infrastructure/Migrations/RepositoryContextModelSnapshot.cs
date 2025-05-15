@@ -170,13 +170,18 @@ namespace Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("a0e33eae-e2ac-4a60-9583-41ab75182f95"),
+                            Id = new Guid("e7d13e15-59e4-44a9-a6a1-b1bbdc68dfee"),
                             Name = "Custom"
                         },
                         new
                         {
-                            Id = new Guid("ebe8be51-d4f5-42a7-a1e4-c837fff6a420"),
+                            Id = new Guid("3b98bc17-ebcb-4e0f-ac50-ca4bd12eca32"),
                             Name = "LibreTranslate"
+                        },
+                        new
+                        {
+                            Id = new Guid("0f4e438f-1d03-4043-a239-59a064238437"),
+                            Name = "ComposedGoogleAndLibreTranslate"
                         });
                 });
 

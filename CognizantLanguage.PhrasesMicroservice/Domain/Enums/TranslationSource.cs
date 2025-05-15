@@ -3,5 +3,6 @@
 public enum TranslationSource
 {
     Custom = 0,
-    LibreTranslate
+    LibreTranslate = 1,
+    ComposedGoogleAndLibreTranslate = 2,
 }
