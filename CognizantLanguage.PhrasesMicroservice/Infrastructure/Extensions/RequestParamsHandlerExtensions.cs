@@ -9,6 +9,15 @@ public static class RequestParamsHandlerExtensions
 {
     public static IQueryable<MemorizedPhrase> FilterByParams(this IQueryable<MemorizedPhrase> entities, MemorizedPhraseParams parameters)
     {
+        if (parameters.State is not null)
+        {
+            MemorizedPhraseState state;
+            if (!Enum.TryParse(parameters.State, true, out state))
+                throw new BadRequestException("state is invalid");
+            var ex = DomainExtensions.ComparePhraseStateExpLambda(state);
+            entities = entities.Where(ex);
+        }
+
         if (parameters.SourceLanguage is not null)
             entities = entities.Where(e => e.TranslatedPhrase.SourceLanguage.ShortName == parameters.SourceLanguage);
 
