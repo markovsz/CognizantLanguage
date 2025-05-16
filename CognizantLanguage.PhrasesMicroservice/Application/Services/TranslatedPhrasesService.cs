@@ -92,7 +92,7 @@ public class TranslatedPhrasesService : ITranslatedPhrasesService
     public async Task DeleteByIdAsync(Guid id)
     {
 		var phrase = await _translatedPhrasesRepository.GetByIdAsync(id, false);
-		if (phrase != null)
+		if (phrase == null)
 			throw new NotFoundException();
 		_translatedPhrasesRepository.Delete(phrase);
 		await _translatedPhrasesRepository.SaveChangesAsync();
