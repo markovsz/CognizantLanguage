@@ -1,5 +1,4 @@
 ﻿using Domain.Enums;
-using System.Transactions;
 
 namespace Domain.Entities;
 
@@ -26,11 +25,6 @@ public class MemorizedPhrase : BaseEntity
     public MemorizedPhrase()
     {
         Stage = MemorisationStage.None;
-    }
-
-    public bool IsValidTranslatedPhrase()
-    {
-        return PhraseId == TranslatedPhrase?.PhraseId;
     }
 
     public override bool Equals(object obj)
@@ -121,7 +115,7 @@ public class MemorizedPhrase : BaseEntity
 
             case MemorizedPhraseState.Expired:
                 return 0;
-}
+        }
 
         return 0;
     }

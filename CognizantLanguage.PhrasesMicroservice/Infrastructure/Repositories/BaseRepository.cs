@@ -20,7 +20,7 @@ public class BaseRepository<T> : IBaseRepository<T> where T : BaseEntity
 		return entities.Entity;
 	}
 
-	public async virtual Task<T> GetByIdAsync(Guid id, bool trackChanges)
+	public async Task<T> GetByIdAsync(Guid id, bool trackChanges)
 	{
 		return await GetByCondition(e => e.Id.Equals(id), trackChanges)
 			.FirstOrDefaultAsync();
@@ -33,7 +33,7 @@ public class BaseRepository<T> : IBaseRepository<T> where T : BaseEntity
         return trackChanges ? entities : entities.AsNoTracking(); 
     }
 
-    public async virtual Task<IEnumerable<T>> GetAsync() =>
+    public async Task<IEnumerable<T>> GetAsync() =>
         await GetByCondition(e => true, false)
 		.ToListAsync();
 
