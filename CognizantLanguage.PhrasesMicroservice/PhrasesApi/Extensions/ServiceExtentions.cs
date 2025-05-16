@@ -21,6 +21,7 @@ public static class ServiceExtentions
         services.AddScoped<IPhrasesRepository, PhrasesRepository>();
         services.AddScoped<ILanguagesRepository, LanguagesRepository>();
         services.AddScoped<IPhrasePostMatchesRepository, PhrasePostMatchesRepository>();
+        services.AddScoped<ITranslationSourceRepository, TranslationSourceRepository>();
         services.AddScoped<ITranslatedPhrasesRepository, TranslatedPhrasesRepository>();
         services.AddScoped<IMemorizedPhrasesRepository, MemorizedPhrasesRepository>();
     }
@@ -58,6 +59,7 @@ public static class ServiceExtentions
         services.AddScoped<ILanguagesService, LanguagesService>();
         services.AddScoped<IPhrasesService, PhrasesService>();
         services.AddScoped<IPhrasePostMatchesService, PhrasePostMatchesService>();
+        services.AddScoped<ITranslationSourceService, TranslationSourceService>();
         services.AddScoped<ITranslatedPhrasesService, TranslatedPhrasesService>();
         services.AddScoped<IMemorizedPhrasesService, MemorizedPhrasesService>();
     }
