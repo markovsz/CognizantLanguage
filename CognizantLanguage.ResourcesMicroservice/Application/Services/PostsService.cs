@@ -73,22 +73,18 @@ public class PostsService : IPostsService
         return mappedPost;
     }
 
-    public async Task<PostContentItemsOutgoingDto> GetPostContentItemsByUrlAsync(string url)
+    private IEnumerable<PostContentItemOutgoingDto> SplitContentIntoItems(string content)
     {
-        var resourceSite = _urlManipulationService.GetResourceSiteByUrl(url);
-
-        var content = await _resourceApisManager.GetPostContentAsync(url, resourceSite);
-
         var contentItemsList = new List<PostContentItemOutgoingDto>();
 
         string word = "";
         int pos = 1;
-        foreach(var symb in content)
+        foreach (var symb in content)
         {
-            if(symb == ' ' || symb == ',' || symb == '.' || symb == '(' || symb == ')' || symb == '/')
+            if (symb == ' ' || symb == ',' || symb == '.' || symb == '(' || symb == ')' || symb == '/')
             {
-                if(word.Length > 0) contentItemsList.Add(new (){ Position = pos++, Value = word });
-                contentItemsList.Add(new (){ Position = pos++, Value = symb.ToString() });
+                if (word.Length > 0) contentItemsList.Add(new() { Position = pos++, Value = word });
+                contentItemsList.Add(new() { Position = pos++, Value = symb.ToString() });
                 word = "";
             }
             else
@@ -97,6 +93,30 @@ public class PostsService : IPostsService
             }
         }
         contentItemsList.Add(new() { Position = pos, Value = word });
+
+        return contentItemsList;
+    }
+
+    public async Task<PostContentItemsOutgoingDto> GetPostContentItemsByUrlAsync(Guid id) 
+    {
+        var post = await _postsRepository.GetByIdAsync(id);
+
+        var contentItemsList = SplitContentIntoItems(post.Content);
+
+        var contentItemsDto = new PostContentItemsOutgoingDto();
+        contentItemsDto.Items = contentItemsList;
+        contentItemsDto.ResourceName = post.ResourceName;
+
+        return contentItemsDto;
+    }
+
+    public async Task<PostContentItemsOutgoingDto> GetExternalPostContentItemsByUrlAsync(string url)
+    {
+        var resourceSite = _urlManipulationService.GetResourceSiteByUrl(url);
+
+        var content = await _resourceApisManager.GetPostContentAsync(url, resourceSite);
+
+        var contentItemsList = SplitContentIntoItems(content);
 
         var contentItemsDto = new PostContentItemsOutgoingDto();
         contentItemsDto.Items = contentItemsList;

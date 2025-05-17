@@ -37,10 +37,17 @@ namespace ResourcesApi.Controllers
             return Ok(post);
         }
 
-        [HttpGet("external/content/items")]
-        public async Task<IActionResult> GetPostContentItemsByUrlAsync([FromQuery] string url)
+        [HttpGet("{id:guid}/content/items")]
+        public async Task<IActionResult> GetPostContentItemsByUrlAsync(Guid id)
         {
-            var postContentItems = await _postsService.GetPostContentItemsByUrlAsync(url);
+             var postContentItems = await _postsService.GetPostContentItemsByUrlAsync(id);
+            return Ok(postContentItems);
+        }
+
+        [HttpGet("external/content/items")]
+        public async Task<IActionResult> GetExternalPostContentItemsByUrlAsync([FromQuery] string url)
+        {
+            var postContentItems = await _postsService.GetExternalPostContentItemsByUrlAsync(url);
             return Ok(postContentItems);
         }
     }
