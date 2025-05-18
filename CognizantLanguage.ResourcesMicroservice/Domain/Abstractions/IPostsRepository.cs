@@ -7,7 +7,7 @@ namespace Domain.Abstractions;
 public interface IPostsRepository
 {
     Task CreateAsync(Post entity);
-    Task<Post> GetByIdAsync(Guid id);
+    Task<ViewPostModel> GetByIdAsync(Guid id);
     Task<IEnumerable<ViewPostModel>> GetAsync(PostParameters parameters);
     Task UpdateAsync(Post entity);
     Task DeleteByIdAsync(Guid id);

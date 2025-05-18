@@ -88,13 +88,14 @@ public class PostsRepository : IPostsRepository
     }
 
     public async Task<Post> GetByIdAsync(Guid id)
+    public async Task<ViewPostModel> GetByIdAsync(Guid id)
     {
         var parameters = new SqlParameter[]
         {
             new SqlParameter() { ParameterName = "@Id", Value = id },
         };
 
-        var result = await _repositoryContext.Posts
+        var result = await _repositoryContext.Set<ViewPostModel>()
             .FromSqlRaw(GetPostByIdProcCall, parameters)
             .ToListAsync();
 

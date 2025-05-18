@@ -22,10 +22,15 @@ create procedure GetPostById
 	@Id uniqueidentifier
 as
 begin
-	select *
+	select 
+		p.Id as Id, 
+		p.Content as Content, 
+		rs.Id as ResourceId, 
+		rs.Name as ResourceName,
+		p.SourceUrl as SourceUrl
 	from dbo.Posts as p
-	join dbo.Resources as r 
-		on r.Id = p.ResourceId
+	join dbo.Resources as rs 
+		on rs.Id = p.ResourceId
 	where p.Id = @Id;
 end;
 go
