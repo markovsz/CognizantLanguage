@@ -1,8 +1,10 @@
 ﻿using Domain.Abstractions;
 using Domain.Entities;
+using Domain.Models;
 using Domain.RequestParameters;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using System.Data;
 
 namespace Infrastructure.Repositories;
 
@@ -10,7 +12,7 @@ public class PostsRepository : IPostsRepository
 {
     private const string CreatePostProcCall = "EXEC [dbo].[CreatePost] @Id, @SourceUrl, @ResourceId, @Content;";
     private const string GetPostByIdProcCall = "EXEC [dbo].[GetPostById] @Id;";
-    private const string GetPostsProcCall = "EXEC [dbo].[GetPosts];";
+    private const string GetPostsProcCall = "EXEC [dbo].[GetPosts] @PhraseText, @ResourceName, @PhraseId, @Page, @Size;";
     private const string UpdatePostProcCall = "EXEC [dbo].[UpdatePost] @Id, @SourceUrl, @ResourceId, @Content;";
     private const string DeletePostByIdProcCall = "EXEC [dbo].[DeletePostById] @Id;";
     
@@ -46,18 +48,42 @@ public class PostsRepository : IPostsRepository
             .ExecuteSqlRawAsync(DeletePostByIdProcCall, parameters);
     }
 
-    public async Task<IEnumerable<Post>> GetAsync(PostParameters parameters)
+    public async Task<IEnumerable<ViewPostModel>> GetAsync(PostParameters parameters)
     {
+
         var sqlParameters = new SqlParameter[]
         {
-            new SqlParameter() { ParameterName = "@PhraseText", Value = parameters.PhraseText },
-            new SqlParameter() { ParameterName = "@ResourceName", Value = parameters.ResourceName },
-            new SqlParameter() { ParameterName = "@PhraseId", Value = parameters.PhraseId },
+            new SqlParameter() 
+            { 
+                ParameterName = "@PhraseText", 
+                Value = ((object)parameters.Content ?? DBNull.Value) 
+            },
+            new SqlParameter() 
+            { 
+                ParameterName = "@ResourceName", 
+                Value = ((object)parameters.ResourceName ?? DBNull.Value) 
+            },
+            new SqlParameter() 
+            { 
+                ParameterName = "@PhraseId", 
+                Value = ((object)parameters.PhraseId ?? DBNull.Value)
+            },
+            new SqlParameter() 
+            { 
+                ParameterName = "@Page", 
+                Value = ((object)parameters.Page ?? DBNull.Value)
+            },
+            new SqlParameter() 
+            { 
+                ParameterName = "@Size", 
+                Value = ((object)parameters.Size ?? DBNull.Value)
+            },
         };
 
-        var result = await _repositoryContext.Posts
+        var result = await _repositoryContext.Set<ViewPostModel>()
             .FromSqlRaw(GetPostsProcCall, sqlParameters)
             .ToListAsync();
+
         return result;
     }
 

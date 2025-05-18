@@ -29,3 +29,10 @@ create table [dbo].[PhrasePostMatches](
 	constraint PK_PhrasePostMatches primary key (Id),
 	constraint FK_PhrasePostMatches_Posts foreign key (PostId) references Posts(Id) on delete cascade,
 );
+
+create fulltext catalog FullTextIndexCatalog as default;
+
+create fulltext index on dbo.Posts(Content)  
+	key index PK_Posts  
+	on FullTextIndexCatalog  
+	with change_tracking auto;

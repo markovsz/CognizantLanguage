@@ -33,7 +33,54 @@ go
 
 go
 create procedure GetPosts
-	@PhraseText nvarchar(max),
+	@Content nvarchar(500),
+	@ResourceName nvarchar(50),
+	@PhraseId uniqueidentifier,
+	@Page int,
+	@Size int
+as
+begin
+	if @Content is null or @Content = ''
+		select 
+			p.Id as Id, 
+			p.Content as Content, 
+			rs.Id as ResourceId, 
+			rs.Name as ResourceName,
+			p.SourceUrl as SourceUrl
+		from dbo.Posts as p
+		join dbo.Resources as rs 
+			on rs.Id = p.ResourceId
+		left join dbo.PhrasePostMatches as ppm 
+			on ppm.PostId = p.Id
+		where
+			(@ResourceName is null or rs.Name = @ResourceName) and
+			(@PhraseId is null or ppm.PhraseId = @PhraseId)
+		order by Id
+			offset (@Page - 1) rows fetch next @Size rows only;
+	else
+		select 
+			p.Id as Id, 
+			p.Content as Content, 
+			rs.Id as ResourceId, 
+			rs.Name as ResourceName,
+			p.SourceUrl as SourceUrl
+		from dbo.Posts as p
+		join dbo.Resources as rs 
+			on rs.Id = p.ResourceId
+		left join dbo.PhrasePostMatches as ppm 
+			on ppm.PostId = p.Id 
+		where
+			(contains(p.Content, @Content) or @Content is null) and
+			(@ResourceName is null or rs.Name = @ResourceName) and
+			(@PhraseId is null or ppm.PhraseId = @PhraseId)
+		order by Id
+			offset (@Page - 1) rows fetch next @Size rows only;
+
+end;
+go
+
+
+go
 	@ResourceName nvarchar(50),
 	@PhraseId uniqueidentifier
 as
