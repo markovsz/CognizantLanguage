@@ -31,7 +31,8 @@ public static class ServiceExtensions
     {
         services.AddIdentity<User, Role>()
                 .AddEntityFrameworkStores<DatabaseContext>()
-                .AddDefaultTokenProviders();
+                .AddUserManager<UserManager<User>>()
+                .AddRoleManager<RoleManager<Role>>();
     }
 
     public static void ConfigureOpenIddict(this IServiceCollection services, IConfiguration configuration)
