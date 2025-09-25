@@ -1,4 +1,7 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Domain.Entities;
+using Domain.Enums;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using OpenIddict.Abstractions;
 
@@ -10,6 +13,7 @@ public class OpenIdAppClientDataSeed
     {
         await ConfigureClient(serviceProvider);
         await ConfigureGoogle(serviceProvider);
+        await ConfigureUserRoles(serviceProvider);
     }
 
     private static async Task ConfigureClient(IServiceProvider serviceProvider)
@@ -97,5 +101,24 @@ public class OpenIdAppClientDataSeed
         {
             await applicationManager.UpdateAsync(client, appDescriptor, CancellationToken.None);
         }
+    }
+
+    private static async Task ConfigureUserRoles(IServiceProvider serviceProvider)
+    {
+        var rolesManager = serviceProvider.GetRequiredService<RoleManager<Role>>();
+        var roleUser = await rolesManager.FindByNameAsync(Enum.GetName(UserRole.User));
+        if (roleUser is null)
+            await rolesManager.CreateAsync(new Role()
+            {
+                Name = Enum.GetName(UserRole.User),
+                NormalizedName = Enum.GetName(UserRole.User).ToUpper()
+            });
+        var roleAdmin = await rolesManager.FindByNameAsync(Enum.GetName(UserRole.Administator));
+        if (roleAdmin is null)
+            await rolesManager.CreateAsync(new Role()
+            {
+                Name = Enum.GetName(UserRole.Administator),
+                NormalizedName = Enum.GetName(UserRole.Administator).ToUpper()
+            });
     }
 }
