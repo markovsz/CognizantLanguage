@@ -53,10 +53,9 @@ public class AuthController : ControllerBase
             nameType: Claims.Name,
             roleType: Claims.Role);
 
-        // Import a few select claims from the identity stored in the local cookie.
-        identity.AddClaim(new Claim(Claims.Subject, identifier));
-        identity.AddClaim(new Claim(Claims.Name, identifier).SetDestinations(Destinations.AccessToken));
-        identity.AddClaim(new Claim(Claims.PreferredUsername, identifier).SetDestinations(Destinations.AccessToken));
+        identity
+            .AddClaim(new Claim(Claims.Subject, identifier)
+            .SetDestinations(Destinations.AccessToken));
 
         return SignIn(new ClaimsPrincipal(identity), properties: null, OpenIddictServerAspNetCoreDefaults.AuthenticationScheme);
 
@@ -74,6 +73,7 @@ public class AuthController : ControllerBase
         var identity = new ClaimsIdentity(TokenValidationParameters.DefaultAuthenticationType);
 
         identity.AddClaim(new Claim(Claims.Subject, result.Principal.GetClaim(ClaimTypes.NameIdentifier)));
+        identity.AddClaim(new Claim(Claims.Name, result.Principal.GetClaim(ClaimTypes.NameIdentifier)));
 
         foreach (var claim in identity.Claims)
         {
