@@ -1,8 +1,10 @@
 ﻿using Domain.Entities;
 using Infrastructure.Db;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Net;
 
 namespace AuthApi.Extensions;
 
@@ -18,6 +20,17 @@ public static class ServiceExtensions
         {
             opt.UseSqlServer(connectionString, m => m.MigrationsAssembly("Infrastructure"));
             opt.UseOpenIddict<Guid>();
+        });
+    }
+
+    public static void ConfigureXForwardedHeaders(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.Configure<ForwardedHeadersOptions>(options =>
+        {
+            options.ForwardedHeaders =
+                ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedHost;
+
+            options.KnownNetworks.Add(new IPNetwork(IPAddress.Parse("0.0.0.0"), 0));
         });
     }
 

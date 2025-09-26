@@ -13,6 +13,8 @@ builder.Services.ConfigureIdentity();
 
 builder.Services.ConfigureAuthentication(builder.Configuration);
 
+builder.Services.ConfigureXForwardedHeaders(builder.Configuration);
+
 builder.Services.AddControllersWithViews();
 
 builder.Services.ConfigureOpenIddict(builder.Configuration);
@@ -36,6 +38,8 @@ using (var scope = app.Services.CreateScope())
 // Configure the HTTP request pipeline.
 
 app.UseHttpsRedirection();
+
+app.UseForwardedHeaders();
 
 app.UseRouting();
 
