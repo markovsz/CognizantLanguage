@@ -1,5 +1,7 @@
 using AuthApi.Extensions;
+using Infrastructure.Db;
 using Infrastructure.Db.DataSeeds;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +19,12 @@ builder.Services.ConfigureOpenIddict(builder.Configuration);
 
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+    db.Database.Migrate(); // this runs pending migrations
+}
 
 using (var scope = app.Services.CreateScope())
 {
