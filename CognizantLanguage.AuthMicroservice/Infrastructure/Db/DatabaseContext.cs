@@ -11,8 +11,6 @@ public class DatabaseContext : IdentityDbContext<User, Role, Guid>
 	{
 	}
 
-	public DbSet<User> Users { get; set; }
-
     protected override void OnModelCreating(ModelBuilder builder)
 	{
 		base.OnModelCreating(builder);
