@@ -1,0 +1,44 @@
+
+name: auth_microservice
+services:
+  auth_api:
+    container_name: auth_api
+    build:
+      context: ${AUTH_PATH}
+      dockerfile: Dockerfile
+    #ports:
+    #  - "4433:443"
+    environment:
+      - ASPNETCORE_URLS=https://+:443;http://+:80
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=certs/localhost.pfx
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=**secret**
+    depends_on:
+      - auth_sqlserver
+    volumes:
+      - ${AUTH_PATH}/certs:/app/certs
+    networks:
+      - auth-api-net
+
+  auth_sqlserver:
+    container_name: auth_sqlserver
+    build:
+      context: ${AUTH_PATH}
+      dockerfile: db.Dockerfile
+    ports:
+      - "1403:1433"
+    volumes:
+      - auth-dbdata:/var/opt/mssql
+    networks:
+      - auth-api-net
+
+volumes:
+  auth-dbdata:
+    name: auth-sql-data
+    
+  auth-ssl:
+    name: auth-ssl
+
+networks:
+  auth-api-net:
+    name: app-net
+    external: true
