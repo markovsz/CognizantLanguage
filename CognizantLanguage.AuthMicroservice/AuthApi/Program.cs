@@ -19,6 +19,8 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.ConfigureOpenIddict(builder.Configuration);
 
+builder.Services.AddCors();
+
 
 var app = builder.Build();
 
@@ -36,6 +38,21 @@ using (var scope = app.Services.CreateScope())
 }
 
 // Configure the HTTP request pipeline.
+
+var gatewayDomain = builder.Configuration
+    .GetSection("GatewayDomain").Value;
+
+app.UseCors(e =>
+{
+    e.AllowAnyHeader();
+    e.AllowAnyMethod();
+    e.AllowCredentials();
+
+    e.WithOrigins(new[] { gatewayDomain });
+    e.SetIsOriginAllowed((host) => true);
+
+    e.Build();
+});
 
 app.UseHttpsRedirection();
 
