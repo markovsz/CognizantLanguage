@@ -1,8 +1,11 @@
-using Application.Abstractions;
+using AuthApi.Extensions;
+using Domain.Entities;
+using Domain.Enums;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.Extensions;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Primitives;
 using Microsoft.IdentityModel.Tokens;
@@ -20,10 +23,12 @@ public class AuthController : ControllerBase
 {
     private readonly IOpenIddictApplicationManager _applicationManager;
     private readonly IConfiguration _configuration;
+    private readonly UserManager<User> _userManager;
 
-    public AuthController(IOpenIddictApplicationManager applicationManager, IConfiguration configuration)
+    public AuthController(IOpenIddictApplicationManager applicationManager, UserManager<User> userManager, IConfiguration configuration)
     {
         _applicationManager = applicationManager;
+        _userManager = userManager;
         _configuration = configuration;
     }
 
@@ -111,12 +116,49 @@ public class AuthController : ControllerBase
     [HttpPost("connect/token")]
     public async Task<IActionResult> Token()
     {
-        var result = await HttpContext.AuthenticateAsync(OpenIddictServerAspNetCoreDefaults.AuthenticationScheme);
+        var authResult = await HttpContext.AuthenticateAsync(OpenIddictServerAspNetCoreDefaults.AuthenticationScheme);
 
-        var identity = new ClaimsIdentity(result.Principal.Claims,
-                authenticationType: TokenValidationParameters.DefaultAuthenticationType,
-                nameType: Claims.Name,
-                roleType: Claims.Role);
+        var identifier = authResult.Principal.FindFirst("sub")!.Value;
+
+        var user = await _userManager.FindByNameAsync(identifier);
+        if (user is null)
+        {
+
+            user = new User
+            {
+                UserName = identifier,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            var result = await _userManager.CreateAsync(user);
+            if (!result.Succeeded)
+                throw new InvalidOperationException(result.Errors.AsJson());
+
+            var createdAccount = await _userManager.FindByIdAsync(user.Id.ToString());
+            createdAccount.CreatedBy = user.Id;
+            result = await _userManager.UpdateAsync(createdAccount);
+            if (!result.Succeeded)
+                throw new InvalidOperationException(result.Errors.AsJson());
+
+            result = await _userManager.AddToRoleAsync(user, Enum.GetName(UserRole.User));
+            if (!result.Succeeded)
+                throw new InvalidOperationException(result.Errors.AsJson());
+        }
+
+        // Create the claims-based identity that will be used by OpenIddict to generate tokens.
+        var identity = new ClaimsIdentity(authenticationType: TokenValidationParameters.DefaultAuthenticationType);
+
+        // Import a few select claims from the identity stored in the local cookie.
+        identity.AddClaim(new Claim(Claims.Subject, user.Id.ToString()).SetDestinations(Destinations.AccessToken));
+        identity.AddClaim(new Claim(Claims.Name, user.Id.ToString()).SetDestinations(Destinations.AccessToken));
+        identity.AddClaim(new Claim(Claims.PreferredUsername, user.Id.ToString()).SetDestinations(Destinations.AccessToken));
+        identity.AddClaim(new Claim(Claims.Role, Enum.GetName(UserRole.User)).SetDestinations(Destinations.AccessToken));
+
+
+        foreach (var claim in identity.Claims)
+        {
+            claim.SetDestinations(Destinations.AccessToken);
+        }
 
         // Override the user claims present in the principal in case they
         // changed since the authorization code/refresh token was issued.
