@@ -11,7 +11,7 @@ builder.Services.ConfigureIdentity();
 
 builder.Services.ConfigureAuthentication(builder.Configuration);
 
-builder.Services.AddControllers();
+builder.Services.AddControllersWithViews();
 
 builder.Services.ConfigureOpenIddict(builder.Configuration);
 
