@@ -40,7 +40,7 @@ public static class ServiceExtensions
         services.AddOpenIddict()
             .ConfigureOpenIddictCore()
             .ConfigureOpenIddictClient(configuration)
-            .ConfigureOpenIddictServer()
+            .ConfigureOpenIddictServer(configuration)
             .ConfigureOpenIddictValidation();
     }
 

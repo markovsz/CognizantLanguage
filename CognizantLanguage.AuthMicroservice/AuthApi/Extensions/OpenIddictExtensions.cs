@@ -42,16 +42,25 @@ public static class OpenIddictExtensions
         return builder;
     }
 
-    public static OpenIddictBuilder ConfigureOpenIddictServer(this OpenIddictBuilder builder)
+    public static OpenIddictBuilder ConfigureOpenIddictServer(this OpenIddictBuilder builder, IConfiguration configuration)
     {
+        var gatewayDomain = configuration.GetValue<string>("GatewayDomain");
         builder.AddServer(options =>
         {
-            options.SetTokenEndpointUris("/api/auth/connect/token");
-            options.SetAuthorizationEndpointUris("/api/auth/connect/authorize");
+            options.SetIssuer(new Uri(gatewayDomain));
 
+            options.SetTokenEndpointUris(new Uri(gatewayDomain + "/api/auth/connect/token"));
+            options.SetAuthorizationEndpointUris(new Uri(gatewayDomain + "/api/auth/connect/authorize"));
+            
             options.AllowAuthorizationCodeFlow();
-            //.RequireProofKeyForCodeExchange();
-
+            
+            options.Configure(conf =>
+            {
+                conf.JsonWebKeySetEndpointUris.Add(
+                     new Uri($"{gatewayDomain}/.well-known/jwks"/*, UriKind.Absolute*/));
+                conf.JsonWebKeySetEndpointUris.Reverse(); //reverse default uri and mine
+            });
+            
             options
                 .AddDevelopmentEncryptionCertificate()
                 .AddDevelopmentSigningCertificate();
