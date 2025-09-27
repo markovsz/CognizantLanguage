@@ -1,4 +1,6 @@
 using Application;
+using Infrastructure;
+using Microsoft.EntityFrameworkCore;
 using PhrasesApi.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,6 +19,12 @@ builder.Services.AddCors();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<RepositoryContext>();
+    db.Database.Migrate(); // this runs pending migrations
+}
 
 var gatewayDomain = builder.Configuration
     .GetSection("GatewayDomain").Value;
