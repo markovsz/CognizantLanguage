@@ -1,0 +1,34 @@
+version: '3.4'
+
+name: phrases_microservice
+services:
+  phrases_api:
+    container_name: phrases_api
+    build:
+      context: ${PHRASES_PATH}
+      dockerfile: Dockerfile
+    depends_on:
+      - phrases_sqlserver
+    networks:
+      - phrases-api-net
+
+  phrases_sqlserver:
+    container_name: phrases_sqlserver
+    build:
+      context: ${PHRASES_PATH}
+      dockerfile: db.Dockerfile
+    ports:
+      - "1402:1433"
+    volumes:
+      - phrases-dbdata:/var/opt/mssql
+    networks:
+      - phrases-api-net
+
+volumes:
+  phrases-dbdata:
+    name: phrases-sql-data
+
+networks:
+  phrases-api-net:
+    name: app-net
+    external: true
