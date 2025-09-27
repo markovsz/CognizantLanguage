@@ -1,6 +1,4 @@
-﻿IF NOT EXISTS (SELECT *
-           FROM INFORMATION_SCHEMA.COLUMNS
-           WHERE TABLE_NAME = 'CognizantLanguage_ResourcesDB') 
+﻿if not exists ( select name from sys.databases where name = 'CognizantLanguage_ResourcesDB' )
 begin
 	create database CognizantLanguage_ResourcesDB;
 end
