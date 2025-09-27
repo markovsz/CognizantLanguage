@@ -27,7 +27,7 @@ namespace PhrasesApi.Controllers
         }
 
         [HttpGet("{id:guid}")]
-        public async Task<IActionResult> GetLanguageByIdAsync([FromQuery] Guid id)
+        public async Task<IActionResult> GetLanguageByIdAsync(Guid id)
         {
             var phraseId = await _languagesService.GetByIdAsync(id);
             return Ok(phraseId);
