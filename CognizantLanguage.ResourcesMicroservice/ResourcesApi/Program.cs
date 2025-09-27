@@ -12,10 +12,24 @@ builder.Services.AddAutoMapper(typeof(MappingProfile));
 builder.Services.ConfigureApisManager();
 builder.Services.ConfigureServices();
 builder.Services.AddControllers();
+builder.Services.AddCors();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+var gatewayDomain = builder.Configuration
+    .GetSection("GatewayDomain").Value;
+
+app.UseCors(e =>
+{
+    e.AllowAnyHeader();
+    e.AllowAnyMethod();
+    e.AllowCredentials();
+
+    e.WithOrigins(new[] { gatewayDomain });
+    e.SetIsOriginAllowed((host) => true);
+
+    e.Build();
+});
 
 app.UseMiddleware<ExceptionsHandler>();
 
