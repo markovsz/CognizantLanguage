@@ -1,0 +1,48 @@
+name: resources_microservice
+services:
+  resources_api:
+    container_name: resources_api
+    build:
+      context: ${RESOURCES_PATH}
+      dockerfile: Dockerfile
+    environment:
+      - ASPNETCORE_URLS=http://0.0.0.0:80
+    depends_on:
+      - resources_db_initer
+      - resources_sqlserver
+    networks:
+      - resources-net
+
+  resources_db_initer:
+    container_name: resources_db_initer
+    build:
+      context: ${RESOURCES_PATH}
+      dockerfile: db-initer.Dockerfile
+    depends_on:
+      - resources_sqlserver
+    volumes:
+      - ${RESOURCES_PATH}/Infrastructure/DbConfig/:/var/opt/mssql/
+    networks:
+      - resources-net
+
+
+  resources_sqlserver:
+    container_name: resources_sqlserver
+    build:
+      context: ${RESOURCES_PATH}
+      dockerfile: db.Dockerfile
+    ports:
+      - "1401:1433"
+    volumes:
+      - resources-dbdata:/var/opt/mssql
+    networks:
+      - resources-net
+
+volumes:
+  resources-dbdata:
+    name: resources-sql-data
+
+networks:
+  resources-net:
+    name: app-net
+    external: true
