@@ -8,10 +8,10 @@ namespace Infrastructure.Repositories;
 
 public class PhrasePostMatchesRepository : IPhrasePostMatchesRepository
 {
-    private const string CreateMatchProcCall = "EXEC [dbo].[CreatePhrasePostMatch] @Id, @PhraseId, @PostId;";
-    private const string GetMatchByIdProcCall = "EXEC [dbo].[GetPhrasePostMatchById] @Id;";
-    private const string GetMatchesProcCall = "EXEC [dbo].[GetPhrasePostMatches] @PostId, @PhraseId, @PhraseText, @Page, @Size;";
-    private const string DeleteMatchByIdProcCall = "EXEC [dbo].[DeletePhrasePostMatchById] @Id;";
+    private const string CreateMatchProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[CreatePhrasePostMatch] @Id, @PhraseId, @PostId;";
+    private const string GetMatchByIdProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPhrasePostMatchById] @Id;";
+    private const string GetMatchesProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPhrasePostMatches] @PostId, @PhraseId, @PhraseText, @Page, @Size;";
+    private const string DeleteMatchByIdProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[DeletePhrasePostMatchById] @Id;";
 
     private RepositoryContext _repositoryContext;
 

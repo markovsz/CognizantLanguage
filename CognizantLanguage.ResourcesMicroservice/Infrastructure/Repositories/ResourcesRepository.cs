@@ -7,12 +7,12 @@ namespace Infrastructure.Repositories;
 
 public class ResourcesRepository : IResourcesRepository
 {
-    private const string CreateResourceProcCall = "EXEC [dbo].[CreateResource] @Id, @Name;";
-    private const string GetResourceByIdProcCall = "EXEC [dbo].[GetResourceById] @Id;";
-    private const string GetResourceByNameProcCall = "EXEC [dbo].[GetResourceByName] @Name;";
-    private const string GetResourcesProcCall = "EXEC [dbo].[GetResources];";
-    private const string UpdateResourceProcCall = "EXEC [dbo].[UpdateResource] @Id, @Name;";
-    private const string DeleteResourceByIdProcCall = "EXEC [dbo].[DeleteResourceById] @Id;";
+    private const string CreateResourceProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[CreateResource] @Id, @Name;";
+    private const string GetResourceByIdProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetResourceById] @Id;";
+    private const string GetResourceByNameProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetResourceByName] @Name;";
+    private const string GetResourcesProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetResources];";
+    private const string UpdateResourceProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[UpdateResource] @Id, @Name;";
+    private const string DeleteResourceByIdProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[DeleteResourceById] @Id;";
 
     private RepositoryContext _repositoryContext;
 

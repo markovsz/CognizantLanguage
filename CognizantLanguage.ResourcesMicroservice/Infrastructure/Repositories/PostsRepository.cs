@@ -10,12 +10,12 @@ namespace Infrastructure.Repositories;
 
 public class PostsRepository : IPostsRepository
 {
-    private const string CreatePostProcCall = "EXEC [dbo].[CreatePost] @Id, @SourceUrl, @ResourceId, @Content;";
-    private const string GetPostByIdProcCall = "EXEC [dbo].[GetPostById] @Id;";
-    private const string GetPostsProcCall = "EXEC [dbo].[GetPosts] @PhraseText, @ResourceName, @PhraseId, @Page, @Size;";
-    private const string GetPostsCountProcCall = "EXEC [dbo].[GetPostsCount] @PhraseText, @ResourceName, @PhraseId, @Count;";
-    private const string UpdatePostProcCall = "EXEC [dbo].[UpdatePost] @Id, @SourceUrl, @ResourceId, @Content;";
-    private const string DeletePostByIdProcCall = "EXEC [dbo].[DeletePostById] @Id;";
+    private const string CreatePostProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[CreatePost] @Id, @SourceUrl, @ResourceId, @Content;";
+    private const string GetPostByIdProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPostById] @Id;";
+    private const string GetPostsProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPosts] @PhraseText, @ResourceName, @PhraseId, @Page, @Size;";
+    private const string GetPostsCountProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPostsCount] @PhraseText, @ResourceName, @PhraseId, @Count;";
+    private const string UpdatePostProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[UpdatePost] @Id, @SourceUrl, @ResourceId, @Content;";
+    private const string DeletePostByIdProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[DeletePostById] @Id;";
     
     private RepositoryContext _repositoryContext;
 
