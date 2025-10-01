@@ -1,5 +1,6 @@
 ﻿using Application.DTOs.Incoming;
 using Application.DTOs.Outgoing;
+using Domain.Models;
 using Domain.RequestParameters;
 
 namespace Application.Abstractions;
@@ -7,7 +8,7 @@ namespace Application.Abstractions;
 public interface IPostsService
 {
     Task<Guid> CreatePostAsync(PostIncomingDto incomingDto);
-    Task<IEnumerable<PostOutgoingDto>> GetPostsAsync(PostParameters parameters);
+    Task<PaginatedListModel<PostOutgoingDto>> GetPostsAsync(PostParameters parameters);
     Task<PostOutgoingDto> GetPostByIdAsync(Guid id);
     Task<PostContentItemsOutgoingDto> GetPostContentItemsByUrlAsync(Guid id);
     Task<PostContentItemsOutgoingDto> GetExternalPostContentItemsByUrlAsync(string url);

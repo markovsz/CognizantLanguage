@@ -5,6 +5,7 @@ using AutoMapper;
 using Domain.Abstractions;
 using Domain.Entities;
 using Domain.Exceptions;
+using Domain.Models;
 using Domain.RequestParameters;
 
 namespace Application.Services;
@@ -56,11 +57,22 @@ public class PostsService : IPostsService
         await _postsRepository.DeleteByIdAsync(id);
     }
 
-    public async Task<IEnumerable<PostOutgoingDto>> GetPostsAsync(PostParameters parameters)
+    public async Task<PaginatedListModel<PostOutgoingDto>> GetPostsAsync(PostParameters parameters)
     {
         var posts = await _postsRepository.GetAsync(parameters);
         var mappedPosts = _mapper.Map<IEnumerable<PostOutgoingDto>>(posts);
-        return mappedPosts;
+
+        var postsCount = await _postsRepository.GetCountAsync(parameters);
+
+        var paginatedPosts = new PaginatedListModel<PostOutgoingDto>()
+        {
+            List = mappedPosts,
+            Page = parameters.Page,
+            PageSize = parameters.Size,
+            Count = postsCount
+        };
+
+        return paginatedPosts;
     }
 
     public async Task<PostOutgoingDto> GetPostByIdAsync(Guid id)

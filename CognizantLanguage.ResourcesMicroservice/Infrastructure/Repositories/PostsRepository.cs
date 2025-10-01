@@ -13,6 +13,7 @@ public class PostsRepository : IPostsRepository
     private const string CreatePostProcCall = "EXEC [dbo].[CreatePost] @Id, @SourceUrl, @ResourceId, @Content;";
     private const string GetPostByIdProcCall = "EXEC [dbo].[GetPostById] @Id;";
     private const string GetPostsProcCall = "EXEC [dbo].[GetPosts] @PhraseText, @ResourceName, @PhraseId, @Page, @Size;";
+    private const string GetPostsCountProcCall = "EXEC [dbo].[GetPostsCount] @PhraseText, @ResourceName, @PhraseId, @Count;";
     private const string UpdatePostProcCall = "EXEC [dbo].[UpdatePost] @Id, @SourceUrl, @ResourceId, @Content;";
     private const string DeletePostByIdProcCall = "EXEC [dbo].[DeletePostById] @Id;";
     
@@ -87,7 +88,23 @@ public class PostsRepository : IPostsRepository
         return result;
     }
 
-    public async Task<Post> GetByIdAsync(Guid id)
+    public async Task<int> GetCountAsync(PostParameters parameters)
+    {
+        var sqlParameters = new SqlParameter[]
+        {
+            new SqlParameter() { ParameterName = "@Content", Value = parameters.Content },
+            new SqlParameter() { ParameterName = "@ResourceName", Value = parameters.ResourceName },
+            new SqlParameter() { ParameterName = "@PhraseId", Value = parameters.PhraseId },
+            new SqlParameter() { ParameterName = "@Count", Direction = ParameterDirection.Output },
+        };
+
+        await _repositoryContext.Database.ExecuteSqlRawAsync(GetPostsCountProcCall, sqlParameters);
+
+        int countParam = (int)sqlParameters.Where(e => e.ParameterName == "@Count").FirstOrDefault()?.Value;
+
+        return countParam;
+    }
+
     public async Task<ViewPostModel> GetByIdAsync(Guid id)
     {
         var parameters = new SqlParameter[]
