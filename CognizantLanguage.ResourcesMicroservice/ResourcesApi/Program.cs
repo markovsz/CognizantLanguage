@@ -33,8 +33,6 @@ app.UseCors(e =>
 
 app.UseMiddleware<ExceptionsHandler>();
 
-app.UseHttpsRedirection();
-
 app.UseAuthorization();
 
 app.MapControllers();
