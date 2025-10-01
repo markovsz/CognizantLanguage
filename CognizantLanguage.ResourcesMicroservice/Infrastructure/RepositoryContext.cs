@@ -1,5 +1,6 @@
 ﻿using Domain.Entities;
 using Domain.Models;
+using Infrastructure.ModelConfigs;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure;
@@ -22,5 +23,7 @@ public class RepositoryContext : DbContext
 		builder.Entity<PhrasePostMatch>().ToTable("PhrasePostMatches");
 
 		builder.Entity<ViewPostModel>().HasNoKey();
+
+		builder.ApplyConfiguration(new ResourceModelConfig());
 	}
 }
