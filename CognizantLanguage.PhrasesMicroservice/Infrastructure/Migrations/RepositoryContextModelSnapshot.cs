@@ -40,6 +40,26 @@ namespace Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Language");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("8c83aed7-0ad6-44e7-8635-7c2ef3b00817"),
+                            Name = "Russian",
+                            ShortName = "ru"
+                        },
+                        new
+                        {
+                            Id = new Guid("0e05b8db-ea31-4d6c-8937-bd1aa8964953"),
+                            Name = "English",
+                            ShortName = "en"
+                        },
+                        new
+                        {
+                            Id = new Guid("92b2ae29-dfb2-45ec-9780-04ce7ce45543"),
+                            Name = "Spanish",
+                            ShortName = "es"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Entities.MemorizedPhrase", b =>

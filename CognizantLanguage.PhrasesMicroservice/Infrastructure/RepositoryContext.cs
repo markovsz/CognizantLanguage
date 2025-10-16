@@ -100,5 +100,6 @@ public class RepositoryContext : DbContext
             .OnDelete(DeleteBehavior.NoAction);
 
         builder.ApplyConfiguration(new TranslationSourceModelConfig());
+        builder.ApplyConfiguration(new LanguageModelConfig());
     }
 }
