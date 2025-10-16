@@ -41,8 +41,6 @@ app.UseCors(e =>
     e.Build();
 });
 
-app.UseHttpsRedirection();
-
 app.UseAuthorization();
 
 app.MapControllers();
