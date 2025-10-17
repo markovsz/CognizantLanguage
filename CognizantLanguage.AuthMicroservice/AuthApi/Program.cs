@@ -41,8 +41,10 @@ using (var scope = app.Services.CreateScope())
 
 // Configure the HTTP request pipeline.
 
-var gatewayDomain = builder.Configuration
-    .GetSection("GatewayDomain").Value;
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors")
+    .GetSection("AllowedOrigins").Get<string[]>();
+
 
 app.UseCors(e =>
 {
@@ -50,7 +52,7 @@ app.UseCors(e =>
     e.AllowAnyMethod();
     e.AllowCredentials();
 
-    e.WithOrigins(new[] { gatewayDomain });
+    e.WithOrigins(allowedOrigins);
     e.SetIsOriginAllowed((host) => true);
 
     e.Build();
