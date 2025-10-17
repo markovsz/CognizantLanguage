@@ -1,3 +1,4 @@
+using Application.Abstractions;
 using AuthApi.Extensions;
 using Domain.Entities;
 using Domain.Enums;
@@ -21,11 +22,13 @@ namespace AuthApi.Controllers;
 [Route("api/[controller]")]
 public class AuthController : ControllerBase
 {
+    private readonly IAuthService _authService;
     private readonly IConfiguration _configuration;
     private readonly UserManager<User> _userManager;
 
-    public AuthController(UserManager<User> userManager, IConfiguration configuration)
+    public AuthController(IAuthService authService, UserManager<User> userManager, IConfiguration configuration)
     {
+        _authService = authService;
         _userManager = userManager;
         _configuration = configuration;
     }
@@ -62,7 +65,12 @@ public class AuthController : ControllerBase
 
     }
 
-
+    [HttpPost("reddit/connect/authorize")]
+    public async Task<IActionResult> AuthorizeReddit()
+    {
+        var tokensPair = await _authService.GetRedditTokensAsync();
+        return Ok(tokensPair);
+    }
 
     //[ValidateAntiForgeryToken]
     [HttpGet("callback/google")]

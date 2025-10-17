@@ -1,4 +1,6 @@
 ﻿using Infrastructure.Db;
+using OpenIddict.Abstractions;
+using OpenIddict.Client;
 
 namespace AuthApi.Extensions;
 
@@ -18,9 +20,12 @@ public static class OpenIddictExtensions
     public static OpenIddictBuilder ConfigureOpenIddictClient(this OpenIddictBuilder builder, IConfiguration configuration)
     {
         var googleCredentials = configuration.GetSection("OAuth2").GetSection("Credentials").GetSection("Google");
+        var redditCredentials = configuration.GetSection("OAuth2").GetSection("Credentials").GetSection("Reddit");
         builder.AddClient(opt =>
         {
             opt.AllowAuthorizationCodeFlow();
+
+            opt.AllowClientCredentialsFlow();
 
             opt.AddDevelopmentEncryptionCertificate()
                 .AddDevelopmentSigningCertificate();
@@ -30,6 +35,22 @@ public static class OpenIddictExtensions
 
             opt.UseSystemNetHttp()
                 .SetProductInformation(typeof(Program).Assembly);
+
+            opt.AddRegistration(new OpenIddictClientRegistration
+            {
+                Issuer = new Uri(redditCredentials["Issuer"]),
+
+                Configuration = new OpenIddictConfiguration
+                {
+                    AuthorizationEndpoint = new Uri(redditCredentials["AuthorizeEndpointUri"]),
+                    TokenEndpoint = new Uri(redditCredentials["TokenEndpointUri"]),
+                    GrantTypesSupported = { "client_credentials" }
+                },
+
+                ClientId = redditCredentials["ClientId"],
+                ClientSecret = redditCredentials["ClientSecret"],
+                Scopes = { "read", "identity" }
+            });
 
             opt.UseWebProviders()
                 .AddGoogle(e =>

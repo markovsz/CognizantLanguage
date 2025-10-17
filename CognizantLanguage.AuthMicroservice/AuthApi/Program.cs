@@ -13,6 +13,8 @@ builder.Services.ConfigureIdentity();
 
 builder.Services.ConfigureAuthentication(builder.Configuration);
 
+builder.Services.ConfigureServices();
+
 builder.Services.ConfigureXForwardedHeaders(builder.Configuration);
 
 builder.Services.AddControllersWithViews();

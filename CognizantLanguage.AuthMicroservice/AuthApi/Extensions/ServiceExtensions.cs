@@ -1,3 +1,5 @@
+﻿using Application.Abstractions;
+using Application.Services;
 ﻿using Domain.Entities;
 using Infrastructure.Db;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -38,6 +40,11 @@ public static class ServiceExtensions
     {
         services.AddAuthentication(e => e.DefaultSignInScheme = CookieAuthenticationDefaults.AuthenticationScheme)
             .AddCookie();
+    }
+
+    public static void ConfigureServices(this IServiceCollection services)
+    {
+        services.AddScoped<IAuthService, AuthService>();
     }
 
     public static void ConfigureIdentity(this IServiceCollection services)
