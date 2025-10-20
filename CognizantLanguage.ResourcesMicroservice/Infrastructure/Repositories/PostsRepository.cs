@@ -12,8 +12,8 @@ public class PostsRepository : IPostsRepository
 {
     private const string CreatePostProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[CreatePost] @Id, @SourceUrl, @ResourceId, @Content;";
     private const string GetPostByIdProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPostById] @Id;";
-    private const string GetPostsProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPosts] @PhraseText, @ResourceName, @PhraseId, @Page, @Size;";
-    private const string GetPostsCountProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPostsCount] @PhraseText, @ResourceName, @PhraseId, @Count;";
+    private const string GetPostsProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPosts] @Content, @ResourceName, @PhraseId, @Page, @Size;";
+    private const string GetPostsCountProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPostsCount] @Content, @ResourceName, @PhraseId, @Count output;";
     private const string UpdatePostProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[UpdatePost] @Id, @SourceUrl, @ResourceId, @Content;";
     private const string DeletePostByIdProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[DeletePostById] @Id;";
     
@@ -56,7 +56,7 @@ public class PostsRepository : IPostsRepository
         {
             new SqlParameter() 
             { 
-                ParameterName = "@PhraseText", 
+                ParameterName = "@Content", 
                 Value = ((object)parameters.Content ?? DBNull.Value) 
             },
             new SqlParameter() 
@@ -92,10 +92,27 @@ public class PostsRepository : IPostsRepository
     {
         var sqlParameters = new SqlParameter[]
         {
-            new SqlParameter() { ParameterName = "@Content", Value = parameters.Content },
-            new SqlParameter() { ParameterName = "@ResourceName", Value = parameters.ResourceName },
-            new SqlParameter() { ParameterName = "@PhraseId", Value = parameters.PhraseId },
-            new SqlParameter() { ParameterName = "@Count", Direction = ParameterDirection.Output },
+            new SqlParameter()
+            {
+                ParameterName = "@Content",
+                Value = ((object)parameters.Content ?? DBNull.Value)
+            },
+            new SqlParameter()
+            {
+                ParameterName = "@ResourceName",
+                Value = ((object)parameters.ResourceName ?? DBNull.Value)
+            },
+            new SqlParameter()
+            {
+                ParameterName = "@PhraseId",
+                Value = ((object)parameters.PhraseId ?? DBNull.Value)
+            },
+            new SqlParameter()
+            {
+                ParameterName = "@Count",
+                Direction = ParameterDirection.Output,
+                SqlDbType = SqlDbType.Int,
+            },
         };
 
         await _repositoryContext.Database.ExecuteSqlRawAsync(GetPostsCountProcCall, sqlParameters);
