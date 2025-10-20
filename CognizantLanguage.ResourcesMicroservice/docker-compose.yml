@@ -7,6 +7,8 @@ services:
       dockerfile: Dockerfile
     environment:
       - ASPNETCORE_URLS=http://0.0.0.0:80
+    volumes:
+      - ${RESOURCES_PATH}/certs:/app/certs
     depends_on:
       - resources_db_initer
       - resources_sqlserver

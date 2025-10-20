@@ -1,5 +1,6 @@
 ﻿using Application.Abstractions;
-using Microsoft.Extensions.Configuration;
+using Infrastructure.Models;
+using Microsoft.Extensions.Options;
 using Reddit;
 using System.Text.RegularExpressions;
 
@@ -9,23 +10,15 @@ public class RedditApiService : IRedditApiService
 {
     private readonly RedditClient _redditClient;
 
-	public RedditApiService(IConfiguration config)
+	public RedditApiService(IOptions<AuthTokensPair> tokensPair)
 	{
-        var accessToken = config
-            .GetSection("ApiCredentials")
-            .GetSection("Reddit")
-            .GetSection("AccessToken").Value;
-        var refreshToken = config
-            .GetSection("ApiCredentials")
-            .GetSection("Reddit")
-            .GetSection("RefreshToken").Value;
-        _redditClient = new RedditClient(accessToken: accessToken, refreshToken: refreshToken);
-	}
+        
+        _redditClient = new RedditClient(accessToken: tokensPair.Value.AccessToken, refreshToken: tokensPair.Value.RefreshToken);
+    }
 
     public async Task<string> GetPostContentAsync(string url)
     {
-        var redditUrlRegex = @"^http(?:s)?://(?:www\.)?(?:[\w-]+?\.)?reddit.com(/r/|/user/)?(?(1)([\w:\.]{2,21}))
-            (/comments/)?(?(3)(\w{5,9})(?:/[\w%\\\\-]+)?)?(?(4)/(\w{3,9}))?/?(\?)?(?(6)(\S+))?(\#)?(?(8)(\S+))?$";
+        var redditUrlRegex = @"^http(?:s)?://(?:www\.)?(?:[\w-]+?\.)?reddit.com(/r/|/user/)?(?(1)([\w:\.]{2,21}))(/comments/)?(?(3)(\w{5,9})(?:/[\w%\\\\-]+)?)?(?(4)/(\w{3,9}))?/?(\?)?(?(6)(\S+))?(\#)?(?(8)(\S+))?$";
 
         if (!Regex.IsMatch(url, redditUrlRegex))
             throw new ArgumentException("doesn't seem to be a reddit url");

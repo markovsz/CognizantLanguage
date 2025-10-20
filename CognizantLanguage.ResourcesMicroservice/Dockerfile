@@ -21,5 +21,11 @@ ENV PATH="${PATH}:/root/.dotnet/tools"
 
 FROM base AS final
 WORKDIR /app
+
+COPY ["./certs/localhost.crt", "/usr/local/share/ca-certificates/localhost.crt"]
+RUN update-ca-certificates
+
+
 COPY --from=publish /app/publish .
+
 ENTRYPOINT ["dotnet", "ResourcesApi.dll"]
