@@ -1,11 +1,16 @@
 ﻿using Application.Abstractions;
 using Application.Services;
 using Domain.Abstractions;
-﻿using Infrastructure;
+using Domain.Exceptions;
+using Infrastructure;
 using Infrastructure.Models;
 using Infrastructure.Repositories;
 using Infrastructure.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Logging;
+using Microsoft.IdentityModel.Tokens;
+using PhrasesApi.Configs;
 using Quartz;
 
 namespace ResourcesApi.Extensions;
@@ -30,6 +35,47 @@ public static class ServiceExtensions
         services.AddHttpClient("auth_server", e =>
         {
             e.BaseAddress = new Uri(config.GetSection("AuthDomain").Value);
+        });
+    }
+
+    public static void ConfigureOauth(this IServiceCollection services, IConfiguration config)
+    {
+        var oauthConfig = config.GetSection("Oauth");
+
+        IdentityModelEventSource.ShowPII = true;
+
+        services.AddAuthentication(e =>
+        {
+            e.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+            e.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+        })
+
+        .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
+        {
+            options.Authority = oauthConfig["LocalIssuer"];
+
+            options.ConfigurationManager = new OidcConfigManager(
+                services.BuildServiceProvider().GetRequiredService<IHttpClientFactory>(),
+                config);
+
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidateAudience = false,
+                ValidateLifetime = true,
+                ValidateIssuerSigningKey = true,
+                ValidIssuer = oauthConfig["Issuer"],
+            };
+
+
+            options.Events = new JwtBearerEvents
+            {
+                OnAuthenticationFailed = context =>
+                {
+                    Console.WriteLine($"Authentication failed: {context.Exception}");
+                    throw new InvalidOperationException($"auth token isn't valid");
+                }
+            };
         });
     }
 

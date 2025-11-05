@@ -15,6 +15,7 @@ builder.Services.ConfigureApisManager();
 builder.Services.ConfigureHttpClient(builder.Configuration);
 builder.Services.ConfigureSecrets();
 builder.Services.ConfigureServices();
+builder.Services.ConfigureOauth(builder.Configuration);
 builder.Services.AddControllers();
 builder.Services.AddCors();
 builder.Services.ConfigureQuartz();
@@ -71,6 +72,8 @@ app.UseCors(e =>
 });
 
 app.UseMiddleware<ExceptionsHandler>();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
