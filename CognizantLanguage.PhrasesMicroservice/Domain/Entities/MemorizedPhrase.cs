@@ -36,7 +36,8 @@ public class MemorizedPhrase : BaseEntity
 
     private (int min, int max) GetUpdatableRange(MemorisationStage stage)
     {
-        var timeDelta = (DateTime.Now - StageTimestamp);
+        var timeDelta = (DateTime.UtcNow - StageTimestamp);
+        var hoursInDay = 24;
 
         switch (Stage)
         {
@@ -50,34 +51,34 @@ public class MemorizedPhrase : BaseEntity
             case MemorisationStage.FifthDay:
             case MemorisationStage.SixthDay:
                 //between 1 and 2 days
-                return (1, 2);
+                return (1 * hoursInDay, 2 * hoursInDay);
 
             case MemorisationStage.SeventhDay:
             case MemorisationStage.FirstWeek:
                 //between 7 and 9 days
-                return (7, 9);
+                return (7 * hoursInDay, 9 * hoursInDay);
 
             case MemorisationStage.SecondWeek:
             case MemorisationStage.FirstMonth:
             case MemorisationStage.SecondMonth:
                 //between 30 and 35 days
-                return (30, 35);
+                return (30 * hoursInDay, 35 * hoursInDay);
 
             case MemorisationStage.ThirdMonth:
                 //between 183 and 190 days
-                return (183, 190);
+                return (183 * hoursInDay, 190 * hoursInDay);
         }
         return (-1, -1);
     }
 
     public MemorizedPhraseState GetPhraseState()
     {
-        var timeDelta = (DateTime.Now - StageTimestamp);
+        var timeDelta = (DateTime.UtcNow - StageTimestamp);
 
         var range = GetUpdatableRange(Stage);
-        if (timeDelta.TotalDays < range.min)
+        if (timeDelta.TotalHours < range.min)
             return MemorizedPhraseState.NotUpdatable;
-        else if (timeDelta.TotalDays <= range.max)
+        else if (timeDelta.TotalHours <= range.max)
             return MemorizedPhraseState.Updatable;
         else
             return MemorizedPhraseState.Expired;
@@ -89,12 +90,12 @@ public class MemorizedPhrase : BaseEntity
         if (state == MemorizedPhraseState.Updatable)
         {
             ++Stage;
-            StageTimestamp = DateTime.Now;
+            StageTimestamp = DateTime.UtcNow;
         } 
         else if(state == MemorizedPhraseState.Expired)
         {
             Stage = MemorisationStage.FirstDay;
-            StageTimestamp = DateTime.Now;
+            StageTimestamp = DateTime.UtcNow;
         }
     }
 
@@ -103,7 +104,7 @@ public class MemorizedPhrase : BaseEntity
         var range = GetUpdatableRange(Stage);
         var state = GetPhraseState();
 
-        var hoursDelta = (DateTime.Now - StageTimestamp).Hours;
+        var hoursDelta = (int)(DateTime.UtcNow - StageTimestamp).TotalHours;
 
         switch (state)
         {

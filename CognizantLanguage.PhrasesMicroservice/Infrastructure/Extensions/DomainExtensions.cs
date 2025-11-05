@@ -33,7 +33,7 @@ public static class DomainExtensions
             dateDiffHourFunc,
             Expression.Constant(EF.Functions),
             phraseStageTsProp,
-            Expression.Constant(DateTime.Now)
+            Expression.Constant(DateTime.UtcNow)
         );
 
         
