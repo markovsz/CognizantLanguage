@@ -8,11 +8,12 @@ create procedure CreatePost
 	@Id uniqueidentifier,
 	@SourceUrl nvarchar(100),
 	@ResourceId uniqueidentifier,
-	@Content nvarchar(max)
+	@Content nvarchar(max),
+	@UserId uniqueidentifier
 as
 begin
 	insert into dbo.Posts
-	values (@Id, @SourceUrl, @ResourceId, @Content);
+	values (@Id, @SourceUrl, @ResourceId, @Content, @UserId);
 end;
 go
 
@@ -27,7 +28,8 @@ begin
 		p.Content as Content, 
 		rs.Id as ResourceId, 
 		rs.Name as ResourceName,
-		p.SourceUrl as SourceUrl
+		p.SourceUrl as SourceUrl,
+		p.UserId as UserId
 	from dbo.Posts as p
 	join dbo.Resources as rs 
 		on rs.Id = p.ResourceId
@@ -41,6 +43,7 @@ create procedure GetPosts
 	@Content nvarchar(500),
 	@ResourceName nvarchar(50),
 	@PhraseId uniqueidentifier,
+	@UserId uniqueidentifier,
 	@Page int,
 	@Size int
 as
@@ -51,7 +54,8 @@ begin
 			p.Content as Content, 
 			rs.Id as ResourceId, 
 			rs.Name as ResourceName,
-			p.SourceUrl as SourceUrl
+			p.SourceUrl as SourceUrl,
+			p.UserId as UserId
 		from dbo.Posts as p
 		join dbo.Resources as rs 
 			on rs.Id = p.ResourceId
@@ -59,7 +63,8 @@ begin
 			on ppm.PostId = p.Id
 		where
 			(@ResourceName is null or rs.Name = @ResourceName) and
-			(@PhraseId is null or ppm.PhraseId = @PhraseId)
+			(@PhraseId is null or ppm.PhraseId = @PhraseId) and
+			(p.UserId = @UserId)
 		order by Id
 			offset (@Page - 1) rows fetch next @Size rows only;
 	else
@@ -68,7 +73,8 @@ begin
 			p.Content as Content, 
 			rs.Id as ResourceId, 
 			rs.Name as ResourceName,
-			p.SourceUrl as SourceUrl
+			p.SourceUrl as SourceUrl,
+			p.UserId as UserId
 		from dbo.Posts as p
 		join dbo.Resources as rs 
 			on rs.Id = p.ResourceId
@@ -77,7 +83,8 @@ begin
 		where
 			(contains(p.Content, @Content) or @Content is null) and
 			(@ResourceName is null or rs.Name = @ResourceName) and
-			(@PhraseId is null or ppm.PhraseId = @PhraseId)
+			(@PhraseId is null or ppm.PhraseId = @PhraseId) and
+			(p.UserId = @UserId)
 		order by Id
 			offset (@Page - 1) rows fetch next @Size rows only;
 
@@ -90,7 +97,8 @@ create procedure GetPostsCount
 	@Content nvarchar(500),
 	@ResourceName nvarchar(50),
 	@PhraseId uniqueidentifier,
-	@Count integer output
+	@UserId uniqueidentifier,
+	@Count int output
 as
 begin
 	if @Content is null or @Content = ''
@@ -102,7 +110,8 @@ begin
 			on ppm.PostId = p.Id
 		where
 			(@ResourceName is null or rs.Name = @ResourceName) and
-			(@PhraseId is null or ppm.PhraseId = @PhraseId);
+			(@PhraseId is null or ppm.PhraseId = @PhraseId) and
+			(p.UserId = @UserId);
 	else
 		select @Count = count(*)
 		from dbo.Posts as p
@@ -113,7 +122,8 @@ begin
 		where
 			(contains(p.Content, @Content) or @Content is null) and
 			(@ResourceName is null or rs.Name = @ResourceName) and
-			(@PhraseId is null or ppm.PhraseId = @PhraseId);
+			(@PhraseId is null or ppm.PhraseId = @PhraseId) and
+			(p.UserId = @UserId);
 end;
 go
 

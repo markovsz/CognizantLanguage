@@ -10,10 +10,10 @@ namespace Infrastructure.Repositories;
 
 public class PostsRepository : IPostsRepository
 {
-    private const string CreatePostProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[CreatePost] @Id, @SourceUrl, @ResourceId, @Content;";
+    private const string CreatePostProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[CreatePost] @Id, @SourceUrl, @ResourceId, @Content, @UserId;";
     private const string GetPostByIdProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPostById] @Id;";
-    private const string GetPostsProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPosts] @Content, @ResourceName, @PhraseId, @Page, @Size;";
-    private const string GetPostsCountProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPostsCount] @Content, @ResourceName, @PhraseId, @Count output;";
+    private const string GetPostsProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPosts] @Content, @ResourceName, @PhraseId, @UserId, @Page, @Size;";
+    private const string GetPostsCountProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[GetPostsCount] @Content, @ResourceName, @PhraseId, @UserId, @Count output;";
     private const string UpdatePostProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[UpdatePost] @Id, @SourceUrl, @ResourceId, @Content;";
     private const string DeletePostByIdProcCall = "EXEC [CognizantLanguage_ResourcesDB].[dbo].[DeletePostById] @Id;";
     
@@ -32,6 +32,7 @@ public class PostsRepository : IPostsRepository
             new SqlParameter() { ParameterName = "@SourceUrl", Value = entity.SourceUrl },
             new SqlParameter() { ParameterName = "@ResourceId", Value = entity.ResourceId },
             new SqlParameter() { ParameterName = "@Content", Value = entity.Content },
+            new SqlParameter() { ParameterName = "@UserId", Value = (entity.UserId) }
         };
 
         await _repositoryContext.Database
@@ -68,6 +69,11 @@ public class PostsRepository : IPostsRepository
             { 
                 ParameterName = "@PhraseId", 
                 Value = ((object)parameters.PhraseId ?? DBNull.Value)
+            },
+            new SqlParameter()
+            {
+                ParameterName = "@UserId",
+                Value = ((object)parameters.UserId ?? DBNull.Value)
             },
             new SqlParameter() 
             { 
@@ -106,6 +112,11 @@ public class PostsRepository : IPostsRepository
             {
                 ParameterName = "@PhraseId",
                 Value = ((object)parameters.PhraseId ?? DBNull.Value)
+            },
+            new SqlParameter()
+            {
+                ParameterName = "@UserId",
+                Value = ((object)parameters.UserId ?? DBNull.Value)
             },
             new SqlParameter()
             {

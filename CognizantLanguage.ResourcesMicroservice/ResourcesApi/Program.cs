@@ -17,6 +17,7 @@ builder.Services.ConfigureSecrets();
 builder.Services.ConfigureServices();
 builder.Services.ConfigureOauth(builder.Configuration);
 builder.Services.AddControllers();
+builder.Services.ConfigureFilters();
 builder.Services.AddCors();
 builder.Services.ConfigureQuartz();
 

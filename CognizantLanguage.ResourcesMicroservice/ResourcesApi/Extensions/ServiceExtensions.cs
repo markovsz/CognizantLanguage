@@ -12,6 +12,7 @@ using Microsoft.IdentityModel.Logging;
 using Microsoft.IdentityModel.Tokens;
 using PhrasesApi.Configs;
 using Quartz;
+using ResourcesApi.Filters;
 
 namespace ResourcesApi.Extensions;
 
@@ -91,6 +92,11 @@ public static class ServiceExtensions
     {
         services.AddScoped<IRedditApiService, RedditApiService>();
         services.AddScoped<IResourceApisManager, ResourceApisManager>();
+    }
+
+    public static void ConfigureFilters(this IServiceCollection services)
+    {
+        services.AddScoped<ExtractUserIdFilter>();
     }
 
     public static void ConfigureQuartz(this IServiceCollection services)

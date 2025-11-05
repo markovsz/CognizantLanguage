@@ -32,10 +32,11 @@ public class PostsService : IPostsService
         _mapper = mapper;
 	}
 
-    public async Task<Guid> CreatePostAsync(PostIncomingDto incomingDto)
+    public async Task<Guid> CreatePostAsync(PostIncomingDto incomingDto, Guid userId)
     {
         var mappedPost = _mapper.Map<Post>(incomingDto);
         mappedPost.Id = Guid.NewGuid();
+        mappedPost.UserId = userId;
 
         var resourceSite = _urlManipulationService.GetResourceSiteByUrl(incomingDto.SourceUrl);
         var resource = await _resourcesRepository.GetByNameAsync(Enum.GetName(resourceSite));
@@ -48,11 +49,14 @@ public class PostsService : IPostsService
         return mappedPost.Id;
     }
 
-    public async Task DeletePostByIdAsync(Guid id)
+    public async Task DeletePostByIdAsync(Guid id, Guid userId)
     {
         var post = await _postsRepository.GetByIdAsync(id);
         if (post is null)
             throw new NotFoundException("entity with such an id is not found");
+
+        if (post.UserId != userId)
+            throw new ForbidException("user id doesn't match post's user id");
 
         await _postsRepository.DeleteByIdAsync(id);
     }
@@ -75,11 +79,15 @@ public class PostsService : IPostsService
         return paginatedPosts;
     }
 
-    public async Task<PostOutgoingDto> GetPostByIdAsync(Guid id)
+    public async Task<PostOutgoingDto> GetPostByIdAsync(Guid id, Guid userId)
     {
         var post = await _postsRepository.GetByIdAsync(id);
+
         if (post is null)
             throw new NotFoundException("entity with such an id is not found");
+
+        if (post.UserId != userId)
+            throw new ForbidException("user id doesn't match post's user id");
 
         var mappedPost = _mapper.Map<PostOutgoingDto>(post);
         return mappedPost;
@@ -109,9 +117,15 @@ public class PostsService : IPostsService
         return contentItemsList;
     }
 
-    public async Task<PostContentItemsOutgoingDto> GetPostContentItemsByUrlAsync(Guid id) 
+    public async Task<PostContentItemsOutgoingDto> GetPostContentItemsByUrlAsync(Guid id, Guid userId) 
     {
         var post = await _postsRepository.GetByIdAsync(id);
+
+        if (post is null)
+            throw new NotFoundException("entity with such an id was not found");
+
+        if (post.UserId != userId)
+            throw new ForbidException("user id doesn't match post's user id");
 
         var contentItemsList = SplitContentIntoItems(post.Content);
 

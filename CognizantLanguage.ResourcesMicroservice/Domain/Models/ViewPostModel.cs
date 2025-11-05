@@ -8,4 +8,5 @@ public class ViewPostModel
     public string SourceUrl { get; set; }
     public Guid ResourceId { get; set; }
     public string ResourceName { get; set; }
+    public Guid UserId { get; set; }
 }

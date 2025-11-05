@@ -16,6 +16,7 @@ create table [dbo].[Posts](
 	[SourceUrl] nvarchar(100),
 	[ResourceId] uniqueidentifier,
 	[Content] nvarchar(max),
+	[UserId] uniqueidentifier not null,
 	constraint PK_Posts primary key (Id),
 	constraint FK_Posts_Resources foreign key (ResourceId) references Resources(Id) on delete set null,
 );

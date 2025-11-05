@@ -36,6 +36,10 @@ public class ExceptionsHandler
         {
             await HandleExceptionAsync(context, ex.Message, HttpStatusCode.BadRequest);
         }
+        catch (ForbidException ex)
+        {
+            await HandleExceptionAsync(context, ex.Message, HttpStatusCode.Forbidden);
+        }
         catch (Exception e)
         {
             Console.WriteLine(e.Message);
