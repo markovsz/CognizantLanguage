@@ -1,5 +1,6 @@
 ﻿using Application.Abstractions;
-using Application.DTOs.Incoming;
+using Domain.Enums;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ResourcesApi.Controllers
@@ -15,6 +16,7 @@ namespace ResourcesApi.Controllers
             _resourcesService = resourcesService;
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet("")]
         public async Task<IActionResult> GetAsync()
         {
@@ -22,6 +24,7 @@ namespace ResourcesApi.Controllers
             return Ok(resources);
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetByIdAsync(Guid id)
         {

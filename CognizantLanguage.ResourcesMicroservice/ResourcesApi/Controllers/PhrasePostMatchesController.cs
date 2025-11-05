@@ -1,6 +1,8 @@
 ﻿using Application.Abstractions;
 using Application.DTOs.Incoming;
+using Domain.Enums;
 using Domain.RequestParameters;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ResourcesApi.Controllers
@@ -16,6 +18,7 @@ namespace ResourcesApi.Controllers
             _phrasePostMatchesService = phrasePostMatchesService;
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpPost("")]
         public async Task<IActionResult> CreateAsync([FromBody] PhrasePostMatchIncomingDto incomingDto)
         {
@@ -23,6 +26,7 @@ namespace ResourcesApi.Controllers
             return Created(postId.ToString(), "");
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetByIdAsync(Guid id)
         {
@@ -30,6 +34,7 @@ namespace ResourcesApi.Controllers
             return Ok(post);
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet("")]
         public async Task<IActionResult> GetAsync([FromQuery] PhrasePostMatchParameters requestParams)
         {
