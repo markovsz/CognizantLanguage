@@ -4,6 +4,7 @@ using Domain.Enums;
 using Domain.RequestParameters;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PhrasesApi.Filters;
 
 namespace PhrasesApi.Controllers
 {
@@ -18,35 +19,40 @@ namespace PhrasesApi.Controllers
             _memorizedPhrasesService = memorizedPhrasesService;
         }
 
+        [ServiceFilter(typeof(ExtractUserIdFilter))]
         [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpPost]
-        public async Task<IActionResult> CreateAsync([FromBody] MemorizedPhraseIncomingDto incomingDto)
+        public async Task<IActionResult> CreateAsync([FromBody] MemorizedPhraseIncomingDto incomingDto, Guid userId)
         {
-            var phraseId = await _memorizedPhrasesService.CreateAsync(incomingDto);
+            var phraseId = await _memorizedPhrasesService.CreateAsync(incomingDto, userId);
             return Created("", new {id = phraseId});
         }
 
+        [ServiceFilter(typeof(ExtractUserIdFilter))]
         [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet]
-        public async Task<IActionResult> GetPhrasesAsync([FromQuery] MemorizedPhraseParams parameters)
+        public async Task<IActionResult> GetPhrasesAsync([FromQuery] MemorizedPhraseParams parameters, Guid userId)
         {
+            parameters.UserId = userId;
             var phrases = await _memorizedPhrasesService.GetAsync(parameters);
             return Ok(phrases);
         }
 
+        [ServiceFilter(typeof(ExtractUserIdFilter))]
         [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet("{id:guid}")]
-        public async Task<IActionResult> GetPhraseByIdAsync(Guid id)
+        public async Task<IActionResult> GetPhraseByIdAsync(Guid id, Guid userId)
         {
-            var phraseId = await _memorizedPhrasesService.GetByIdAsync(id);
+            var phraseId = await _memorizedPhrasesService.GetByIdAsync(id, userId);
             return Ok(phraseId);
         }
 
+        [ServiceFilter(typeof(ExtractUserIdFilter))]
         [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpDelete("{id:guid}")]
-        public async Task<IActionResult> DeletePhraseByIdAsync(Guid id)
+        public async Task<IActionResult> DeletePhraseByIdAsync(Guid id, Guid userId)
         {
-            await _memorizedPhrasesService.DeleteByIdAsync(id);
+            await _memorizedPhrasesService.DeleteByIdAsync(id, userId);
             return NoContent();
         }
     }

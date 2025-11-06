@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Logging;
 using Microsoft.IdentityModel.Tokens;
 using PhrasesApi.Configs;
+using PhrasesApi.Filters;
 
 namespace PhrasesApi.Extensions;
 
@@ -98,6 +99,11 @@ public static class ServiceExtentions
                 }
             };
         });
+    }
+
+    public static void ConfigureFilters(this IServiceCollection services)
+    {
+        services.AddScoped<ExtractUserIdFilter>();
     }
 
     public static void ConfigureTranslationApiManager(this IServiceCollection services)

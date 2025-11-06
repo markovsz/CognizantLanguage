@@ -25,7 +25,7 @@ public class MemorizedPhrasesService : IMemorizedPhrasesService
         _mapper = mapper;
     }
 
-    public async Task<Guid> CreateAsync(MemorizedPhraseIncomingDto incomingDto)
+    public async Task<Guid> CreateAsync(MemorizedPhraseIncomingDto incomingDto, Guid userId)
     {
         if (incomingDto.TranslatedPhrase is null ||
             incomingDto.TranslatedContextPhrase is null)
@@ -33,6 +33,7 @@ public class MemorizedPhrasesService : IMemorizedPhrasesService
 
         var mappedMemPhrase = _mapper.Map<MemorizedPhrase>(incomingDto);
 
+        mappedMemPhrase.UserId = userId;
         if (incomingDto.TranslatedPhraseId is null)
         {
             var createdTranslatedPhraseId = await _translatedPhrasesService.CreateAsync(incomingDto.TranslatedPhrase);
@@ -70,18 +71,24 @@ public class MemorizedPhrasesService : IMemorizedPhrasesService
         return mappedPhrases;
     }
 
-    public async Task<MemorizedPhraseOutgoingDto> GetByIdAsync(Guid id)
-    {
-        var phrase = await _memorizedPhrasesRepository.GetByIdAsync(id, false);
-        var mappedPhrase = _mapper.Map<MemorizedPhraseOutgoingDto>(phrase);
-        return mappedPhrase;
-    }
-
-    public async Task DeleteByIdAsync(Guid id)
+    public async Task<MemorizedPhraseOutgoingDto> GetByIdAsync(Guid id, Guid userId)
     {
         var phrase = await _memorizedPhrasesRepository.GetByIdAsync(id, false);
         if (phrase is null)
             throw new NotFoundException();
+        if (phrase.UserId != userId)
+            throw new ForbidException();
+        var mappedPhrase = _mapper.Map<MemorizedPhraseOutgoingDto>(phrase);
+        return mappedPhrase;
+    }
+
+    public async Task DeleteByIdAsync(Guid id, Guid userId)
+    {
+        var phrase = await _memorizedPhrasesRepository.GetByIdAsync(id, false);
+        if (phrase is null)
+            throw new NotFoundException();
+        if (phrase.UserId != userId)
+            throw new ForbidException();
         _memorizedPhrasesRepository.Delete(phrase);
         await _memorizedPhrasesRepository.SaveChangesAsync();
     }

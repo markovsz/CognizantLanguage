@@ -6,8 +6,8 @@ namespace Application.Abstractions;
 
 public interface IMemorizedPhrasesService
 {
-    Task<Guid> CreateAsync(MemorizedPhraseIncomingDto incomingDto);
+    Task<Guid> CreateAsync(MemorizedPhraseIncomingDto incomingDto, Guid userId);
     Task<MemorizedPhrasesListOutgoingDto> GetAsync(MemorizedPhraseParams parameters);
-    Task<MemorizedPhraseOutgoingDto> GetByIdAsync(Guid id);
-    Task DeleteByIdAsync(Guid id);
+    Task<MemorizedPhraseOutgoingDto> GetByIdAsync(Guid id, Guid userId);
+    Task DeleteByIdAsync(Guid id, Guid userId);
 }

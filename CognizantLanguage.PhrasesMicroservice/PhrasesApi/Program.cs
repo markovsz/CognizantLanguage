@@ -15,6 +15,7 @@ builder.Services.ConfigureTranslationApiManager();
 builder.Services.ConfigureServices();
 builder.Services.ConfigureOauth(builder.Configuration);
 builder.Services.AddControllers();
+builder.Services.ConfigureFilters();
 builder.Services.AddCors();
 
 var app = builder.Build();
