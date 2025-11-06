@@ -1,5 +1,7 @@
 ﻿using Application.Abstractions;
+using Domain.Enums;
 using Domain.RequestParameters;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace PhrasesApi.Controllers
@@ -16,6 +18,7 @@ namespace PhrasesApi.Controllers
             _phrasesService = phrasesService;
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet]
         public async Task<IActionResult> FindPhraseByContentAsync(PhraseParams parameters)
         {

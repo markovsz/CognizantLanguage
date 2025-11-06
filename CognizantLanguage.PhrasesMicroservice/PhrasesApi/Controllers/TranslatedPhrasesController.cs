@@ -1,6 +1,8 @@
 ﻿using Application.Abstractions;
 using Application.DTOs.Incoming;
+using Domain.Enums;
 using Domain.RequestParameters;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace PhrasesApi.Controllers
@@ -17,6 +19,7 @@ namespace PhrasesApi.Controllers
             _translatedPhrasesService = translatedPhrasesService;
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpPost]
         public async Task<IActionResult> CreatePhraseAsync([FromBody] TranslatedPhraseIncomingDto incomingDto)
         {
@@ -24,6 +27,7 @@ namespace PhrasesApi.Controllers
             return Created("", new {id = phraseId});
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet]
         public async Task<IActionResult> GetPhrasesAsync([FromQuery] TranslatedPhraseParams parameters)
         {
@@ -31,6 +35,7 @@ namespace PhrasesApi.Controllers
             return Ok(phrases);
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetPhraseByIdAsync(Guid id)
         {
@@ -38,6 +43,7 @@ namespace PhrasesApi.Controllers
             return Ok(phraseId);
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpDelete("{id:guid}")]
         public async Task<IActionResult> DeletePhraseByIdAsync(Guid id)
         {

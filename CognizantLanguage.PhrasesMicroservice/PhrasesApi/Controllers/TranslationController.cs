@@ -1,5 +1,7 @@
 ﻿using Application.Abstractions;
 using Application.DTOs.Incoming;
+using Domain.Enums;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace PhrasesApi.Controllers
@@ -19,6 +21,7 @@ namespace PhrasesApi.Controllers
             _translationSourceService = translationSourceService;
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpPost]
         public async Task<IActionResult> TranslateAsync([FromBody] TextTranslationIncomingDto incomingDto)
         {
@@ -26,6 +29,7 @@ namespace PhrasesApi.Controllers
             return Ok(translation);
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet("sources")]
         public async Task<IActionResult> GetTranslatorsAsync()
         {

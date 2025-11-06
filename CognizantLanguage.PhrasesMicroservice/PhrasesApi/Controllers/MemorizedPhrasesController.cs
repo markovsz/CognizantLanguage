@@ -1,6 +1,8 @@
 ﻿using Application.Abstractions;
 using Application.DTOs.Incoming;
+using Domain.Enums;
 using Domain.RequestParameters;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace PhrasesApi.Controllers
@@ -16,6 +18,7 @@ namespace PhrasesApi.Controllers
             _memorizedPhrasesService = memorizedPhrasesService;
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpPost]
         public async Task<IActionResult> CreateAsync([FromBody] MemorizedPhraseIncomingDto incomingDto)
         {
@@ -23,6 +26,7 @@ namespace PhrasesApi.Controllers
             return Created("", new {id = phraseId});
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet]
         public async Task<IActionResult> GetPhrasesAsync([FromQuery] MemorizedPhraseParams parameters)
         {
@@ -30,6 +34,7 @@ namespace PhrasesApi.Controllers
             return Ok(phrases);
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetPhraseByIdAsync(Guid id)
         {
@@ -37,6 +42,7 @@ namespace PhrasesApi.Controllers
             return Ok(phraseId);
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpDelete("{id:guid}")]
         public async Task<IActionResult> DeletePhraseByIdAsync(Guid id)
         {

@@ -1,5 +1,7 @@
 ﻿using Application.Abstractions;
 using Application.DTOs.Incoming;
+using Domain.Enums;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace PhrasesApi.Controllers
@@ -19,6 +21,7 @@ namespace PhrasesApi.Controllers
             _translationApiManager = translationApiManager;
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet]
         public async Task<IActionResult> GetLanguagesAsync()
         {
@@ -26,6 +29,7 @@ namespace PhrasesApi.Controllers
             return Ok(phrases);
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetLanguageByIdAsync(Guid id)
         {
@@ -33,6 +37,7 @@ namespace PhrasesApi.Controllers
             return Ok(phraseId);
         }
 
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpPost("detect")]
         public async Task<IActionResult> GetDetectedLanguageAsync([FromBody] DetectLanguageIncomingDto incomingDto)
         {
