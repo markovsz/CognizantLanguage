@@ -24,6 +24,9 @@ public static class RequestParamsHandlerExtensions
         if (parameters.TargetLanguage is not null)
             entities = entities.Where(e => e.TranslatedPhrase.TargetLanguage.ShortName == parameters.TargetLanguage);
         
+        if (parameters.UserId is not null)
+            entities = entities.Where(e => e.UserId == parameters.UserId);
+        
         return entities;
     }
 
