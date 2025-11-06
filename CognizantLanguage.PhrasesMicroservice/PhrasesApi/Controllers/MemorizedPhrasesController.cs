@@ -49,6 +49,15 @@ namespace PhrasesApi.Controllers
 
         [ServiceFilter(typeof(ExtractUserIdFilter))]
         [Authorize(Roles = $"{nameof(UserRole.User)}")]
+        [HttpPost("{id:guid}/stage")]
+        public async Task<IActionResult> SetNewPhraseStage(Guid id, Guid userId)
+        {
+            await _memorizedPhrasesService.SetNewPhraseStageAsync(id, userId);
+            return NoContent();
+        }
+
+        [ServiceFilter(typeof(ExtractUserIdFilter))]
+        [Authorize(Roles = $"{nameof(UserRole.User)}")]
         [HttpDelete("{id:guid}")]
         public async Task<IActionResult> DeletePhraseByIdAsync(Guid id, Guid userId)
         {

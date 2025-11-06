@@ -82,6 +82,17 @@ public class MemorizedPhrasesService : IMemorizedPhrasesService
         return mappedPhrase;
     }
 
+    public async Task SetNewPhraseStageAsync(Guid id, Guid userId)
+    {
+        var phrase = await _memorizedPhrasesRepository.GetByIdAsync(id, true);
+        if (phrase is null)
+            throw new NotFoundException();
+        if (phrase.UserId != userId)
+            throw new ForbidException();
+        phrase.UpdateStage();
+        await _memorizedPhrasesRepository.SaveChangesAsync();
+    }
+
     public async Task DeleteByIdAsync(Guid id, Guid userId)
     {
         var phrase = await _memorizedPhrasesRepository.GetByIdAsync(id, false);
