@@ -13,6 +13,7 @@ builder.Services.AddAutoMapper(typeof(MappingProfile));
 builder.Services.ConfigureHttpClientFactory(builder.Configuration);
 builder.Services.ConfigureTranslationApiManager();
 builder.Services.ConfigureServices();
+builder.Services.ConfigureOauth(builder.Configuration);
 builder.Services.AddControllers();
 builder.Services.AddCors();
 
@@ -40,6 +41,8 @@ app.UseCors(e =>
 
     e.Build();
 });
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
