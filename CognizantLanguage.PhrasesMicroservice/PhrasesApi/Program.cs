@@ -2,6 +2,7 @@ using Application;
 using Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using PhrasesApi.Extensions;
+using PhrasesApi.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,6 +43,8 @@ app.UseCors(e =>
 
     e.Build();
 });
+
+app.UseMiddleware<ExceptionsHandler>();
 
 app.UseAuthentication();
 
