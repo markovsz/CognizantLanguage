@@ -34,9 +34,11 @@ public class MemorizedPhrasesService : IMemorizedPhrasesService
         var mappedMemPhrase = _mapper.Map<MemorizedPhrase>(incomingDto);
 
         mappedMemPhrase.UserId = userId;
+        Guid createdTranslatedPhraseId = Guid.Empty;
+
         if (incomingDto.TranslatedPhraseId is null)
         {
-            var createdTranslatedPhraseId = await _translatedPhrasesService.CreateAsync(incomingDto.TranslatedPhrase);
+            createdTranslatedPhraseId = await _translatedPhrasesService.CreateAsync(incomingDto.TranslatedPhrase);
             mappedMemPhrase.TranslatedPhraseId = createdTranslatedPhraseId;
         }
         else
@@ -47,8 +49,7 @@ public class MemorizedPhrasesService : IMemorizedPhrasesService
 
         if (incomingDto.TranslatedContextPhraseId is null)
         {
-            var createdTranslatedContextId = await _translatedPhrasesService.CreateAsync(incomingDto.TranslatedContextPhrase);
-            mappedMemPhrase.TranslatedContextPhraseId = createdTranslatedContextId;
+            mappedMemPhrase.TranslatedContextPhraseId = createdTranslatedPhraseId;
         }
         else
         {
