@@ -23,6 +23,12 @@ WORKDIR "/src/"
 
 FROM base AS final
 WORKDIR /app
+
+COPY ./healthcheck.sh .
+RUN chmod +x ./healthcheck.sh
+
+RUN apt update && apt install -y curl
+
 COPY ./entrypoint.sh .
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "AuthApi.dll"]
