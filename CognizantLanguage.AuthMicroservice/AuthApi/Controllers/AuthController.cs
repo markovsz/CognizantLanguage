@@ -102,7 +102,7 @@ public class AuthController : ControllerBase
 
         var parameters = new Dictionary<string, StringValues>() {
             {"client_id", clientId},
-            {"scope", "openid"},
+            {"scope", "openid offline_access"},
             {"redirect_uri", redirectUri},
             {"response_type", "code"}
         };
@@ -151,6 +151,8 @@ public class AuthController : ControllerBase
 
         // Create the claims-based identity that will be used by OpenIddict to generate tokens.
         var identity = new ClaimsIdentity(authenticationType: TokenValidationParameters.DefaultAuthenticationType);
+
+        identity.SetScopes(new[] { "openid", "offline_access" });
 
         // Import a few select claims from the identity stored in the local cookie.
         identity.AddClaim(new Claim(Claims.Subject, user.Id.ToString()).SetDestinations(Destinations.AccessToken));

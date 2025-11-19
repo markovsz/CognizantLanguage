@@ -82,6 +82,14 @@ public static class OpenIddictExtensions
                 conf.JsonWebKeySetEndpointUris.Reverse(); //reverse default uri and mine
             });
             
+            options.AllowRefreshTokenFlow();
+            options.SetRefreshTokenLifetime(TimeSpan.FromDays(1));
+
+            options.RegisterScopes(
+                OpenIddictConstants.Scopes.OpenId,
+                OpenIddictConstants.Scopes.OfflineAccess
+            );
+
             options
                 .AddDevelopmentEncryptionCertificate()
                 .AddDevelopmentSigningCertificate();
