@@ -49,7 +49,10 @@ public static class ServiceExtensions
 
     public static void ConfigureIdentity(this IServiceCollection services)
     {
-        services.AddIdentity<User, Role>()
+        services.AddIdentity<User, Role>(options =>
+        {
+            options.User.AllowedUserNameCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+/ ";
+        })
                 .AddEntityFrameworkStores<DatabaseContext>()
                 .AddUserManager<UserManager<User>>()
                 .AddRoleManager<RoleManager<Role>>();
