@@ -24,15 +24,13 @@ public class OpenIdAppClientDataSeed
         var appClientConf = configuration.GetSection("ApplicationClient");
 
         var clientId = appClientConf.GetSection("ClientId").Value;
-        var clientSecret = appClientConf.GetSection("ClientSecret").Value;
         var displayName = appClientConf.GetSection("DisplayName").Value;
         var redirectUri = appClientConf.GetSection("RedirectUri").Value;
 
         OpenIddictApplicationDescriptor appDescriptor = new()
         {
             ClientId = clientId,
-            ClientSecret = clientSecret,
-            ClientType = OpenIddictConstants.ClientTypes.Confidential,
+            ClientType = OpenIddictConstants.ClientTypes.Public,
             DisplayName = displayName,
             RedirectUris = { new Uri(redirectUri) },
             Permissions =
