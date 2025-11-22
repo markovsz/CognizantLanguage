@@ -2,6 +2,8 @@ using Application.Abstractions;
 using AuthApi.Extensions;
 using Domain.Entities;
 using Domain.Enums;
+using Infrastructure.Extensions;
+using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -61,6 +63,10 @@ public class AuthController : ControllerBase
             .AddClaim(new Claim(Claims.Subject, identifier)
             .SetDestinations(Destinations.AccessToken));
 
+        identity.SetScopes(principal.GetScopes());
+
+        identity.AddClaim(new Claim(Claims.Subject, result.Principal.GetClaim(Claims.Subject)));
+        identity.AddClaim(new Claim("identity_provider", result.Principal.GetClaim("identity_provider")));
         return SignIn(new ClaimsPrincipal(identity), properties: null, OpenIddictServerAspNetCoreDefaults.AuthenticationScheme);
 
     }
@@ -83,6 +89,7 @@ public class AuthController : ControllerBase
 
         identity.AddClaim(new Claim(Claims.Subject, result.Principal.GetClaim(ClaimTypes.NameIdentifier)));
         identity.AddClaim(new Claim(Claims.Name, result.Principal.GetClaim(ClaimTypes.NameIdentifier)));
+        identity.AddClaim(new Claim("identity_provider", Providers.Google));
 
         foreach (var claim in identity.Claims)
         {
@@ -121,15 +128,29 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Token()
     {
         var authResult = await HttpContext.AuthenticateAsync(OpenIddictServerAspNetCoreDefaults.AuthenticationScheme);
+        var request = HttpContext.GetOpenIddictServerRequest();
 
-        var identifier = authResult.Principal.FindFirst("sub")!.Value;
+        var identifier = authResult.Principal.FindFirst(Claims.Subject)?.Value;
+        var provider = authResult.Principal.FindFirst("identity_provider")?.Value;
+        User user = null;
+        if (request.IsRefreshTokenGrantType())
+        {
+            user = await _userManager.FindByIdAsync(identifier);
+        }
+        else if (request.IsAuthorizationCodeGrantType())
+        {
+            if (provider is null)
+                throw new InvalidOperationException("provider is invalid");
+            user = await _userManager.FindByExternalUserIdAsync(provider, identifier);
+        }
 
-        var user = await _userManager.FindByNameAsync(identifier);
         if (user is null)
         {
 
             user = new User
             {
+                ExternalIdentityProvider = provider,
+                ExternalUserId = identifier,
                 UserName = identifier,
                 CreatedAt = DateTime.UtcNow
             };

@@ -4,6 +4,8 @@ namespace Domain.Entities;
 
 public class User : IdentityUser<Guid>
 {
+    public string ExternalIdentityProvider { get; set; }
+    public string ExternalUserId { get; set; }
     public DateTime CreatedAt { get; set; }
     public Guid CreatedBy { get; set; }
     public DateTime UpdatedAt { get; set; }

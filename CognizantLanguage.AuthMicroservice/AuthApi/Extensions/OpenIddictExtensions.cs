@@ -58,6 +58,7 @@ public static class OpenIddictExtensions
                     e.SetClientId(googleCredentials.GetValue<string>("ClientId"));
                     e.SetClientSecret(googleCredentials.GetValue<string>("ClientSecret"));
                     e.SetRedirectUri(googleCredentials.GetValue<string>("RedirectUri"));
+                    e.AddScopes("profile", "openid");
                 });
         });
         return builder;
