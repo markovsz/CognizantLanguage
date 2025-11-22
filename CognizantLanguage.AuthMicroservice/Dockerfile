@@ -4,9 +4,6 @@ EXPOSE 80
 EXPOSE 443
 
 FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
-COPY ["./certs/localhost.pfx", "/https/localhost.pfx"]
-COPY ["./certs/localhost.crt", "/usr/local/share/ca-certificates/localhost.crt"]
-RUN update-ca-certificates
 WORKDIR /src
 COPY ["AuthApi/AuthApi.csproj", "AuthApi/"]
 COPY ["Domain/Domain.csproj", "Domain/"]
@@ -28,6 +25,10 @@ COPY ./healthcheck.sh .
 RUN chmod +x ./healthcheck.sh
 
 RUN apt update && apt install -y curl
+
+COPY ["./certs/localhost.pfx", "/https/localhost.pfx"]
+COPY ["./certs/localhost.crt", "/usr/local/share/ca-certificates/localhost.crt"]
+RUN update-ca-certificates
 
 COPY ./entrypoint.sh .
 COPY --from=publish /app/publish .
