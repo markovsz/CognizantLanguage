@@ -30,6 +30,5 @@ COPY ["./certs/localhost.pfx", "/https/localhost.pfx"]
 COPY ["./certs/localhost.crt", "/usr/local/share/ca-certificates/localhost.crt"]
 RUN update-ca-certificates
 
-COPY ./entrypoint.sh .
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "AuthApi.dll"]

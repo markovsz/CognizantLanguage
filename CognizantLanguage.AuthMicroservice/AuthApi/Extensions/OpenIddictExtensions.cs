@@ -79,7 +79,7 @@ public static class OpenIddictExtensions
             options.Configure(conf =>
             {
                 conf.JsonWebKeySetEndpointUris.Add(
-                     new Uri($"{gatewayDomain}/.well-known/jwks"/*, UriKind.Absolute*/));
+                     new Uri($"{gatewayDomain}/.well-known/jwks"));
                 conf.JsonWebKeySetEndpointUris.Reverse(); //reverse default uri and mine
             });
             

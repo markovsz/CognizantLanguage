@@ -52,18 +52,12 @@ public class AuthController : ControllerBase
             return Challenge(properties, new []{ Providers.Google });
         }
 
-        var identifier = principal.FindFirst("sub")!.Value;
-
         var identity = new ClaimsIdentity(
             authenticationType: TokenValidationParameters.DefaultAuthenticationType,
             nameType: Claims.Name,
             roleType: Claims.Role);
 
-        identity
-            .AddClaim(new Claim(Claims.Subject, identifier)
-            .SetDestinations(Destinations.AccessToken));
 
-        identity.SetScopes(principal.GetScopes());
 
         identity.AddClaim(new Claim(Claims.Subject, result.Principal.GetClaim(Claims.Subject)));
         identity.AddClaim(new Claim(Claims.Name, result.Principal.GetClaim(Claims.Name)));
@@ -80,7 +74,6 @@ public class AuthController : ControllerBase
         return Ok(tokensPair);
     }
 
-    //[ValidateAntiForgeryToken]
     [HttpGet("callback/google")]
     [HttpPost("callback/google")]
     public async Task<IActionResult> Callback()
@@ -94,10 +87,6 @@ public class AuthController : ControllerBase
         identity.AddClaim(new Claim(Claims.Picture, result.Principal.GetClaim(Claims.Picture)));
         identity.AddClaim(new Claim("identity_provider", Providers.Google));
 
-        foreach (var claim in identity.Claims)
-        {
-            claim.SetDestinations(Destinations.AccessToken);
-        }
 
         var clientCredentials = _configuration.GetSection("ApplicationClient");
 
@@ -185,16 +174,8 @@ public class AuthController : ControllerBase
         // Import a few select claims from the identity stored in the local cookie.
         identity.AddClaim(new Claim(Claims.Subject, user.Id.ToString()).SetDestinations(Destinations.AccessToken, Destinations.IdentityToken));
         identity.AddClaim(new Claim(Claims.Name, user.UserName).SetDestinations(Destinations.AccessToken, Destinations.IdentityToken));
-        identity.AddClaim(new Claim(Claims.PreferredUsername, user.Id.ToString()).SetDestinations(Destinations.AccessToken));
         identity.AddClaim(new Claim(Claims.Role, Enum.GetName(UserRole.User)).SetDestinations(Destinations.AccessToken));
-
-
         identity.AddClaim(new Claim(Claims.Picture, picture).SetDestinations(Destinations.IdentityToken));
-        foreach (var claim in identity.Claims)
-        {
-            claim.SetDestinations(Destinations.AccessToken);
-        }
-
 
         // Returning a SignInResult will ask OpenIddict to issue the appropriate access/identity tokens.
         return SignIn(new ClaimsPrincipal(identity), OpenIddictServerAspNetCoreDefaults.AuthenticationScheme);
