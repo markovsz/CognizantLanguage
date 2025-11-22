@@ -66,6 +66,8 @@ public class AuthController : ControllerBase
         identity.SetScopes(principal.GetScopes());
 
         identity.AddClaim(new Claim(Claims.Subject, result.Principal.GetClaim(Claims.Subject)));
+        identity.AddClaim(new Claim(Claims.Name, result.Principal.GetClaim(Claims.Name)));
+        identity.AddClaim(new Claim(Claims.Picture, result.Principal.GetClaim(Claims.Picture)));
         identity.AddClaim(new Claim("identity_provider", result.Principal.GetClaim("identity_provider")));
         return SignIn(new ClaimsPrincipal(identity), properties: null, OpenIddictServerAspNetCoreDefaults.AuthenticationScheme);
 
@@ -88,7 +90,8 @@ public class AuthController : ControllerBase
         var identity = new ClaimsIdentity(TokenValidationParameters.DefaultAuthenticationType);
 
         identity.AddClaim(new Claim(Claims.Subject, result.Principal.GetClaim(ClaimTypes.NameIdentifier)));
-        identity.AddClaim(new Claim(Claims.Name, result.Principal.GetClaim(ClaimTypes.NameIdentifier)));
+        identity.AddClaim(new Claim(Claims.Name, result.Principal.GetClaim(ClaimTypes.Name)));
+        identity.AddClaim(new Claim(Claims.Picture, result.Principal.GetClaim(Claims.Picture)));
         identity.AddClaim(new Claim("identity_provider", Providers.Google));
 
         foreach (var claim in identity.Claims)
@@ -131,7 +134,10 @@ public class AuthController : ControllerBase
         var request = HttpContext.GetOpenIddictServerRequest();
 
         var identifier = authResult.Principal.FindFirst(Claims.Subject)?.Value;
+        var userName = authResult.Principal.FindFirst(Claims.Name)?.Value;
+        var picture = authResult.Principal.FindFirst(Claims.Picture)?.Value;
         var provider = authResult.Principal.FindFirst("identity_provider")?.Value;
+
         User user = null;
         if (request.IsRefreshTokenGrantType())
         {
@@ -151,7 +157,8 @@ public class AuthController : ControllerBase
             {
                 ExternalIdentityProvider = provider,
                 ExternalUserId = identifier,
-                UserName = identifier,
+                UserName = userName,
+                Picture = picture,
                 CreatedAt = DateTime.UtcNow
             };
 
@@ -176,12 +183,13 @@ public class AuthController : ControllerBase
         identity.SetScopes(new[] { "openid", "offline_access" });
 
         // Import a few select claims from the identity stored in the local cookie.
-        identity.AddClaim(new Claim(Claims.Subject, user.Id.ToString()).SetDestinations(Destinations.AccessToken));
-        identity.AddClaim(new Claim(Claims.Name, user.Id.ToString()).SetDestinations(Destinations.AccessToken));
+        identity.AddClaim(new Claim(Claims.Subject, user.Id.ToString()).SetDestinations(Destinations.AccessToken, Destinations.IdentityToken));
+        identity.AddClaim(new Claim(Claims.Name, user.UserName).SetDestinations(Destinations.AccessToken, Destinations.IdentityToken));
         identity.AddClaim(new Claim(Claims.PreferredUsername, user.Id.ToString()).SetDestinations(Destinations.AccessToken));
         identity.AddClaim(new Claim(Claims.Role, Enum.GetName(UserRole.User)).SetDestinations(Destinations.AccessToken));
 
 
+        identity.AddClaim(new Claim(Claims.Picture, picture).SetDestinations(Destinations.IdentityToken));
         foreach (var claim in identity.Claims)
         {
             claim.SetDestinations(Destinations.AccessToken);
