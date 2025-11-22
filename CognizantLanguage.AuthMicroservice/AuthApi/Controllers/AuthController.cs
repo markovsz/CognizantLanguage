@@ -82,7 +82,7 @@ public class AuthController : ControllerBase
 
         var identity = new ClaimsIdentity(TokenValidationParameters.DefaultAuthenticationType);
 
-        identity.AddClaim(new Claim(Claims.Subject, result.Principal.GetClaim(ClaimTypes.NameIdentifier)));
+        identity.AddClaim(new Claim(Claims.Subject, result.Principal.GetClaim(Claims.Subject)));
         identity.AddClaim(new Claim(Claims.Name, result.Principal.GetClaim(ClaimTypes.Name)));
         identity.AddClaim(new Claim(Claims.Picture, result.Principal.GetClaim(Claims.Picture)));
         identity.AddClaim(new Claim("identity_provider", Providers.Google));
