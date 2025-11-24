@@ -8,7 +8,13 @@ services:
       context: ${PHRASES_PATH}
       dockerfile: Dockerfile
     depends_on:
-      - phrases_sqlserver
+      phrases_sqlserver:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     networks:
       - phrases-api-net
 
