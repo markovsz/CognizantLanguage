@@ -24,21 +24,21 @@ public class TranslatedPhrasesService : ITranslatedPhrasesService
 		ITranslationApiManager translationManager,
 		ITranslationSourceRepository translationSourceRepository,
         ILanguagesRepository languagesRepository,
-		IMapper mapper)
+        IMapper mapper)
 	{
         _phrasesService = phrasesService;
 		_translatedPhrasesRepository = translatedPhrasesRepository;
 		_translationManager = translationManager;
 		_translationSourceRepository = translationSourceRepository;
 		_languagesRepository = languagesRepository;
-		_mapper = mapper;
+        _mapper = mapper;
 	}
 
 	public async Task<Guid> CreateAsync(TranslatedPhraseIncomingDto incomingDto)
 	{
 		Domain.Enums.TranslationSource translationSourceEnum;
 		if (!Enum.TryParse(incomingDto.TranslationSource, out translationSourceEnum))
-			throw new BadRequestException();
+			throw new InvalidOperationException("invalid translation source");
 
 		var mappedTranslatedPhrase = _mapper.Map<TranslatedPhrase>(incomingDto);
 

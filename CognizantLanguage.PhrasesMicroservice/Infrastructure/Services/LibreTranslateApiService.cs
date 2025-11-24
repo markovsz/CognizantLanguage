@@ -48,7 +48,7 @@ public class LibreTranslateApiService : ILibreTranslateApiService
 
         var responseMessage = await httpClient.SendAsync(requestMessage);
         if (!responseMessage.IsSuccessStatusCode)
-            throw new BadRequestException(responseMessage.ReasonPhrase ?? "");
+            throw new InvalidOperationException(responseMessage.ReasonPhrase ?? "");
 
         var response = await responseMessage.Content.ReadAsStringAsync();
 
@@ -84,7 +84,7 @@ public class LibreTranslateApiService : ILibreTranslateApiService
 
         var responseMessage = await httpClient.SendAsync(requestMessage);
         if (!responseMessage.IsSuccessStatusCode)
-            throw new BadRequestException(responseMessage.ReasonPhrase ?? "");
+            throw new InvalidOperationException(responseMessage.ReasonPhrase ?? "");
 
         var response = await responseMessage.Content.ReadAsStringAsync();
 

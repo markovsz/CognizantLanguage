@@ -2,7 +2,6 @@
 using Application.DTOs.Incoming;
 using Application.DTOs.Outgoing;
 using Domain.Enums;
-using Domain.Exceptions;
 
 namespace Application.Services;
 
@@ -23,7 +22,7 @@ public class TranslationApiManager : ITranslationApiManager
     {
         TranslationSource translationSource;
         if (!Enum.TryParse(incomingDto.TranslationSource, true, out translationSource))
-            throw new BadRequestException();
+            throw new InvalidOperationException("trnaslation source is invalid"); //TODO: any comments
 
         TextTranslationOutgoingDto outgoingDto = null;
         switch (translationSource)
@@ -43,7 +42,7 @@ public class TranslationApiManager : ITranslationApiManager
     {
         TranslationSource translationSource;
         if (!Enum.TryParse(incomingDto.TranslationSource, true, out translationSource))
-            throw new BadRequestException();
+            throw new InvalidOperationException("translation source is invalid"); //TODO: any comments
 
         LanguageOutgoingDto outgoingDto = null;
         switch (translationSource)

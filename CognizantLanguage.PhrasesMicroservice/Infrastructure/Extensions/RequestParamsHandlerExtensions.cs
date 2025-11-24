@@ -1,6 +1,5 @@
 ﻿using Domain.Entities;
 using Domain.Enums;
-using Domain.Exceptions;
 using Domain.RequestParameters;
 
 namespace Infrastructure.Extensions;
@@ -13,7 +12,7 @@ public static class RequestParamsHandlerExtensions
         {
             MemorizedPhraseState state;
             if (!Enum.TryParse(parameters.State, true, out state))
-                throw new BadRequestException("state is invalid");
+                throw new InvalidOperationException("state is invalid");
             var ex = DomainExtensions.ComparePhraseStateExpLambda(state);
             entities = entities.Where(ex);
         }
@@ -23,7 +22,7 @@ public static class RequestParamsHandlerExtensions
 
         if (parameters.TargetLanguage is not null)
             entities = entities.Where(e => e.TranslatedPhrase.TargetLanguage.ShortName == parameters.TargetLanguage);
-        
+
         if (parameters.UserId is not null)
             entities = entities.Where(e => e.UserId == parameters.UserId);
         
@@ -59,7 +58,7 @@ public static class RequestParamsHandlerExtensions
     {
         if (parameters.Page is null || parameters.Page < 1 || 
             parameters.Size is null || parameters.Size < 1)
-            throw new BadRequestException("pagination parameters are invalid");
+            throw new InvalidOperationException("pagination parameters are invalid");
 
         entities = entities.Skip((parameters.Page.Value - 1) * parameters.Size.Value);
         entities = entities.Take(parameters.Size.Value);

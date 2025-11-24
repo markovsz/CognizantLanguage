@@ -32,7 +32,7 @@ public class MemorizedPhrasesService : IMemorizedPhrasesService
     {
         if (incomingDto.TranslatedPhrase is null ||
             incomingDto.TranslatedContextPhrase is null)
-            throw new BadRequestException();
+            throw new InvalidOperationException();
 
         TranslatedPhrase translatedPhrase;
 
