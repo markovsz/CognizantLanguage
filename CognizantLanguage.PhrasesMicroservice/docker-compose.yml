@@ -8,7 +8,7 @@ services:
       context: ${PHRASES_PATH}
       dockerfile: Dockerfile
     depends_on:
-      phrases_sqlserver:
+      shared_sqlserver:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "/app/healthcheck.sh"]
@@ -18,17 +18,6 @@ services:
     networks:
       - phrases-api-net
 
-  phrases_sqlserver:
-    container_name: phrases_sqlserver
-    build:
-      context: ${PHRASES_PATH}
-      dockerfile: db.Dockerfile
-    ports:
-      - "1402:1433"
-    volumes:
-      - phrases-dbdata:/var/opt/mssql
-    networks:
-      - phrases-api-net
 
 volumes:
   phrases-dbdata:
