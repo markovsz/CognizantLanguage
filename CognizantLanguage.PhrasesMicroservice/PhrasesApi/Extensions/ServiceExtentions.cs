@@ -84,7 +84,7 @@ public static class ServiceExtentions
             {
                 ValidateIssuer = true,
                 ValidateAudience = false,
-                ValidateLifetime = false,
+                ValidateLifetime = true,
                 ValidateIssuerSigningKey = true,
                 ValidIssuer = oauthConfig["Issuer"]
             };
