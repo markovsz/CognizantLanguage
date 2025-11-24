@@ -12,6 +12,11 @@ services:
     depends_on:
       - resources_db_initer
       - resources_sqlserver
+    healthcheck:
+      test: ["CMD", "/app/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     networks:
       - resources-net
 
