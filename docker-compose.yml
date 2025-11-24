@@ -16,10 +16,14 @@ services:
     networks:
       - gateway-net
     depends_on:
-      - phrases_api
-      - resources_api
-      - auth_api
-      - frontend
+      phrases_api:
+        condition: service_healthy
+      resources_api:
+        condition: service_healthy
+      auth_api:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
  
 volumes:
   nginx-conf:
