@@ -14,6 +14,12 @@ public class TranslatedPhrasesRepository : BaseRepository<TranslatedPhrase>, ITr
 	{
 	}
 
+    public async Task<TranslatedPhrase> GetByContentAsync(string content, bool trackChanges)
+    {
+        return await GetByCondition(e => e.Phrase.Text.ToLower().Equals(content.ToLower()), trackChanges)
+            .FirstOrDefaultAsync();
+    }
+
     public async Task<PaginatedListModel<TranslatedPhrase>> GetAsync(TranslatedPhraseParams parameters)
     {
         var query = GetByCondition(e => true, false)

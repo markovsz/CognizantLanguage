@@ -13,15 +13,18 @@ public class MemorizedPhrasesService : IMemorizedPhrasesService
 {
     private readonly IMemorizedPhrasesRepository _memorizedPhrasesRepository;
     private readonly ITranslatedPhrasesService _translatedPhrasesService;
+    private readonly ITranslatedPhrasesRepository _translatedPhrasesRepository;
     private readonly IMapper _mapper;
 
     public MemorizedPhrasesService(
         IMemorizedPhrasesRepository memorizedPhrasesRepository,
         ITranslatedPhrasesService translatedPhrasesService,
+        ITranslatedPhrasesRepository translatedPhrasesRepository,
         IMapper mapper)
     {
         _memorizedPhrasesRepository = memorizedPhrasesRepository;
         _translatedPhrasesService = translatedPhrasesService;
+        _translatedPhrasesRepository = translatedPhrasesRepository;
         _mapper = mapper;
     }
 
@@ -30,6 +33,27 @@ public class MemorizedPhrasesService : IMemorizedPhrasesService
         if (incomingDto.TranslatedPhrase is null ||
             incomingDto.TranslatedContextPhrase is null)
             throw new BadRequestException();
+
+        TranslatedPhrase translatedPhrase;
+
+        if (incomingDto.TranslatedPhraseId is not null)
+        {
+            translatedPhrase = await _translatedPhrasesRepository.GetByIdAsync(incomingDto.TranslatedPhraseId.Value, false);
+            if (translatedPhrase is null)
+                throw new InvalidOperationException("haven't found any valid related translated phrase");
+        }
+        else
+        {
+            translatedPhrase = await _translatedPhrasesRepository.GetByContentAsync(incomingDto.TranslatedPhrase.Phrase.Text, false);
+        }
+
+        if (translatedPhrase is not null)
+        {
+            var existingMemPhrase = await _memorizedPhrasesRepository.GetByUserAndTranslatedIdAsync(translatedPhrase.Id, userId, false);
+
+            if (existingMemPhrase is not null)
+                throw new InvalidOperationException("cannot create a duplicate of existing memorized phrase");
+        }
 
         var mappedMemPhrase = _mapper.Map<MemorizedPhrase>(incomingDto);
 

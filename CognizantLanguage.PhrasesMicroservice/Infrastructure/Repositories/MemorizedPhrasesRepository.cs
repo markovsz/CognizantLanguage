@@ -14,6 +14,14 @@ public class MemorizedPhrasesRepository : BaseRepository<MemorizedPhrase>, IMemo
 	{
 	}
 
+	public async Task<MemorizedPhrase> GetByUserAndTranslatedIdAsync(Guid translatedPhraseId, Guid userId, bool trackChanges)
+	{
+		return await GetByCondition(e => 
+			e.UserId == userId &&
+			e.TranslatedContextPhraseId == translatedPhraseId, trackChanges)?
+			.FirstOrDefaultAsync();
+	}
+
 	public async Task<PaginatedListModel<MemorizedPhrase>> GetAsync(MemorizedPhraseParams parameters)
 	{
 
