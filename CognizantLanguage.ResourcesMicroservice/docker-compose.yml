@@ -10,8 +10,10 @@ services:
     volumes:
       - ${RESOURCES_PATH}/certs:/app/certs
     depends_on:
-      - resources_db_initer
-      - shared_sqlserver
+      resources_db_initer:
+        condition: service_completed_successfully
+      shared_sqlserver:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "/app/healthcheck.sh"]
       interval: 10s
@@ -26,7 +28,8 @@ services:
       context: ${RESOURCES_PATH}
       dockerfile: db-initer.Dockerfile
     depends_on:
-      - shared_sqlserver
+      shared_sqlserver:
+        condition: service_healthy
     volumes:
       - ${RESOURCES_PATH}/Infrastructure/DbConfig/:/var/opt/mssql/
     networks:
