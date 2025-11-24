@@ -13,7 +13,7 @@ services:
       - ASPNETCORE_Kestrel__Certificates__Default__Path=certs/localhost.pfx
       - ASPNETCORE_Kestrel__Certificates__Default__Password=**secret**
     depends_on:
-      auth_sqlserver:
+      shared_sqlserver:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "./healthcheck.sh"]
@@ -25,22 +25,6 @@ services:
     networks:
       - auth-api-net
 
-  auth_sqlserver:
-    container_name: auth_sqlserver
-    build:
-      context: ${AUTH_PATH}
-      dockerfile: db.Dockerfile
-    ports:
-      - "1403:1433"
-    healthcheck:
-      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-C", "-U", "sa", "-P", "myPassword1!", "-Q", "SELECT name FROM sys.databases"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    volumes:
-      - auth-dbdata:/var/opt/mssql
-    networks:
-      - auth-api-net
 
 volumes:
   auth-dbdata:
