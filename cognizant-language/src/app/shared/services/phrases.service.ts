@@ -17,7 +17,7 @@ export class PhrasesService {
   ) { }
 
   createMemorizedPhrase(phrase: CreateMemorizedPhrase): Observable<string>{
-    return this.httpClient.post<string>(`${this.appConfig.apiDomain2Url}/phrases/memorized`, phrase, {
+    return this.httpClient.post<string>(`${this.appConfig.apiDomainUrl}/phrases/memorized`, phrase, {
       headers: {
         "Content-Type": "application/json",
       }
@@ -25,7 +25,7 @@ export class PhrasesService {
   }
 
   setNewPhraseStage(id: string): Observable<any>{
-    return this.httpClient.post(`${this.appConfig.apiDomain2Url}/phrases/memorized/${id}/stage/`, {});
+    return this.httpClient.post(`${this.appConfig.apiDomainUrl}/phrases/memorized/${id}/stage/`, {});
   }
 
   getMemorizedPhrases(params: MemorizedPhraseParams): Observable<MemorizedPhrasesList>;
@@ -39,11 +39,11 @@ export class PhrasesService {
         if(param[1] != null)
           httpParams = httpParams.append(param[0], param[1])
       }
-      return this.httpClient.get<MemorizedPhrasesList>(`${this.appConfig.apiDomain2Url}/phrases/memorized`, {
+      return this.httpClient.get<MemorizedPhrasesList>(`${this.appConfig.apiDomainUrl}/phrases/memorized`, {
         params: httpParams
       });
     }else{
-      return this.httpClient.get<MemorizedPhrasesList>(`${this.appConfig.apiDomain2Url}/phrases/memorized?` + params);
+      return this.httpClient.get<MemorizedPhrasesList>(`${this.appConfig.apiDomainUrl}/phrases/memorized?` + params);
     }
   }
 }

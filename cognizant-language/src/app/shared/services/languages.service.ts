@@ -16,7 +16,7 @@ export class LanguagesService {
   ) { }
 
   getLanguageByShortName(shortName: string): Observable<Language>{
-    return this.httpClient.get<Language>(`${this.appConfig.apiDomain2Url}/languages?shortName=${shortName}`, {
+    return this.httpClient.get<Language>(`${this.appConfig.apiDomainUrl}/languages?shortName=${shortName}`, {
       headers: {
         "Accept": "application/json",
       }
@@ -24,7 +24,7 @@ export class LanguagesService {
   }
 
   getSupportedLanguages(): Observable<Language[]>{
-    return this.httpClient.get<Language[]>(`${this.appConfig.apiDomain2Url}/languages`, {
+    return this.httpClient.get<Language[]>(`${this.appConfig.apiDomainUrl}/languages`, {
       headers: {
         "Accept": "application/json",
       }
@@ -32,7 +32,7 @@ export class LanguagesService {
   }
 
   detectLanguage(content: DetectLanguage): Observable<Language>{
-    return this.httpClient.post<Language>(`${this.appConfig.apiDomain2Url}/languages/detect`, content, {
+    return this.httpClient.post<Language>(`${this.appConfig.apiDomainUrl}/languages/detect`, content, {
       headers: {
         "Accept": "application/json",
       },

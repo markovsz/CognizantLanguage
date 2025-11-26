@@ -17,7 +17,7 @@ export class TranslationService {
 
   public translate(text: string, sourceLanguage: string, targetLanguage: string, translationSource: string): Observable<TranslationResponse>{
     console.log(sourceLanguage);
-    return this.httpClient.post<TranslationResponse>(`${this.appConfig.apiDomain2Url}/translation`, 
+    return this.httpClient.post<TranslationResponse>(`${this.appConfig.apiDomainUrl}/translation`, 
     {
       Text: text,
       SourceLanguage: sourceLanguage,
@@ -32,6 +32,6 @@ export class TranslationService {
   }
 
   public getTranslationSources(): Observable<TranslationSource[]>{
-    return this.httpClient.get<TranslationSource[]>(`${this.appConfig.apiDomain2Url}/translation/sources`);
+    return this.httpClient.get<TranslationSource[]>(`${this.appConfig.apiDomainUrl}/translation/sources`);
   }
 }
