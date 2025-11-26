@@ -24,6 +24,10 @@ export class PhrasesService {
     });
   }
 
+  setNewPhraseStage(id: string): Observable<any>{
+    return this.httpClient.post(`${this.appConfig.apiDomain2Url}/phrases/memorized/${id}/stage/`, {});
+  }
+
   getMemorizedPhrases(params: MemorizedPhraseParams): Observable<MemorizedPhrasesList>;
   getMemorizedPhrases(params: string): Observable<MemorizedPhrasesList>;
   getMemorizedPhrases(params: MemorizedPhraseParams | string): Observable<MemorizedPhrasesList>{

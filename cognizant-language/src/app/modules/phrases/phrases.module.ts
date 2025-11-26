@@ -13,6 +13,9 @@ import { PaginatorModule } from "primeng/paginator";
 import { MemorizedPhrasesListComponent } from './components/memorized-phrases-list/memorized-phrases-list.component';
 import { ViewMemorizedPhrasesListComponent } from './components/view-memorized-phrases-list/view-memorized-phrases-list.component';
 import { ViewMemorizedPhraseDialogComponent } from './components/view-memorized-phrase-dialog/view-memorized-phrase-dialog.component';
+import { MemorizedPhrasesPreviewCardComponent } from './components/memorized-phrases-preview-card/memorized-phrases-preview-card.component';
+import { PhrasesMemorizerDialogComponent } from './components/phrases-memorizer-dialog/phrases-memorizer-dialog.component';
+import { ViewMemorizedPhrasesDialogComponent } from './components/view-memorized-phrases-dialog/view-memorized-phrases-dialog.component';
 
 
 @NgModule({
@@ -20,6 +23,9 @@ import { ViewMemorizedPhraseDialogComponent } from './components/view-memorized-
     MemorizedPhrasesListComponent,
     ViewMemorizedPhrasesListComponent,
     ViewMemorizedPhraseDialogComponent,
+    MemorizedPhrasesPreviewCardComponent,
+    PhrasesMemorizerDialogComponent,
+    ViewMemorizedPhrasesDialogComponent
   ],
   imports: [
     CommonModule,
@@ -32,6 +38,8 @@ import { ViewMemorizedPhraseDialogComponent } from './components/view-memorized-
     CardModule,
     PaginatorModule
 ],
-  exports: []
+  exports: [
+    MemorizedPhrasesPreviewCardComponent
+  ]
 })
 export class PhrasesModule { }
