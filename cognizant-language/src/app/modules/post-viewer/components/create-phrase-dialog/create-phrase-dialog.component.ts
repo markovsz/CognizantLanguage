@@ -123,7 +123,7 @@ export class CreatePhraseDialogComponent implements OnInit{
         targetLanguageShort: languageFormField as string,
         translationSource: translationSourceFormField as string
       },
-      translatedContentPhraseId: this.dialogData.translatedPhrase?.id as string,
+      translatedContextPhraseId: this.dialogData.translatedPhrase?.id as string,
       translatedContextPhrase: {
         phrase: {
           text: phraseFormField
