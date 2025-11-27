@@ -5,6 +5,10 @@ import { ContentItem } from "../models/post-viewer/content-item";
 import { ContentItemParams } from "../models/post-viewer/content-item-params";
 import { APP_CONFIG } from "../injection-tokens";
 import { AppConfig } from "../models/app-config";
+import { Post } from "../models/posts/post";
+import { PostParams } from "../models/posts/post-params";
+import { Params } from "@angular/router";
+import { PaginatedList } from "../models/paginated-list";
 
 @Injectable({
   providedIn: 'root'
@@ -25,5 +29,32 @@ export class PostsService {
     return this.httpClient.get<ContentItem[]>(`${this.appConfig.apiDomainUrl}/posts/external/content/items`, {
       params: httpParams
     })
+  }
+
+  getPosts(params: string): Observable<PaginatedList<Post>>;
+  getPosts(params: Params): Observable<PaginatedList<Post>>;
+  getPosts(params: PostParams): Observable<PaginatedList<Post>>;
+  getPosts(params: PostParams | Params | string): Observable<PaginatedList<Post>>{
+    let httpParams = new HttpParams();
+
+    if(typeof params == 'object'){
+      let pairs = Object.entries(params);
+      for(const param of pairs){
+        console.log('params-: ', param[0], param[1]);
+        if(param[1] != null)
+          httpParams = httpParams.append(param[0], param[1])
+      }
+      return this.httpClient.get<PaginatedList<Post>>(`${this.appConfig.apiDomainUrl}/posts/search`, {
+        params: httpParams
+      })
+    }
+    else if(typeof params == 'string'){
+      return this.httpClient.get<PaginatedList<Post>>(`${this.appConfig.apiDomainUrl}/posts/search?${params}`)
+    }
+    else{
+      return this.httpClient.get<PaginatedList<Post>>(`${this.appConfig.apiDomainUrl}/posts/search`, {
+        params: httpParams
+      })
+    }
   }
 }

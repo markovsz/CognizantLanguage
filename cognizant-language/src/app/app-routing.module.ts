@@ -1,9 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { PostsModule } from './modules/posts/posts.module';
 import { PhrasesModule } from './modules/phrases/phrases.module';
 import { HomeModule } from './modules/home/home.module';
 
 const routes: Routes = [
+  {path: 'posts', loadChildren: () => PostsModule},
   {path: 'phrases', loadChildren: () => PhrasesModule},
   {path: 'home', loadChildren: () => HomeModule},
 ];
