@@ -1,0 +1,13 @@
+<p-menubar [model]="items">
+    <ng-template #start>
+    </ng-template>
+    
+    <ng-template #item let-item let-root="root">
+        <a pRipple class="flex items-center p-menubar-item-link">
+            <span>{{ item.label }}</span>
+        </a>
+    </ng-template>
+
+    <ng-template pTemplate="end">
+    </ng-template>
+</p-menubar>

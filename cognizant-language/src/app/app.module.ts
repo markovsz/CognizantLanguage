@@ -7,6 +7,7 @@ import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { PostViewerModule } from "./modules/post-viewer/post-viewer.module";
 import { HttpClientModule } from '@angular/common/http';
+import { MiscModule } from './modules/misc/misc.module';
 
 @NgModule({
   declarations: [
@@ -17,7 +18,8 @@ import { HttpClientModule } from '@angular/common/http';
     AppRoutingModule,
     BrowserAnimationsModule,
     PostViewerModule,
-    HttpClientModule
+    HttpClientModule,
+    MiscModule,
 ],
   providers: [
     { provide: APP_CONFIG, useValue: app_config_object }
