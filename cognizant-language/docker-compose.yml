@@ -7,6 +7,11 @@ services:
     build:
       context: ${FRONTEND_PATH}
       dockerfile: Dockerfile
+    healthcheck:
+      test: ["CMD", "/bin/sh", "/app/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 50
     networks:
       - frontend-net
 

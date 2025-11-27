@@ -5,13 +5,15 @@ import { FooterComponent } from './components/footer/footer.component';
 import { MenubarModule } from 'primeng/menubar';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
+import { HealthReportComponent } from './components/health-report/health-report.component';
 
 
 
 @NgModule({
   declarations: [
     HeaderComponent,
-    FooterComponent
+    FooterComponent,
+    HealthReportComponent
   ],
   imports: [
     CommonModule,
