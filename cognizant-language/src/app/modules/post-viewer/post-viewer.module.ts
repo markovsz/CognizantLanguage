@@ -10,6 +10,8 @@ import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { DialogService, DynamicDialogModule } from 'primeng/dynamicdialog';
 import { DropdownModule } from 'primeng/dropdown';
+import { TableModule } from 'primeng/table';
+import { ToastModule } from 'primeng/toast';
 
 import { PostViewerRoutingModule } from './post-viewer-routing.module';
 import { PostContentPanelComponent } from './components/post-content-panel/post-content-panel.component';
@@ -44,8 +46,12 @@ import { InputTextModule } from 'primeng/inputtext';
     MatFormFieldModule,
     DialogModule,
     ButtonModule,
+    DynamicDialogModule,
     DropdownModule,
+    TableModule,
+    ToastModule,
     PanelModule,
+    DividerModule,
     InputTextModule
   ],
   exports: [
