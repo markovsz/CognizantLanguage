@@ -1,0 +1,16 @@
+version: '3.4'
+
+name: cognizant_language
+services:
+  frontend:
+    container_name: frontend
+    build:
+      context: ${FRONTEND_PATH}
+      dockerfile: Dockerfile
+    networks:
+      - frontend-net
+
+networks:
+  frontend-net:
+    name: app-net
+    external: true
