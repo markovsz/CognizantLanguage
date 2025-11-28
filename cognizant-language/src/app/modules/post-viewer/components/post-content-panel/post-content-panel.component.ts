@@ -16,6 +16,7 @@ import { PhrasesChoicelistDialogData } from 'src/app/shared/models/post-viewer/p
 import { Language } from 'src/app/shared/models/phrases/language';
 import { TranslationSource } from 'src/app/shared/models/phrases/translation-source';
 import { LocalStorageService } from 'src/app/shared/services/local-storage.service';
+import { CreatePost } from 'src/app/shared/models/posts/create-post';
 import { TranslatedPhrasesList } from 'src/app/shared/models/phrases/translated-phrases-list';
 import { PostSourceType } from 'src/app/shared/enums/post-source-type';
 
