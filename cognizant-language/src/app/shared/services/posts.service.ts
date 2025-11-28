@@ -1,8 +1,7 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { Inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
-import { ContentItem } from "../models/post-viewer/content-item";
-import { ContentItemParams } from "../models/post-viewer/content-item-params";
+import { ContentItems } from "../models/post-viewer/content-items";
 import { APP_CONFIG } from "../injection-tokens";
 import { AppConfig } from "../models/app-config";
 import { Post } from "../models/posts/post";
@@ -19,14 +18,12 @@ export class PostsService {
     @Inject(APP_CONFIG) public appConfig: AppConfig
   ) { }
 
-  getContentItems(params: ContentItemParams): Observable<ContentItem[]>{
+  getContentItemsByUrl(url: string): Observable<ContentItems>{
     let httpParams = new HttpParams();
 
-    let pairs = Object.entries(params);
-    for(const param of pairs){
-      httpParams = httpParams.append(param[0], param[1])
-    }
-    return this.httpClient.get<ContentItem[]>(`${this.appConfig.apiDomainUrl}/posts/external/content/items`, {
+    httpParams = httpParams.append('url', url);
+
+    return this.httpClient.get<ContentItems>(`${this.appConfig.apiDomainUrl}/posts/external/content/items`, {
       params: httpParams
     })
   }
