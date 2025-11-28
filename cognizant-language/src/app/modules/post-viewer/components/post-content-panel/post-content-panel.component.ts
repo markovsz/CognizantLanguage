@@ -75,6 +75,7 @@ export class PostContentPanelComponent implements AfterViewInit{
   private contentPanelResizeObserver: ResizeObserver;
 
   constructor(
+    private renderer: Renderer2,
     private postsService: PostsService,
     private phrasesService: PhrasesService,
     private languagesService: LanguagesService,
