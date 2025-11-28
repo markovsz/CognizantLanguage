@@ -28,6 +28,10 @@ export class PostsService {
     })
   }
 
+  getContentItemsByPostId(postId: string): Observable<ContentItems>{
+    return this.httpClient.get<ContentItems>(`${this.appConfig.apiDomainUrl}/posts/${postId}/content/items`)
+  }
+
   getPosts(params: string): Observable<PaginatedList<Post>>;
   getPosts(params: Params): Observable<PaginatedList<Post>>;
   getPosts(params: PostParams): Observable<PaginatedList<Post>>;
