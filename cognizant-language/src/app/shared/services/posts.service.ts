@@ -7,6 +7,7 @@ import { AppConfig } from "../models/app-config";
 import { Post } from "../models/posts/post";
 import { PostParams } from "../models/posts/post-params";
 import { Params } from "@angular/router";
+import { CreatePost } from "../models/posts/create-post";
 import { PaginatedList } from "../models/paginated-list";
 
 @Injectable({
@@ -17,6 +18,14 @@ export class PostsService {
     private httpClient: HttpClient,
     @Inject(APP_CONFIG) public appConfig: AppConfig
   ) { }
+
+  createPost(post: CreatePost): Observable<string>{
+    return this.httpClient.post<string>(`${this.appConfig.apiDomainUrl}/posts`, post, {
+      headers: {
+        "Content-Type": "application/json",
+      }
+    })
+  }
 
   getContentItemsByUrl(url: string): Observable<ContentItems>{
     let httpParams = new HttpParams();
