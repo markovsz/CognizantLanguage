@@ -6,4 +6,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./overview.component.scss']
 })
 export class OverviewComponent{
+  redirectHome(): void {
+    window.location.href = '/home';
+  }
 }

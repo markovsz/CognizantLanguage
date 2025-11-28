@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
+import { AuthService } from 'src/app/shared/services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -11,7 +13,10 @@ export class HeaderComponent implements OnInit{
   
   items: MenuItem[] | undefined;
 
-  constructor(){
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ){
   }
   
   ngOnInit(): void {
@@ -33,4 +38,14 @@ export class HeaderComponent implements OnInit{
       }
     ];
   }
+
+  signOutGoogle(): void {
+    this.authService.signOutGoogle();
+    this.router.navigateByUrl('');
+  }
+
+  isSessionActive(): boolean{
+    return this.authService.hasValidAccessToken();
+  }
+
 }
