@@ -5,6 +5,7 @@ using AutoMapper;
 using Domain.Abstractions;
 using Domain.Exceptions;
 using Infrastructure.Models.GoogleTranslator;
+using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Web;
@@ -50,8 +51,10 @@ public class ComposedGoogleAndLibreTranslateApiService : IComposedGoogleAndLibre
         requestMessage.Content.Headers.ContentType = new MediaTypeHeaderValue("application/x-www-form-urlencoded");
 
         var responseMessage = await httpClient.SendAsync(requestMessage);
-        if (!responseMessage.IsSuccessStatusCode)
-            throw new InvalidOperationException(responseMessage.ReasonPhrase ?? "");
+        if (responseMessage.StatusCode == HttpStatusCode.BadRequest)
+            throw new InvalidOperationException(responseMessage.ReasonPhrase ?? "translation failed");
+        else if (responseMessage.StatusCode >= HttpStatusCode.InternalServerError)
+            throw new Exception();
 
         var response = await responseMessage.Content.ReadAsStringAsync();
 
