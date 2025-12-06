@@ -1,0 +1,4 @@
+<div class="flex flex-row posts-content">
+    <app-posts-list [params]="params"></app-posts-list>
+    <app-posts-filter (confirm)="applyParams($event)" class="m-3"></app-posts-filter>
+</div>

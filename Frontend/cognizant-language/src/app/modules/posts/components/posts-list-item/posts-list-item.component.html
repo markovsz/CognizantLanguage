@@ -1,0 +1,28 @@
+<p-card [style]="{ height: 'auto', overflow: 'hidden' }"> <!--5rem-->
+    
+    <ng-template pTemplate="header">
+        <div class="mt-3 ml-3 mr-3">
+            <div class="flex justify-content-between">
+                <div class="flex justify-content-start">
+                    <p-tag class="flex justify-content-begin" severity="danger" value="{{post.resource.name}}" />
+                </div>
+                <div class="flex justify-content-end">
+                    <p-button icon="pi pi-pencil" [rounded]="true" [outlined]="true" (onClick)="openInReader()" />
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+    <div class="content-text">
+        <div class="body-content">    
+            <p>
+                {{post.content}}
+            </p>
+        </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+        <div class="blur-panel gradient-blur"></div>
+    </ng-template>
+    
+</p-card>

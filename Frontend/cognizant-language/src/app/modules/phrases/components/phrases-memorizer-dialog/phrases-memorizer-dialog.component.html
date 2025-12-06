@@ -1,0 +1,18 @@
+<div class="flex flex-column">
+    <div class="dialog-content">
+        <div class="flex justify-content-center m-2">
+            <span>{{contextBeforePhrase}}</span>
+            <span class="phrase">{{phraseText}}</span>
+            <span>{{contextAfterPhrase}}</span>
+        </div>
+        <div class="flex justify-content-center m-2">
+            <span #contextTranslation>{{translation}}</span>
+        </div>
+    </div>
+
+    <div class="flex justify-content-center mt-3">
+        <button pButton pRipple type="button" class="p-button-text" [disabled]="curPhraseId <= 0" (click)="previous()">previous</button>
+        <button pButton pRipple type="button" class="p-button-text" [disabled]="isMemorized[curPhraseId]" (click)="memorize()">memorize</button>
+        <button pButton pRipple type="button" class="p-button-text" [disabled]="curPhraseId >= (phrases.length - 1)" (click)="next()">next</button>
+    </div>
+</div>
