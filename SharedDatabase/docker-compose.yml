@@ -1,0 +1,30 @@
+version: '3.4'
+
+name: cognizant_language
+services:
+
+  shared_sqlserver:
+    container_name: shared_sqlserver
+    build:
+      context: ${SHARED_DB_PATH}
+      dockerfile: db.Dockerfile
+    ports:
+      - "1404:1433"
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-C", "-U", "sa", "-P", "myPassword1!", "-Q", "SELECT name FROM sys.databases"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - dbdata:/var/opt/mssql
+    networks:
+      - net
+
+volumes:
+  dbdata:
+    name: sql-data
+
+networks:
+  net:
+    name: app-net
+    external: true
