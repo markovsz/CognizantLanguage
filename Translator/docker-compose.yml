@@ -1,0 +1,23 @@
+name: cognizant_language
+services:
+  translator:
+    container_name: translator
+    image: libretranslate/libretranslate
+    ports:
+      - "5000:5000"
+    environment:
+      - LT_LOAD_ONLY=en,es,ru
+      - LT_THREADS=2
+      - LT_DEBUG=true
+    healthcheck:
+      test: ["CMD-SHELL", "./venv/bin/python scripts/healthcheck.py"]
+      interval: 60s
+      timeout: 5s
+      retries: 5
+    networks:
+      - translator-net
+
+networks:
+  translator-net:
+    name: app-net
+    external: true
