@@ -1,0 +1,47 @@
+name: resources_microservice
+services:
+  resources_api:
+    container_name: resources_api
+    build:
+      context: ${RESOURCES_PATH}
+      dockerfile: Dockerfile
+    environment:
+      - ASPNETCORE_URLS=http://0.0.0.0:80
+    volumes:
+      - ${RESOURCES_PATH}/certs:/app/certs
+    depends_on:
+      resources_db_initer:
+        condition: service_completed_successfully
+      shared_sqlserver:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/app/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - resources-net
+
+  resources_db_initer:
+    container_name: resources_db_initer
+    build:
+      context: ${RESOURCES_PATH}
+      dockerfile: db-initer.Dockerfile
+    depends_on:
+      shared_sqlserver:
+        condition: service_healthy
+    volumes:
+      - ${RESOURCES_PATH}/Infrastructure/DbConfig/:/var/opt/mssql/
+    networks:
+      - resources-net
+
+
+
+volumes:
+  resources-dbdata:
+    name: resources-sql-data
+
+networks:
+  resources-net:
+    name: app-net
+    external: true
