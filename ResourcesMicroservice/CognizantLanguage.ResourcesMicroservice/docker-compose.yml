@@ -12,6 +12,8 @@ services:
     volumes:
       - ${RESOURCES_PATH}/certs:/app/certs
     depends_on:
+      auth_api:
+        condition: service_healthy
       resources_db_initer:
         condition: service_completed_successfully
       shared_sqlserver:
