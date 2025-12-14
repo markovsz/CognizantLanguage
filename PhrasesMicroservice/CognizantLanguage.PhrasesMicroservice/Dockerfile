@@ -22,6 +22,9 @@ ENV PATH="${PATH}:/root/.dotnet/tools"
 FROM base AS final
 WORKDIR /app
 
+COPY ./certs/localhost.crt /usr/local/share/ca-certificates/localhost.crt
+RUN update-ca-certificates
+
 RUN apt update && apt install -y curl
 
 COPY ./healthcheck.sh .
