@@ -20,7 +20,7 @@ public static class ServiceExtensions
 {
     public static void ConfigureDbContext(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<RepositoryContext>(opts => opts.UseSqlServer(configuration.GetConnectionString("dbConnection"),
+        services.AddDbContext<RepositoryContext>(opts => opts.UseSqlServer(configuration["ConnectionStrings:dbConnection"],
             m => m.MigrationsAssembly("Infrastructure")));
     }
 

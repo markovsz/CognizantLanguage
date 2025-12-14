@@ -6,7 +6,9 @@ services:
       context: ${RESOURCES_PATH}
       dockerfile: Dockerfile
     environment:
-      - ASPNETCORE_URLS=http://0.0.0.0:80
+      - ASPNETCORE_ENVIRONMENT=${CONF_STAGE}
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings__dbConnection=${DB_CONNECTION_STRING}
     volumes:
       - ${RESOURCES_PATH}/certs:/app/certs
     depends_on:

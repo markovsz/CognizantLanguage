@@ -8,6 +8,8 @@ services:
     build:
       context: ${SHARED_DB_PATH}
       dockerfile: db.Dockerfile
+    environment:
+      - DB_PASSWORD=${DB_PASSWORD}
     ports:
       - "1404:1433"
     healthcheck:

@@ -1,4 +1,6 @@
-FROM node:20-alpine
+ARG CONF_STAGE;
+
+FROM node:20-alpine as base
 WORKDIR /app
 EXPOSE 80
 
@@ -13,4 +15,8 @@ RUN apk add curl
 COPY ./healthcheck.sh .
 RUN chmod +x ./healthcheck.sh
 
-CMD ["/app/node_modules/.bin/ng", "serve", "--host", "0.0.0.0", "--port", "80"]
+FROM base as development
+CMD ["/app/node_modules/.bin/ng", "serve", "--host", "0.0.0.0", "--port", "80", "--configuration", "development"] 
+
+FROM base as production
+CMD ["/app/node_modules/.bin/ng", "serve", "--host", "0.0.0.0", "--port", "80", "--configuration", "production"] 

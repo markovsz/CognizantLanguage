@@ -14,9 +14,7 @@ public static class ServiceExtensions
 {
     public static void ConfigureDb(this IServiceCollection services, IConfiguration configuration)
     {
-        var connectionString = configuration
-            .GetSection("ConnectionStrings")
-            .GetValue<string>("sqlConnection");
+        var connectionString = configuration["ConnectionStrings:dbConnection"];
 
         services.AddDbContext<DatabaseContext>(opt =>
         {
