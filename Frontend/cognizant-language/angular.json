@@ -79,6 +79,11 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "allowedHosts": [
+              "cognizant-lang-12d9a032h8d4a3ep.xyz"
+            ]
+          },
           "configurations": {
             "production": {
               "browserTarget": "cognizant-language:build:production"
