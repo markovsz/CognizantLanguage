@@ -3,9 +3,11 @@ import { Injectable } from '@angular/core';
 import { AuthConfig, OAuthEvent, OAuthService } from 'angular-oauth2-oidc';
 import { Observable } from 'rxjs';
 
+import { environment } from 'src/environments/environment';
+
 
 const oauthConfig: AuthConfig = {
-  issuer: 'https://localhost/',
+  issuer: environment.apiUrl + '/',
   strictDiscoveryDocumentValidation: false,
   redirectUri: window.location.origin,
   clientId: 'cognizant_language',

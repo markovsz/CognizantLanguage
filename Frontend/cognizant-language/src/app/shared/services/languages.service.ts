@@ -1,22 +1,21 @@
-import { Inject, Injectable } from '@angular/core';
-import { APP_CONFIG } from '../injection-tokens';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { AppConfig } from '../models/app-config';
 import { Observable } from 'rxjs';
 import { Language } from '../models/phrases/language';
 import { DetectLanguage } from '../models/phrases/detect-language';
+
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class LanguagesService {
   constructor(
-    private httpClient: HttpClient,
-    @Inject(APP_CONFIG) private appConfig: AppConfig
+    private httpClient: HttpClient
   ) { }
 
   getLanguageByShortName(shortName: string): Observable<Language>{
-    return this.httpClient.get<Language>(`${this.appConfig.apiDomainUrl}/languages?shortName=${shortName}`, {
+    return this.httpClient.get<Language>(`${environment.apiUrl}/api/languages?shortName=${shortName}`, {
       headers: {
         "Accept": "application/json",
       }
@@ -24,7 +23,7 @@ export class LanguagesService {
   }
 
   getSupportedLanguages(): Observable<Language[]>{
-    return this.httpClient.get<Language[]>(`${this.appConfig.apiDomainUrl}/languages`, {
+    return this.httpClient.get<Language[]>(`${environment.apiUrl}/api/languages`, {
       headers: {
         "Accept": "application/json",
       }
@@ -32,7 +31,7 @@ export class LanguagesService {
   }
 
   detectLanguage(content: DetectLanguage): Observable<Language>{
-    return this.httpClient.post<Language>(`${this.appConfig.apiDomainUrl}/languages/detect`, content, {
+    return this.httpClient.post<Language>(`${environment.apiUrl}/api/languages/detect`, content, {
       headers: {
         "Accept": "application/json",
       },
