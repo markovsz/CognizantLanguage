@@ -8,13 +8,15 @@ COPY ./nginx.conf /etc/nginx/nginx.conf
 COPY ./certs/auth_api.crt /usr/local/share/ca-certificates/auth_api.crt
 RUN update-ca-certificates
 
-COPY ./certs/localhost.crt /etc/nginx/ssl/cert.pem
-COPY ./certs/localhost.key /etc/nginx/ssl/private/cert.key
+COPY ./certs/fullchain.pem /etc/nginx/ssl/
+COPY ./certs/privkey.pem /etc/nginx/ssl/private/ 
+
 
 RUN chmod 775 /etc/nginx/ssl
-RUN chmod 644 /etc/nginx/ssl/*.pem
+RUN chmod 644 /etc/nginx/ssl/fullchain.pem
 
+RUN chown 0:70 /etc/nginx/ssl/private
 RUN chmod 710 /etc/nginx/ssl/private
-RUN chmod 640 /etc/nginx/ssl/private/*.key
+RUN chmod 640 /etc/nginx/ssl/private/privkey.pem
 
 ENTRYPOINT ["nginx", "-g", "daemon off;"]
