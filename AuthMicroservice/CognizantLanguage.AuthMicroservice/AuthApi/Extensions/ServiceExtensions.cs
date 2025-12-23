@@ -1,6 +1,6 @@
 ﻿using Application.Abstractions;
 using Application.Services;
-﻿using Domain.Entities;
+using Domain.Entities;
 using Infrastructure.Db;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.HttpOverrides;
