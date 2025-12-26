@@ -34,7 +34,6 @@ jobs:
           dockerfile: Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/auth-mc-prod:${{ github.event.release.tag_name }}
             ghcr.io/${{ github.repository_owner }}/auth-mc-prod:latest
 
       - name: "Build and deploy phrases-mc"
@@ -44,7 +43,6 @@ jobs:
           dockerfile: Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/phrases-mc-prod:${{ github.event.release.tag_name }}
             ghcr.io/${{ github.repository_owner }}/phrases-mc-prod:latest
 
       - name: "Build and deploy resources-mc"
@@ -54,7 +52,6 @@ jobs:
           dockerfile: Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/resources-mc-prod:${{ github.event.release.tag_name }}
             ghcr.io/${{ github.repository_owner }}/resources-mc-prod:latest
 
       - name: "Build and deploy frontend"
@@ -64,7 +61,6 @@ jobs:
           dockerfile: Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/frontend-prod:${{ github.event.release.tag_name }}
             ghcr.io/${{ github.repository_owner }}/frontend-prod:latest
           target: Production
 
@@ -75,7 +71,6 @@ jobs:
           dockerfile: Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/gateway-prod:${{ github.event.release.tag_name }}
             ghcr.io/${{ github.repository_owner }}/gateway-prod:latest
 
       - name: "Build and deploy db"
@@ -85,7 +80,6 @@ jobs:
           dockerfile: Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/shared-db-prod:${{ github.event.release.tag_name }}
             ghcr.io/${{ github.repository_owner }}/shared-db-prod:latest
           build-args: |
             "DB_PASSWORD=${{ secrets.DB_PASSWORD }}"
