@@ -2,9 +2,9 @@ name: Start test and deploy
 
 on:
   push:
-    branches: [dev-test]
+    branches: [dev-test1]
   pull_request:
-    branches: [dev-test]
+    branches: [dev-test1]
 
 jobs:
   build:
