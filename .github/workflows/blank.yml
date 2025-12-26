@@ -99,6 +99,3 @@ jobs:
             cd ./CognizantLanguage2
             ./build-prod.sh
             ./run-prod.sh
-      
-
-  deploy:
