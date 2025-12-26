@@ -1,0 +1,30 @@
+<div [formGroup]="form">
+    <div class="flex align-items-center gap-3 mb-3">
+        <label for="phrase" class="font-semibold w-6rem">phrase</label>
+        <textarea class="textarea" rows="7" cols="30" pTextarea formControlName="phrase"></textarea>
+    </div>
+    <div class="flex align-items-center gap-3 mb-3">
+        <label for="translation" class="font-semibold w-6rem">translation</label>
+        <textarea class="textarea" rows="7" cols="30" pTextarea formControlName="translation"></textarea>
+    </div>
+    <div class="flex align-items-center gap-3 mb-3">
+        <label for="translationSource" class="font-semibold w-6rem">source language</label>
+        <input pInputText id="translation" class="flex-auto" formControlName="sourceLanguage" autocomplete="off" pSize="large" />
+    </div>
+    <div class="flex align-items-center gap-3 mb-3">
+        <label for="languageName" class="font-semibold w-6rem">target language</label>
+        <input pInputText id="translation" class="flex-auto" formControlName="targetLanguage" autocomplete="off" pSize="large" />
+    </div>
+    <div class="flex align-items-center gap-3 mb-5">
+        <label for="commentary" class="font-semibold w-6rem">translation source</label>
+        <input pInputText id="commentary" class="flex-auto" formControlName="translationSource" autocomplete="off" pSize="large" />
+    </div>
+    <div class="flex align-items-center gap-3 mb-3">
+        <label for="stage" class="font-semibold w-6rem">stage</label>
+        <input pInputText id="stage" class="flex-auto" formControlName="stage" autocomplete="off" pSize="large" />
+    </div>
+    <div class="flex align-items-center gap-3 mb-5">
+        <label for="daysSinceLastStage" class="font-semibold w-6rem">state</label>
+        <span>{{phrase.state}}{{ phrase.state != "Expired" ? " ( " + phrase.hoursUntilExpired + " left )" : "" }}</span>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+<div #postContentPanel class="content-panel">
+    <app-post-content-item #postContentItem [value]="word.value" [itemId]="word.position" *ngFor="let word of filteredContentItems$ | async;" 
+        (mousedown)="mousedown(word.position)"
+        (mouseup)="mouseup()"
+        [selectionObserver]="selectionObserver" 
+        [selectedItemObserver]="selectedItemObserver"
+        [isSelectableObserver]="isSelectable$">
+    </app-post-content-item>
+    <div class="invisible-overlay" (mousedown)="hideOverlay($event)" [class.disabled]="!isFrameActive">
+        <div class="items-selection-frame" #itemsSelectionFrame>
+            <div class="items-selection-rect" (mousedown)="preventMousedown($event)" #itemsSelectionRect></div>
+            <button mat-button class="items-selection-button" (mousedown)="preventMousedown($event)" (click)="confirmSelection($event)">
+                <mat-icon class="material-symbols-outlined">add</mat-icon>
+            </button>
+        </div>
+    </div>
+</div>

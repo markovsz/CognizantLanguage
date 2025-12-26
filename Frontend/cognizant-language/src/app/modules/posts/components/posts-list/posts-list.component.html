@@ -1,0 +1,9 @@
+<ng-container *ngIf="posts$ | async as data">
+    <app-posts-list-item 
+        class="m-1 p-1"
+        *ngFor="let post of data.list" 
+        [post]="post">
+    </app-posts-list-item>
+
+    <p-paginator (onPageChange)="loadPage($event)" [first]="first" [rows]="data.pageSize" [totalRecords]="data.count"/>
+</ng-container>

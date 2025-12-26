@@ -1,0 +1,23 @@
+<ng-container *ngIf="phrases$ | async as data">
+    <div *ngFor="let phrase of data.list">
+        <div class="flex flex-row phrase-card m-1">
+            <div class="pl-2 ml-0 flex flex-row content align-items-center">
+                <p class="m-2 source-text">{{phrase.translatedPhrase.phrase?.text}}</p>
+                <p class="m-2 target-text">{{phrase.translatedPhrase.translation}}</p>
+            </div>
+            <div class="flex flex-column meta align-items-center">
+                <div class="flex flex-row">
+                    <p class="m-1 source-color">{{phrase.translatedPhrase.sourceLanguage?.name}}</p>
+                    <span class="pi pi-arrow-right mt-auto mb-auto"></span>
+                    <p class="m-1 target-color">{{phrase.translatedPhrase.targetLanguage?.name}}</p>
+                </div>
+                <p class="m-1">{{phrase.stage}}</p>
+                <p class="m-1">{{phrase.state}}{{ phrase.state != "Expired" ? " ( " + phrase.hoursUntilExpired + " left )" : "" }}</p>
+            </div>
+            <div class="m-2 mt-auto mb-auto">
+                <p-button icon="pi pi-link" label="" (onClick)="onDialogOpen(phrase)"></p-button>
+            </div>
+        </div>
+    </div>
+    <p-paginator (onPageChange)="loadPage($event)" [first]="first" [rows]="data.pageSize" [totalRecords]="data.count"/>
+</ng-container>

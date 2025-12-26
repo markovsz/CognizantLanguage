@@ -1,0 +1,17 @@
+<p-toast />
+<p-panel class="m-1">
+    <div class="flex flex-column w-auto h-auto">
+        <div class="m-1">
+            <p-button class="ml-2" icon="pi pi-external-link" (onClick)="chooseSource()" [rounded]="true" [outlined]="true" />
+            <p-button class="ml-2" icon="{{isSelectable ? 'pi pi-eye' : 'pi pi-pen-to-square'}}" (onClick)="switchViewerMode()" [rounded]="true" [outlined]="true" />
+            <p-button class="ml-2" icon="pi pi-save" (onClick)="savePost()" [rounded]="true" [outlined]="true" />
+        </div>
+        <p-divider />
+        <div class="content-panel overflow-hidden m-1">
+            <div class="no-loaded-content-panel z-1" *ngIf="!isOpen">
+                <p-button class="flex justify-content-center align-items-center" (onClick)="chooseSource()">Choose source</p-button>
+            </div>
+            <app-post-content-panel class="z-2 flex-grow-1" [postParams$]="postParams$" [isSelectable$]="isSelectable$" [save$]="save$"></app-post-content-panel>
+        </div>
+    </div>
+</p-panel>
