@@ -1,0 +1,103 @@
+name: Start test and deploy 
+
+on:
+  push:
+    branches: [dev-test1]
+  pull_request:
+    branches: [dev-test1]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Build project"
+        uses: actions/checkout@v2
+        #run: ./build.sh
+
+      - name: "Setup qemu"
+        uses: docker/setup-qemu-action@v1
+        
+      - name: "Setup docker buildx"
+        uses: docker/setup-buildx-action@v1
+
+      - name: "Login to GitHub Container Registry"
+        uses: docker/login-action@v1 
+        with:
+          registry: ghcr.io
+          username: "markovsz"
+          password: ${{ secrets.REGISTRY_TOKEN }}
+
+      - name: "Build and deploy auth-mc"
+        uses: docker/build-push-action@v6
+        with:
+          context: ./AuthMicroservice/CognizantLanguage.AuthMicroservice
+          dockerfile: Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/auth-mc-prod:${{ github.event.release.tag_name }}
+            ghcr.io/${{ github.repository_owner }}/auth-mc-prod:latest
+
+      - name: "Build and deploy phrases-mc"
+        uses: docker/build-push-action@v6
+        with:
+          context: ./PhrasesMicroservice/CognizantLanguage.PhrasesMicroservice
+          dockerfile: Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/phrases-mc-prod:${{ github.event.release.tag_name }}
+            ghcr.io/${{ github.repository_owner }}/phrases-mc-prod:latest
+
+      - name: "Build and deploy resources-mc"
+        uses: docker/build-push-action@v6
+        with:
+          context: ./ResourcesMicroservice/CognizantLanguage.ResourcesMicroservice
+          dockerfile: Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/resources-mc-prod:${{ github.event.release.tag_name }}
+            ghcr.io/${{ github.repository_owner }}/resources-mc-prod:latest
+
+      - name: "Build and deploy frontend"
+        uses: docker/build-push-action@v6
+        with:
+          context: ./Frontend/cognizant-language
+          dockerfile: Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/frontend-prod:${{ github.event.release.tag_name }}
+            ghcr.io/${{ github.repository_owner }}/frontend-prod:latest
+          target: Production
+
+      - name: "Build and deploy gateway"
+        uses: docker/build-push-action@v6
+        with:
+          context: ./Gateway
+          dockerfile: Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/gateway-prod:${{ github.event.release.tag_name }}
+            ghcr.io/${{ github.repository_owner }}/gateway-prod:latest
+
+      - name: "Build and deploy db"
+        uses: docker/build-push-action@v6
+        with:
+          context: ./SharedDatabase
+          dockerfile: Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/shared-db-prod:${{ github.event.release.tag_name }}
+            ghcr.io/${{ github.repository_owner }}/shared-db-prod:latest
+          build-args: |
+            "DB_PASSWORD=${{ secrets.DB_PASSWORD }}"
+
+      - name: "Run deploy on server"
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USERNAME }}
+          key: ${{ secrets.SERVER_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          script: |
+            cd ./CognizantLanguage2
+            ./build-prod.sh
+            ./run-prod.sh
