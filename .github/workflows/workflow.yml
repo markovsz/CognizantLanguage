@@ -2,9 +2,9 @@ name: Start test and deploy
 
 on:
   push:
-    branches: [dev, _dev/ci-cd]
+    branches: [dev, _dev/ci-cd, cicd-test]
   pull_request:
-    branches: [dev, _dev/ci-cd]
+    branches: [dev, _dev/ci-cd, cicd-test]
 
 jobs:
   build:
@@ -103,4 +103,5 @@ jobs:
           script: |
             cd ./CognizantLanguage
             ./build-prod.sh
+
             ./run-prod.sh
