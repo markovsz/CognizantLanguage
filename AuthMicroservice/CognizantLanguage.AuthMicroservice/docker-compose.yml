@@ -33,7 +33,7 @@ services:
     networks:
       - auth-api-net
     post_start:
-      - command: bash -c "chmod +x ./setup-auth-certs.sh && ./setup-auth-certs.sh"
+      - command: bash -c "cp ./certs/localhost.crt /usr/local/share/ca-certificates/localhost.crt && update-ca-certificates"
 
 
 volumes:
@@ -48,3 +48,4 @@ networks:
     name: app-net
 
     external: true
+
