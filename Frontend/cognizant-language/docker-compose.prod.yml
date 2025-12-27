@@ -1,0 +1,19 @@
+version: '3.4'
+
+name: cognizant_language
+services:
+  frontend:
+    container_name: frontend
+    image: ghcr.io/markovsz/frontend-prod:latest
+    healthcheck:
+      test: ["CMD", "/bin/sh", "/app/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 50
+    networks:
+      - frontend-net
+
+networks:
+  frontend-net:
+    name: app-net
+    external: true
