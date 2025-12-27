@@ -29,4 +29,5 @@ COPY ./setup-auth-certs.sh .
 RUN apt update && apt install -y curl
 
 COPY --from=publish /app/publish .
+
 ENTRYPOINT ["dotnet", "AuthApi.dll"]
