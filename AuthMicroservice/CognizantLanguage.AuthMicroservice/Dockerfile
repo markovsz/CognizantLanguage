@@ -26,9 +26,5 @@ RUN chmod +x ./healthcheck.sh
 
 RUN apt update && apt install -y curl
 
-COPY ["./certs/localhost.pfx", "/https/localhost.pfx"]
-COPY ["./certs/localhost.crt", "/usr/local/share/ca-certificates/localhost.crt"]
-RUN update-ca-certificates
-
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "AuthApi.dll"]

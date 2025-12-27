@@ -32,6 +32,8 @@ services:
       - ${AUTH_PATH}/certs:/app/certs
     networks:
       - auth-api-net
+    post_start:
+      - command: bash -c "chmod +x ./setup-auth-certs.sh && ./setup-auth-certs.sh"
 
 
 volumes:

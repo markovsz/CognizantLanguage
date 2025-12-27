@@ -25,6 +25,8 @@ services:
       retries: 5
     networks:
       - resources-net
+    post_start:
+      - command: bash -c "chmod +x ./setup-auth-certs.sh && ./setup-auth-certs.sh"
 
   resources_db_initer:
     container_name: resources_db_initer
