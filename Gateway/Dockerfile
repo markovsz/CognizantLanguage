@@ -5,8 +5,6 @@ EXPOSE 80
 WORKDIR /app
 
 COPY ./nginx.conf /etc/nginx/nginx.conf
-COPY ./certs/auth_api.crt /usr/local/share/ca-certificates/auth_api.crt
-RUN update-ca-certificates
 
 COPY ./certs/fullchain.pem /etc/nginx/ssl/
 COPY ./certs/privkey.pem /etc/nginx/ssl/private/ 
