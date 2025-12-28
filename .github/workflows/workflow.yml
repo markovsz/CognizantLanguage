@@ -30,7 +30,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./AuthMicroservice/CognizantLanguage.AuthMicroservice
-          file: ./Dockerfile
+          file: ./AuthMicroservice/CognizantLanguage.AuthMicroservice/Dockerfile
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/auth-mc-prod:latest
@@ -39,7 +39,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./PhrasesMicroservice/CognizantLanguage.PhrasesMicroservice
-          file: ./Dockerfile
+          file: ./PhrasesMicroservice/CognizantLanguage.PhrasesMicroservice/Dockerfile
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/phrases-mc-prod:latest
@@ -48,7 +48,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./ResourcesMicroservice/CognizantLanguage.ResourcesMicroservice
-          file: ./Dockerfile
+          file: ./ResourcesMicroservice/CognizantLanguage.ResourcesMicroservice/Dockerfile
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/resources-mc-prod:latest
@@ -57,7 +57,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./Frontend/cognizant-language
-          file: ./Dockerfile
+          file: ./Frontend/cognizant-language/Dockerfile
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/frontend-prod:latest
@@ -67,7 +67,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./Gateway
-          file: ./Dockerfile
+          file: ./Gateway/Dockerfile
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/gateway-prod:latest
@@ -76,7 +76,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./SharedDatabase
-          file: ./db.Dockerfile
+          file: ./SharedDatabase/db.Dockerfile
           push: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/shared-db-prod:latest
