@@ -27,6 +27,8 @@ RUN apt update && apt install -y curl
 COPY ./healthcheck.sh .
 RUN chmod +x ./healthcheck.sh
 
+COPY ./setup-auth-certs.sh .
+
 COPY --from=publish /app/publish .
 
 ENTRYPOINT ["dotnet", "ResourcesApi.dll"]

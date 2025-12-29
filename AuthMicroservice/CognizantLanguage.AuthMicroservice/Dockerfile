@@ -24,6 +24,8 @@ WORKDIR /app
 COPY ./healthcheck.sh .
 RUN chmod +x ./healthcheck.sh
 
+COPY ./setup-auth-certs.sh .
+
 RUN apt update && apt install -y curl
 
 COPY --from=publish /app/publish .
