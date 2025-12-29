@@ -92,6 +92,6 @@ jobs:
           passphrase: ${{ secrets.SERVER_KEY_PASSPHRASE }}
           port: ${{ secrets.SERVER_PORT }}
           script: |
-            cd ./CognizantLanguage2
+            cd ./CognizantLanguage
             ./build-prod.sh
             ./run-prod.sh
