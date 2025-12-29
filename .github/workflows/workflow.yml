@@ -44,6 +44,15 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository_owner }}/phrases-mc-prod:latest
 
+      - name: "Build and deploy resources-db-initer"
+        uses: docker/build-push-action@v6
+        with:
+          context: ./ResourcesMicroservice/CognizantLanguage.ResourcesMicroservice
+          file: ./ResourcesMicroservice/CognizantLanguage.ResourcesMicroservice/db-initer.Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/resources-db-initer-prod:latest
+
       - name: "Build and deploy resources-mc"
         uses: docker/build-push-action@v6
         with:
