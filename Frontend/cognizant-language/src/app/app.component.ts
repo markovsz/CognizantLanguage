@@ -17,4 +17,8 @@ export class AppComponent {
 
     this.oauthService.setupAutomaticSilentRefresh();
   }
+
+  isSignedIn(): boolean {
+    return this.oauthService.getAccessToken() != null;
+  }
 }

@@ -37,6 +37,10 @@ export class AuthService {
     return this.oauthService.events;
   }
 
+  isSignedIn(): boolean{
+    return this.oauthService.getAccessToken() != null;
+  }
+
   get accessToken() {
     return this.oauthService.getAccessToken();
   }
