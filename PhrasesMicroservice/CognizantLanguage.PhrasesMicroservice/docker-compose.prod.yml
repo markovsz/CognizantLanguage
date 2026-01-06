@@ -4,7 +4,9 @@ name: phrases_microservice
 services:
   phrases_api:
     container_name: phrases_api
-    image: ghcr.io/markovsz/phrases-mc-prod:latest
+    build:
+      context: ${PHRASES_PATH}
+      dockerfile: Dockerfile
     environment:
       - ASPNETCORE_ENVIRONMENT=${CONF_STAGE}
       - ASPNETCORE_URLS=http://+:80

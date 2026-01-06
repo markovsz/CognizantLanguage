@@ -4,7 +4,9 @@ name: nginx_gateway
 services:
   nginx_gateway:
     container_name: nginx_gateway
-    image: ghcr.io/markovsz/gateway-prod:latest
+    build:
+      context: ${GATEWAY_PATH}
+      dockerfile: Dockerfile
     ports:
       - "80:80"
       - "443:443"

@@ -1,0 +1,30 @@
+version: '3.4'
+
+name: cognizant_language
+services:
+
+  shared_sqlserver:
+    container_name: shared_sqlserver
+    image: ghcr.io/markovsz/shared-db-prod:latest
+    environment:
+      - DB_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "1404:1433"
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-C", "-U", "sa", "-P", "${DB_PASSWORD}", "-Q", "SELECT name FROM sys.databases"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - dbdata:/var/opt/mssql
+    networks:
+      - net
+
+volumes:
+  dbdata:
+    name: sql-data
+
+networks:
+  net:
+    name: app-net
+    external: true

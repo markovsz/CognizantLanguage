@@ -1,0 +1,45 @@
+
+name: auth_microservice
+services:
+  auth_api:
+    container_name: auth_api
+    image: ghcr.io/markovsz/auth-mc-prod:latest
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${CONF_STAGE}
+      - ASPNETCORE_URLS=https://+:443;http://+:80
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=certs/localhost.pfx
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=${AUTH_CERT_PASSWORD}
+      - ConnectionStrings__dbConnection=${DB_CONNECTION_STRING}
+      - OAuth2__Credentials__Google__ClientId=${GOOGLE_CLIENT_ID}
+      - OAuth2__Credentials__Google__ClientSecret=${GOOGLE_CLIENT_SECRET}
+      - OAuth2__Credentials__Reddit__ClientId=${REDDIT_CLIENT_ID}
+      - OAuth2__Credentials__Reddit__ClientSecret=${REDDIT_CLIENT_SECRET}
+      - OAuth2__Credentials__Reddit__Username=${REDDIT_USERNAME}
+      - OAuth2__Credentials__Reddit__Password=${REDDIT_PASSWORD}
+    depends_on:
+      shared_sqlserver:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "./healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - ${AUTH_PATH}/certs:/app/certs
+    post_start:
+      - command: bash -c "chmod +x ./setup-auth-certs.sh && ./setup-auth-certs.sh"
+    networks:
+      - auth-api-net
+
+
+volumes:
+  auth-dbdata:
+    name: auth-sql-data
+    
+  auth-ssl:
+    name: auth-ssl
+
+networks:
+  auth-api-net:
+    name: app-net
+    external: true

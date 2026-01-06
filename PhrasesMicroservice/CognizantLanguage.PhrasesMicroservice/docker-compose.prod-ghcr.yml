@@ -1,0 +1,35 @@
+version: '3.4'
+
+name: phrases_microservice
+services:
+  phrases_api:
+    container_name: phrases_api
+    image: ghcr.io/markovsz/phrases-mc-prod:latest
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${CONF_STAGE}
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings__dbConnection=${DB_CONNECTION_STRING}
+    depends_on:
+      shared_sqlserver:
+        condition: service_healthy
+    volumes:
+      - ${PHRASES_PATH}/certs:/app/certs
+    healthcheck:
+      test: ["CMD", "/app/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - phrases-api-net
+    post_start:
+      - command: bash -c "chmod +x ./setup-auth-certs.sh && ./setup-auth-certs.sh"
+
+
+volumes:
+  phrases-dbdata:
+    name: phrases-sql-data
+
+networks:
+  phrases-api-net:
+    name: app-net
+    external: true

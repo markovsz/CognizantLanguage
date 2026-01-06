@@ -5,7 +5,9 @@ services:
 
   shared_sqlserver:
     container_name: shared_sqlserver
-    image: ghcr.io/markovsz/shared-db-prod:latest
+    build:
+      context: ${SHARED_DB_PATH}
+      dockerfile: db.Dockerfile
     environment:
       - DB_PASSWORD=${DB_PASSWORD}
     ports:

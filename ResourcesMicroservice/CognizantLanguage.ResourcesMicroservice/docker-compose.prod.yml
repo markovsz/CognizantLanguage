@@ -2,7 +2,9 @@ name: resources_microservice
 services:
   resources_api:
     container_name: resources_api
-    image: ghcr.io/markovsz/resources-mc-prod:latest
+    build:
+      context: ${RESOURCES_PATH}
+      dockerfile: Dockerfile
     environment:
       - ASPNETCORE_ENVIRONMENT=${CONF_STAGE}
       - ASPNETCORE_URLS=http://+:80
@@ -28,7 +30,9 @@ services:
 
   resources_db_initer:
     container_name: resources_db_initer
-    image: ghcr.io/markovsz/resources-db-initer-prod:latest
+    build:
+      context: ${RESOURCES_PATH}
+      dockerfile: db-initer.Dockerfile
     depends_on:
       shared_sqlserver:
         condition: service_healthy

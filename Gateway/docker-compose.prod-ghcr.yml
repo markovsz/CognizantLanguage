@@ -1,0 +1,33 @@
+version: '3.4'
+
+name: nginx_gateway
+services:
+  nginx_gateway:
+    container_name: nginx_gateway
+    image: ghcr.io/markovsz/gateway-prod:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certs-data:/etc/nginx/ssl/
+    networks:
+      - gateway-net
+    depends_on:
+      phrases_api:
+        condition: service_healthy
+      resources_api:
+        condition: service_healthy
+      auth_api:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    post_start:
+      - command: bash -c "chmod +x ./setup-auth-certs.sh && ./setup-auth-certs.sh && chmod +x ./setup-gateway-certs.sh && ./setup-gateway-certs.sh && nginx -s reload"
+ 
+volumes:  
+  certs-data:
+ 
+networks:
+  gateway-net:
+    name: app-net
+    external: true

@@ -4,7 +4,10 @@ name: cognizant_language
 services:
   frontend:
     container_name: frontend
-    image: ghcr.io/markovsz/frontend-prod:latest
+    build:
+      context: ${FRONTEND_PATH}
+      dockerfile: Dockerfile
+      target: ${CONF_STAGE}
     healthcheck:
       test: ["CMD", "/bin/sh", "/app/healthcheck.sh"]
       interval: 10s

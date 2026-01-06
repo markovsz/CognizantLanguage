@@ -3,7 +3,9 @@ name: auth_microservice
 services:
   auth_api:
     container_name: auth_api
-    image: ghcr.io/markovsz/auth-mc-prod:latest
+    build:
+      context: ${AUTH_PATH}
+      dockerfile: Dockerfile
     environment:
       - ASPNETCORE_ENVIRONMENT=${CONF_STAGE}
       - ASPNETCORE_URLS=https://+:443;http://+:80
