@@ -16,4 +16,8 @@ export class OverviewComponent{
   signInGoogle(){
     this.authService.signInGoogle();
   }
+
+  isSignedIn(): boolean {
+    return this.authService.isSignedIn();
+  }
 }

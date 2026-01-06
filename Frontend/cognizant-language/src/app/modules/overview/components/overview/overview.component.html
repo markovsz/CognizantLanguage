@@ -3,7 +3,9 @@
         <h1>Cognizant Language</h1>
         <h3>learn languages with using Reddit and other platforms</h3>
         <br/>
-        <h3>Sign in with:</h3>
-        <p-button class="m-1" [outlined]="true" (onClick)="signInGoogle()"><span class="pi pi-google"></span></p-button>
+        <ng-container *ngIf="!isSignedIn()">
+            <h3>Sign in with:</h3>
+            <p-button class="m-1" [outlined]="true" (onClick)="signInGoogle()"><span class="pi pi-google"></span></p-button>
+        </ng-container>
     </div>
 </ng-container>
