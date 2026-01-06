@@ -28,8 +28,8 @@ services:
       retries: 5
     volumes:
       - ${AUTH_PATH}/certs:/app/certs
-    command: >
-      bash -c "chmod +x ./setup-auth-certs.sh && ./setup-auth-certs.sh"
+    post_start:
+      - command: bash -c "chmod +x ./setup-auth-certs.sh && ./setup-auth-certs.sh"
     networks:
       - auth-api-net
 
