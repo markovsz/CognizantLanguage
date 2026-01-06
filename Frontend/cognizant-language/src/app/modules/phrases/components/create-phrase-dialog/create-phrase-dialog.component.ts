@@ -27,6 +27,8 @@ export class CreatePhraseDialogComponent implements OnInit{
     commentary: new FormControl('')
   });
 
+  private phraseText: string = '';
+
   public languages: Language[];
   public translationSources: TranslationSource[];
 
@@ -41,6 +43,8 @@ export class CreatePhraseDialogComponent implements OnInit{
   public curResourceValue: string;
   public isPhraseExisting: boolean;
 
+  public translateButtonDisabled: boolean;
+
   private dialogData: CreatePhraseDialogData;
 
   constructor(
@@ -54,13 +58,14 @@ export class CreatePhraseDialogComponent implements OnInit{
 
   ngOnInit(): void {
     this.dialogData = this.config.data;
-    this.curLanguageOptionValue = this.dialogData.translatedPhrase?.targetLanguage?.shortName as string;
-    this.curTranslationSourceValue = this.dialogData.translatedPhrase?.translationSource?.name as string;
+    this.curLanguageOptionValue = this.dialogData?.translatedPhrase?.targetLanguage?.shortName as string;
+    this.curTranslationSourceValue = this.dialogData?.translatedPhrase?.translationSource?.name as string;
+    this.phraseText = this.dialogData?.translatedPhrase?.phrase?.text as string;
     this.form.patchValue({
-      phrase: this.dialogData.translatedPhrase?.phrase?.text,
+      phrase: this.dialogData?.translatedPhrase?.phrase?.text,
       language: this.curLanguageOptionValue,
       translationSource: this.curTranslationSourceValue,
-      translation: this.dialogData.translatedPhrase?.translation
+      translation: this.dialogData?.translatedPhrase?.translation
     });
     this.updateTranslation();
 
@@ -77,6 +82,11 @@ export class CreatePhraseDialogComponent implements OnInit{
       })
   }
 
+  phaseChanged(event: any){
+    this.translateButtonDisabled = false;
+    this.phraseText = (event.target as HTMLInputElement).value;
+  }
+
   languageChanged(event: any){
     console.log(event);
     this.curLanguageOptionValue = event.value;
@@ -90,17 +100,17 @@ export class CreatePhraseDialogComponent implements OnInit{
   }
 
   updateTranslation(){
-    let phraseText = this.dialogData.translatedPhrase?.phrase?.text as string;
-    console.log(phraseText, this.dialogData.translatedPhrase?.sourceLanguage?.shortName, this.curLanguageOptionValue, this.curTranslationSourceValue)
+    console.log(this.phraseText, this.dialogData?.translatedPhrase?.sourceLanguage?.shortName, this.curLanguageOptionValue, this.curTranslationSourceValue)
     this.translationService.translate(
-      phraseText, 
-      this.dialogData.translatedPhrase?.sourceLanguage?.shortName as string, 
+      this.phraseText, 
+      this.dialogData?.translatedPhrase?.sourceLanguage?.shortName as string, 
       this.curLanguageOptionValue, 
       this.curTranslationSourceValue
     ).subscribe(e => {
       console.log(e);
       this.form.patchValue({translation: e.translatedText});
     });
+    this.translateButtonDisabled = true;
   }
 
   confirm(){

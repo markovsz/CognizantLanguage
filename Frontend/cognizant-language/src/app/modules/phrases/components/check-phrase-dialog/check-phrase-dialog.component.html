@@ -1,0 +1,9 @@
+<div [formGroup]="form">
+    <div class="flex align-items-center gap-3 mb-3">
+        <label for="phrase" class="font-semibold w-6rem">phrase</label>
+        <input pInputText id="phrase" class="flex-auto" formControlName="phrase" autocomplete="off"/>
+    </div>
+</div>
+<div class="flex justify-content-end gap-2">
+    <p-button label="Confirm" (onClick)="confirm()" />
+</div>

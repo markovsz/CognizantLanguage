@@ -9,6 +9,9 @@
     </ng-template>
 
     <ng-template pTemplate="end">
+        <p-button class="m-1" [outlined]="true" (onClick)="newPhrase()">
+            <span>new phrase</span>
+        </p-button>
         <p-button *ngIf="isSessionActive()" class="m-1" icon="pi pi-sign-out" [outlined]="true" (onClick)="signOutGoogle()"/>
     </ng-template>
 </p-menubar>

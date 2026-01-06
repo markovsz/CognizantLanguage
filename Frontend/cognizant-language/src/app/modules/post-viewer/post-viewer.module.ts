@@ -16,7 +16,6 @@ import { ToastModule } from 'primeng/toast';
 import { PostViewerRoutingModule } from './post-viewer-routing.module';
 import { PostContentPanelComponent } from './components/post-content-panel/post-content-panel.component';
 import { PostContentItemComponent } from './components/post-content-item/post-content-item.component';
-import { CreatePhraseDialogComponent } from './components/create-phrase-dialog/create-phrase-dialog.component';
 import { PostViewerWidgetComponent } from './components/post-viewer-widget/post-viewer-widget.component';
 import { ChoosePostSourceDialogComponent } from './components/choose-post-source-dialog/choose-post-source-dialog.component';
 import { ExistingPhrasesChoicelistDialogComponent } from './components/existing-phrases-choicelist-dialog/existing-phrases-choicelist-dialog.component';
@@ -24,13 +23,13 @@ import { MessageService } from 'primeng/api';
 import { PanelModule } from 'primeng/panel'
 import { DividerModule } from 'primeng/divider';
 import { InputTextModule } from 'primeng/inputtext';
+import { PhrasesModule } from '../phrases/phrases.module';
 
 
 @NgModule({
   declarations: [
     PostContentPanelComponent,
     PostContentItemComponent,
-    CreatePhraseDialogComponent,
     ChoosePostSourceDialogComponent,
     PostViewerWidgetComponent,
     ExistingPhrasesChoicelistDialogComponent
@@ -38,6 +37,7 @@ import { InputTextModule } from 'primeng/inputtext';
   imports: [
     CommonModule,
     PostViewerRoutingModule,
+    PhrasesModule,
     MatButtonModule,
     MatIconModule,
     MatInputModule,

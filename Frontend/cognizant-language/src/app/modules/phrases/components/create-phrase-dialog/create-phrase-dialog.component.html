@@ -1,11 +1,12 @@
 <div [formGroup]="form">
     <div class="flex align-items-center gap-3 mb-3">
         <label for="phrase" class="font-semibold w-6rem">phrase</label>
-        <input pInputText id="phrase" class="flex-auto" formControlName="phrase" autocomplete="off"/>
+        <input pInputText id="phrase" class="flex-auto" formControlName="phrase" autocomplete="off" (change)="phaseChanged($event)"/>
+        <p-button class="translate-btn" icon="pi pi-check" [rounded]="true" severity="secondary" [class.disabled]="translateButtonDisabled" (click)="updateTranslation()" />
     </div>
     <div class="flex align-items-center gap-3 mb-5">
         <label for="translation" class="font-semibold w-6rem">translation</label>
-        <input pInputText id="translation" class="flex-auto" formControlName="translation" autocomplete="off" />
+        <input pInputText id="translation" class="flex-auto" formControlName="translation" autocomplete="off"/>
     </div>
     <div class="flex align-items-center gap-3 mb-3">
         <label for="translationSource" class="font-semibold w-6rem">translation source</label>
