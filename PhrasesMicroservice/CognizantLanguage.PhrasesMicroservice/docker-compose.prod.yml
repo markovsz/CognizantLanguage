@@ -14,6 +14,8 @@ services:
     depends_on:
       shared_sqlserver:
         condition: service_healthy
+    volumes:
+      - ${PHRASES_PATH}/certs:/app/certs
     healthcheck:
       test: ["CMD", "/app/healthcheck.sh"]
       interval: 10s
